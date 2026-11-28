@@ -1,10 +1,34 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="2.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
     <title>PulseFeed — Breaking News, Trending &amp; Football</title>
     <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
     <description>Real-time global and regional breaking news, football updates, remote jobs, and creator tools.</description>
-    <lastBuildDate>Sat, 28 Nov 2026 14:42:49 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 14:55:55 +0000</lastBuildDate>
+    <item>
+      <title>[EU] Amazon workers rally for global labour strike across 20 countries on Black Friday</title>
+      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
+      <guid isPermaLink="false">fbd569c1-13f8-4303-aa77-36996c1e66c6</guid>
+      <category>breaking</category>
+      <description>Amazon workers across 20 countries joined global protests on Friday to denounce working conditions, demand decent pay and collective agreements.</description>
+      <enclosure url="https://images.euronews.com/articles/stories/10/01/25/67/1200x675_cmsv2_42970e25-2acb-549f-ad5b-e39788f36df1-10012567.jpg" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[NG] Bolivian referee punches goalkeeper, issues seven red cards in cup final</title>
+      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
+      <guid isPermaLink="false">837a93a8-6b0e-4174-a772-02fe561ff772</guid>
+      <category>trending</category>
+      <description>Bolivian referee Jordy Alemán punched Real Potosí goalkeeper Cristian Martínez and issued seven red cards after the Bolivian Cup final. He is now suspended Read More: https://punchng.com/bolivian-referee-punches-goalkeeper-issues-seven-red-cards-in-cup-final/</description>
+      <enclosure url="https://cdn.punchng.com/wp-content/uploads/2026/11/28154145/IMG_9924_1795876905-1170x630.webp" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[NG] Low turnout mars INEC mock accreditation in Kogi, Anambra, Jigawa</title>
+      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
+      <guid isPermaLink="false">6ad39d09-f18a-42c9-a6a7-e7728bf45dc3</guid>
+      <category>trending</category>
+      <description>INEC mock accreditation in Kogi, Anambra and Jigawa recorded low turnout, with some polling units seeing no voters despite working BVAS machines. Read More: https://punchng.com/low-turnout-mars-inec-mock-accreditation-in-kogi-anambra-jigawa/</description>
+      <enclosure url="https://cdn.punchng.com/wp-content/uploads/2026/11/28154611/1001321462_1795877171.webp" type="image/jpeg" />
+    </item>
     <item>
       <title>[GLOBAL] I left New York after getting laid off from my tech job and moved to China at 29. I no longer want my old life back.</title>
       <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
@@ -220,30 +244,6 @@
       <category>breaking</category>
       <description>The procedure has never been more popular, with high-profile women such as Alexandria Ocasio-Cortez publicly getting in on the act. But outcomes vary. Women around the world tell their stories Earlier this year, US congresswoman Alexandria Ocasio-Cortez made an announcement that many interpreted as a sign of a future…</description>
       <enclosure url="https://i.guim.co.uk/img/media/ca6e976a85c2d8d374f9d6ab09102ad6a40441ee/128_0_6750_5400/master/6750.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=71b949c094ebb431435bd23e21057f0d" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[US] Trump officials to speed president’s projects with special meeting before new Congress - The Washington Post</title>
-      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
-      <guid isPermaLink="false">d4fef196-843d-49b6-8fc6-d8db9adc295e</guid>
-      <category>breaking</category>
-      <description>Trump officials to speed president’s projects with special meeting before new Congress The Washington Post Planning Board to Hold Last-Minute Meeting to Consider Trump’s D.C. Construction The New York Times Trump officials to speed president&#x27;s projects with special meeting before new Congress MSN How Trump Could’ve Sa…</description>
-      <enclosure url="https://images.unsplash.com/photo-1501466044931-62695aada8e9?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=85" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[US] Perspective: A hero&#x27;s name lives on</title>
-      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
-      <guid isPermaLink="false">0d568b3a-0f41-4e9f-884f-d5aa64fec3d9</guid>
-      <category>trending</category>
-      <description>During Pearl Harbor, sailor Doris Miller carried the wounded to safety and fired a machine gun at Japanese planes. Next week, construction of a new aircraft carrier, the USS Doris Miller, begins.</description>
-      <enclosure url="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/843x1024+0+0/resize/843x1024!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fa5%2F73%2Ff95434574849b1a0d80d1b9e7db3%2Fdoris-miller.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[NG] No BVAS failure, network glitches in Lagos mock exercise, says INEC</title>
-      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
-      <guid isPermaLink="false">20b1c69d-94ef-487f-b8e6-035d1eca8345</guid>
-      <category>breaking</category>
-      <description>“If we cannot validate a voter through either of these two methods, it will be difficult for us to allow that person to vote. Otherwise, we would be going against our own law.”</description>
-      <enclosure url="https://cdn.pmnewsnigeria.com/wp-content/uploads/2026/11/3zg1OOO8-IMG_20261128_105201-768x576-1.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>

@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-11-28T12:16:52Z",
+  "updated_at": "2026-11-28T13:35:27Z",
   "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs.html",
   "jobs": [
+    {
+      "id": "a451793a-4c3c-4274-a4aa-960c932f1f72",
+      "dedupe_key": "4f03274f61d0fce17c9a9428",
+      "title": "Senior Data Engineer",
+      "summary": "Lemon.io — Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. Weâve been doing this since 2015, and more than 1,500 companies…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-data-engineer-4f03274f.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-data-engineer-lemon-io-1138229",
+      "date_posted": "2026-11-28"
+    },
     {
       "id": "e4cf8c07-285e-4786-ae23-61deb02d4728",
       "dedupe_key": "1cf32dd036cfe7b7ee906a03",
@@ -320,17 +331,6 @@
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/account-manager-poland-667c09a0.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-account-manager-poland-elevenlabs-1138204",
       "date_posted": "2026-11-28"
-    },
-    {
-      "id": "1108ad02-3dc7-413f-b667-5b5e58d6cea8",
-      "dedupe_key": "2a587ed1990c4dd8c8cd6e39",
-      "title": "Commercial Sales Engineer - East",
-      "summary": "Zscaler — Headquarters: Remote - Massachusetts, USA; Remote - New Jersey, USA; Remote - New York, USA; Remote - Virginia, USA Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/commercial-sales-engineer-east-2a587ed1.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/zscaler-commercial-sales-engineer-east",
-      "date_posted": "2026-11-27"
     }
   ]
 }

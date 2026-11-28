@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-11-28T18:17:26Z",
+  "updated_at": "2026-11-28T18:38:54Z",
   "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs.html",
   "jobs": [
+    {
+      "id": "b15a44db-1372-4196-8103-6722544f63ea",
+      "dedupe_key": "cd8d52061ec58fa3726921ce",
+      "title": "Manager, Forward Deployed Engineering",
+      "summary": "Databricks — Headquarters: Remote - India CSQ227R28 As a Manager (Forward Deployed Engineering) , you will hire & manage Big Data Engineers / Architects and participate in technical and design discussions with regions…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/manager-forward-deployed-engineering-cd8d5206.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/databricks-manager-forward-deployed-engineering",
+      "date_posted": "2026-11-28"
+    },
     {
       "id": "a451793a-4c3c-4274-a4aa-960c932f1f72",
       "dedupe_key": "4f03274f61d0fce17c9a9428",
@@ -319,17 +330,6 @@
       "location_or_type": "Toronto",
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-software-developer-f5343739.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-software-developer-loopio-inc-1138202",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "17b42d6d-e42d-4fd3-919f-0819c8bcf38c",
-      "dedupe_key": "667c09a04373294130dd967f",
-      "title": "Account Manager - Poland",
-      "summary": "ElevenLabs — About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the first human-like AI voice model. Today, we serve millions…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/account-manager-poland-667c09a0.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-manager-poland-elevenlabs-1138204",
       "date_posted": "2026-11-28"
     }
   ]

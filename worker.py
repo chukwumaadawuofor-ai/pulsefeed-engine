@@ -4,6 +4,7 @@ import html
 import urllib.parse
 import requests
 import feedparser
+from requests_oauthlib import OAuth1
 from datetime import datetime, timezone, timedelta
 
 from bookmaker_codes import resolve_bookmaker_codes
@@ -15,6 +16,12 @@ TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHANNEL_ID = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 FB_PAGE_ACCESS_TOKEN = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
+LINKEDIN_ACCESS_TOKEN = os.environ.get("LINKEDIN_ACCESS_TOKEN", "").strip()
+LINKEDIN_AUTHOR_URN = os.environ.get("LINKEDIN_AUTHOR_URN", "").strip()
+X_API_KEY = os.environ.get("X_API_KEY", "").strip()
+X_API_SECRET = os.environ.get("X_API_SECRET", "").strip()
+X_ACCESS_TOKEN = os.environ.get("X_ACCESS_TOKEN", "").strip()
+X_ACCESS_SECRET = os.environ.get("X_ACCESS_SECRET", "").strip()
 SOCIAL_WEBHOOK_URL = os.environ.get("SOCIAL_WEBHOOK_URL", "").strip()
 BOOKMAKER_NAME = os.environ.get("BOOKMAKER_NAME", "SportyBet / Bet9ja").strip() or "SportyBet / Bet9ja"
 DAILY_BOOKING_CODE = os.environ.get("DAILY_BOOKING_CODE", "").strip()
@@ -147,6 +154,17 @@ def clean_text(raw: str, max_len: int = 320) -> str:
         return ""
     text = html.unescape(re.sub(r"<[^>]+>", " ", str(raw)))
     text = re.sub(r"\s+", " ", text).strip()
+    if len(text) > max_len:
+        text = text[: max_len - 1].rstrip() + "…"
+    return text
+
+
+def plain_social_text(raw_html_or_text: str, max_len: int = 2000) -> str:
+    """Converts HTML-formatted captions into clean plain text for Facebook, LinkedIn, and X."""
+    if not raw_html_or_text:
+        return ""
+    text = html.unescape(re.sub(r"<[^>]+>", "", str(raw_html_or_text)))
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
     if len(text) > max_len:
         text = text[: max_len - 1].rstrip() + "…"
     return text
@@ -306,13 +324,14 @@ def post_to_facebook(caption: str, image_url: str = "", link_url: str = SITE_URL
     if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
         return False
 
+    clean_caption = plain_social_text(caption, max_len=2000)
     photo_target = image_url.strip() if is_usable_media_url(image_url) else FALLBACK_BANNERS["trending"]
     try:
         photo_resp = requests.post(
             f"https://graph.facebook.com/v21.0/{FB_PAGE_ID}/photos",
             data={
                 "url": photo_target,
-                "caption": caption[:2000],
+                "caption": clean_caption,
                 "access_token": FB_PAGE_ACCESS_TOKEN,
             },
             timeout=25,
@@ -339,6 +358,170 @@ def post_to_facebook(caption: str, image_url: str = "", link_url: str = SITE_URL
     except Exception as e:
         print(f"[FB] Publish error: {e}")
         return False
+
+
+def post_to_linkedin(caption: str, image_url: str = "") -> bool:
+    """Uploads an image asset to LinkedIn and publishes a post directly with that image attached."""
+    if not LINKEDIN_ACCESS_TOKEN or not LINKEDIN_AUTHOR_URN:
+        return False
+
+    clean_caption = plain_social_text(caption, max_len=2900)
+    photo_target = image_url.strip() if is_usable_media_url(image_url) else FALLBACK_BANNERS["trending"]
+    li_headers = {
+        "Authorization": f"Bearer {LINKEDIN_ACCESS_TOKEN}",
+        "Content-Type": "application/json",
+        "X-Restli-Protocol-Version": "2.0.0",
+    }
+
+    try:
+        reg_resp = requests.post(
+            "https://api.linkedin.com/v2/assets?action=registerUpload",
+            headers=li_headers,
+            json={
+                "registerUploadRequest": {
+                    "recipes": ["urn:li:digitalmediaRecipe:feedshare-image"],
+                    "owner": LINKEDIN_AUTHOR_URN,
+                    "serviceRelationships": [
+                        {
+                            "relationshipType": "OWNER",
+                            "identifier": "urn:li:userGeneratedContent",
+                        }
+                    ],
+                }
+            },
+            timeout=20,
+        )
+        if not reg_resp.ok:
+            print(f"[LI] registerUpload failed ({reg_resp.status_code}): {reg_resp.text[:220]}")
+            return False
+
+        reg_data = reg_resp.json()
+        upload_mech = (
+            reg_data.get("value", {})
+            .get("uploadMechanism", {})
+            .get("com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest", {})
+        )
+        upload_url = upload_mech.get("uploadUrl")
+        asset_urn = reg_data.get("value", {}).get("asset")
+        if not upload_url or not asset_urn:
+            print("[LI] Missing uploadUrl or asset URN in registerUpload response.")
+            return False
+
+        img_bytes, _, mime_type = _download_photo_bytes(photo_target)
+        if not img_bytes:
+            img_bytes, _, mime_type = _download_photo_bytes(FALLBACK_BANNERS["trending"])
+        if not img_bytes:
+            print("[LI] Could not download image bytes for LinkedIn upload.")
+            return False
+
+        put_resp = requests.put(
+            upload_url,
+            data=img_bytes,
+            headers={
+                "Authorization": f"Bearer {LINKEDIN_ACCESS_TOKEN}",
+                "Content-Type": mime_type,
+            },
+            timeout=25,
+        )
+        if not put_resp.ok:
+            print(f"[LI] Binary image upload failed ({put_resp.status_code}): {put_resp.text[:220]}")
+            return False
+
+        post_resp = requests.post(
+            "https://api.linkedin.com/v2/ugcPosts",
+            headers=li_headers,
+            json={
+                "author": LINKEDIN_AUTHOR_URN,
+                "lifecycleState": "PUBLISHED",
+                "specificContent": {
+                    "com.linkedin.ugc.ShareContent": {
+                        "shareCommentary": {"text": clean_caption},
+                        "shareMediaCategory": "IMAGE",
+                        "media": [
+                            {
+                                "status": "READY",
+                                "media": asset_urn,
+                                "title": {"text": "PulseFeed Update"},
+                            }
+                        ],
+                    }
+                },
+                "visibility": {"com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"},
+            },
+            timeout=20,
+        )
+        if not post_resp.ok:
+            print(f"[LI] ugcPosts failed ({post_resp.status_code}): {post_resp.text[:220]}")
+            return False
+
+        post_id = post_resp.headers.get("x-restli-id") or (post_resp.json() if post_resp.text else {}).get("id", "")
+        print(f"[LI] Published image post {post_id}")
+        return True
+    except Exception as e:
+        print(f"[LI] Publish error: {e}")
+        return False
+
+
+def post_to_x(caption: str, image_url: str = "") -> bool:
+    """Uploads an image via X v1.1 media upload and posts a tweet with the image attached."""
+    if not (X_API_KEY and X_API_SECRET and X_ACCESS_TOKEN and X_ACCESS_SECRET):
+        return False
+
+    photo_target = image_url.strip() if is_usable_media_url(image_url) else FALLBACK_BANNERS["trending"]
+    auth = OAuth1(X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET)
+
+    try:
+        img_bytes, filename, mime_type = _download_photo_bytes(photo_target)
+        if not img_bytes:
+            img_bytes, filename, mime_type = _download_photo_bytes(FALLBACK_BANNERS["trending"])
+        if not img_bytes:
+            print("[X] Could not download image bytes for X media upload.")
+            return False
+
+        media_resp = requests.post(
+            "https://upload.twitter.com/1.1/media/upload.json",
+            auth=auth,
+            files={"media": (filename, img_bytes, mime_type)},
+            timeout=25,
+        )
+        if not media_resp.ok:
+            print(f"[X] Media upload failed ({media_resp.status_code}): {media_resp.text[:220]}")
+            return False
+
+        media_id = (media_resp.json() or {}).get("media_id_string")
+        if not media_id:
+            print("[X] Missing media_id_string in upload response.")
+            return False
+
+        tweet_text = plain_social_text(caption, max_len=275)
+        tweet_resp = requests.post(
+            "https://api.twitter.com/2/tweets",
+            auth=auth,
+            headers={"Content-Type": "application/json"},
+            json={
+                "text": tweet_text,
+                "media": {"media_ids": [str(media_id)]},
+            },
+            timeout=20,
+        )
+        if not tweet_resp.ok:
+            print(f"[X] Tweet create failed ({tweet_resp.status_code}): {tweet_resp.text[:220]}")
+            return False
+
+        tweet_id = ((tweet_resp.json() or {}).get("data") or {}).get("id", "")
+        print(f"[X] Published tweet {tweet_id} with media {media_id}")
+        return True
+    except Exception as e:
+        print(f"[X] Publish error: {e}")
+        return False
+
+
+def broadcast_to_social_targets(caption: str, image_url: str, link_url: str) -> tuple[bool, bool, bool]:
+    """Publishes an image-accompanied post to Facebook Page, LinkedIn, and X."""
+    fb_ok = post_to_facebook(caption, image_url, link_url)
+    li_ok = post_to_linkedin(caption, image_url)
+    x_ok = post_to_x(caption, image_url)
+    return fb_ok, li_ok, x_ok
 
 
 # ==============================================================================
@@ -750,9 +933,9 @@ def process_daily_betting_slips():
         )
         banner = FALLBACK_BANNERS["betting"]
         tg_ok, _ = send_telegram_raw(caption, banner, parse_mode="HTML")
-        fb_ok = post_to_facebook(caption, banner, SITE_URL)
+        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, banner, SITE_URL)
 
-        if tg_ok or fb_ok:
+        if tg_ok or fb_ok or li_ok or x_ok:
             try:
                 requests.post(
                     f"{SUPABASE_URL}/rest/v1/betting_slips?on_conflict=slip_date",
@@ -770,7 +953,10 @@ def process_daily_betting_slips():
                 )
             except Exception as e:
                 print(f"betting_slips save warning: {e}")
-            print(f"Posted daily Smart Combo slip for {today_iso} on {BOOKMAKER_NAME} (tg={tg_ok}, fb={fb_ok}).")
+            print(
+                f"Posted daily Smart Combo slip for {today_iso} on {BOOKMAKER_NAME} "
+                f"(tg={tg_ok}, fb={fb_ok}, li={li_ok}, x={x_ok})."
+            )
         return
 
     if existing_slip and existing_slip.get("status") == "pending" and now_wat.hour >= 21:
@@ -818,13 +1004,13 @@ def process_daily_betting_slips():
         )
         banner = FALLBACK_BANNERS["betting"]
         tg_ok, tg_msg_id = send_telegram_raw(recap_caption, banner, parse_mode="HTML")
-        fb_ok = post_to_facebook(recap_caption, banner, SITE_URL)
+        fb_ok, li_ok, x_ok = broadcast_to_social_targets(recap_caption, banner, SITE_URL)
 
         pinned = False
         if tg_ok and all_won:
             pinned = pin_telegram_message(tg_msg_id)
 
-        if tg_ok or fb_ok:
+        if tg_ok or fb_ok or li_ok or x_ok:
             try:
                 requests.patch(
                     f"{SUPABASE_URL}/rest/v1/betting_slips?slip_date=eq.{today_iso}",
@@ -840,7 +1026,7 @@ def process_daily_betting_slips():
                 print(f"betting_slips EOD patch warning: {e}")
             print(
                 f"Posted EOD verified slip recap ({won_count}/{len(legs)} won, "
-                f"pinned={pinned}, tg={tg_ok}, fb={fb_ok})."
+                f"pinned={pinned}, tg={tg_ok}, fb={fb_ok}, li={li_ok}, x={x_ok})."
             )
 
 
@@ -1092,23 +1278,26 @@ def broadcast_unposted(batch_limit: int = 4):
         )
 
         tg_ok = send_telegram_post(post)
-        fb_ok = post_to_facebook(caption, best_img, SITE_URL)
+        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, best_img, SITE_URL)
         send_social_webhook(post)
 
-        if tg_ok or fb_ok:
+        if tg_ok or fb_ok or li_ok or x_ok:
             patch_res = requests.patch(
                 f"{SUPABASE_URL}/rest/v1/feed_posts?id=eq.{urllib.parse.quote(str(post_id))}",
                 headers={**HEADERS_SB, "Prefer": "return=minimal"},
                 json={"broadcasted_at": now_iso},
                 timeout=15,
             )
-            print(f"Broadcasted post {post_id} (tg={tg_ok}, fb={fb_ok}, patch={patch_res.status_code})")
+            print(
+                f"Broadcasted post {post_id} "
+                f"(tg={tg_ok}, fb={fb_ok}, li={li_ok}, x={x_ok}, patch={patch_res.status_code})"
+            )
         else:
             print(f"Skipped marking post {post_id} as broadcasted because no social destination succeeded.")
 
 
 def maybe_post_promo_banner():
-    """Publishes a dedicated visual promo card to Telegram & Facebook every 4 hours (WAT) or when forced."""
+    """Publishes a dedicated visual promo card to Telegram, Facebook, LinkedIn & X every 4 hours (WAT) or when forced."""
     now_wat = datetime.now(WAT_TZ)
     if not FORCE_PROMO_BANNER and (now_wat.hour % 4 != 0 or now_wat.minute >= 30):
         return
@@ -1124,8 +1313,8 @@ def maybe_post_promo_banner():
     )
 
     tg_ok, _ = send_telegram_raw(promo_caption, PROMO_BANNER_URL)
-    fb_ok = post_to_facebook(promo_caption, PROMO_BANNER_URL, GUMROAD_OFFER_URL)
-    print(f"[PROMO] Broadcasted visual promo banner (tg={tg_ok}, fb={fb_ok})")
+    fb_ok, li_ok, x_ok = broadcast_to_social_targets(promo_caption, PROMO_BANNER_URL, GUMROAD_OFFER_URL)
+    print(f"[PROMO] Broadcasted visual promo banner (tg={tg_ok}, fb={fb_ok}, li={li_ok}, x={x_ok})")
 
 
 def export_ai_discovery_files(limit: int = 30):

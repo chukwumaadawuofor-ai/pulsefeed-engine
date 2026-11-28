@@ -14,6 +14,7 @@ TELEGRAM_CHANNEL_ID = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 FB_PAGE_ACCESS_TOKEN = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
 SOCIAL_WEBHOOK_URL = os.environ.get("SOCIAL_WEBHOOK_URL", "").strip()
+BOOKMAKER_NAME = os.environ.get("BOOKMAKER_NAME", "SportyBet / Bet9ja").strip() or "SportyBet / Bet9ja"
 DAILY_BOOKING_CODE = os.environ.get("DAILY_BOOKING_CODE", "").strip()
 FORCE_PROMO_BANNER = os.environ.get("FORCE_PROMO_BANNER", "").strip().lower() in ("1", "true", "yes")
 
@@ -198,58 +199,104 @@ def _download_photo_bytes(url: str) -> tuple[bytes | None, str, str]:
     return None, "photo.jpg", "image/jpeg"
 
 
-def _send_tg_photo_with_upload(base_tg: str, caption: str, photo_url: str) -> bool:
-    """Uploads downloaded image bytes via multipart/form-data, with URL fallback if needed."""
-    img_bytes, filename, mime_type = _download_photo_bytes(photo_url)
-    if img_bytes:
-        r = requests.post(
-            f"{base_tg}/sendPhoto",
-            data={"chat_id": TELEGRAM_CHANNEL_ID, "caption": caption[:1020]},
-            files={"photo": (filename, img_bytes, mime_type)},
-            timeout=25,
-        )
-        if r.ok:
-            return True
-        print(f"[TG] multipart sendPhoto failed ({r.status_code}): {r.text[:220]}")
-
-    r_url = requests.post(
-        f"{base_tg}/sendPhoto",
-        data={"chat_id": TELEGRAM_CHANNEL_ID, "photo": photo_url, "caption": caption[:1020]},
-        timeout=20,
-    )
-    if r_url.ok:
-        return True
-    print(f"[TG] url sendPhoto failed ({r_url.status_code}): {r_url.text[:220]}")
-    return False
+def _extract_tg_message_id(resp) -> int | None:
+    try:
+        payload = resp.json() if resp and resp.text else {}
+        msg_id = (payload.get("result") or {}).get("message_id")
+        return int(msg_id) if msg_id is not None else None
+    except Exception:
+        return None
 
 
-def send_telegram_raw(caption: str, photo_url: str = "") -> bool:
-    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHANNEL_ID:
-        print("[TG] Credentials not configured; skipping.")
+def pin_telegram_message(message_id: int | None) -> bool:
+    """Pins a Telegram channel/group message so winning slips stay highlighted at the top."""
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHANNEL_ID or not message_id:
         return False
-
     base_tg = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
     try:
-        if photo_url.startswith("https://") and len(caption) <= 1020:
-            if _send_tg_photo_with_upload(base_tg, caption, photo_url):
-                return True
-
         r = requests.post(
-            f"{base_tg}/sendMessage",
+            f"{base_tg}/pinChatMessage",
             data={
                 "chat_id": TELEGRAM_CHANNEL_ID,
-                "text": caption,
-                "disable_web_page_preview": False,
+                "message_id": int(message_id),
+                "disable_notification": False,
             },
             timeout=15,
         )
         if r.ok:
+            print(f"[TG] Pinned winning message_id={message_id} in {TELEGRAM_CHANNEL_ID}")
             return True
-        print(f"[TG] sendMessage failed ({r.status_code}): {r.text[:220]}")
+        print(f"[TG] pinChatMessage failed ({r.status_code}): {r.text[:220]}")
         return False
     except Exception as e:
-        print(f"[TG] Raw send error: {e}")
+        print(f"[TG] Pin error: {e}")
         return False
+
+
+def _send_tg_photo_with_upload(
+    base_tg: str, caption: str, photo_url: str, parse_mode: str = ""
+) -> tuple[bool, int | None]:
+    """Uploads downloaded image bytes via multipart/form-data, with URL fallback if needed."""
+    img_bytes, filename, mime_type = _download_photo_bytes(photo_url)
+    if img_bytes:
+        data = {"chat_id": TELEGRAM_CHANNEL_ID, "caption": caption[:1020]}
+        if parse_mode:
+            data["parse_mode"] = parse_mode
+        r = requests.post(
+            f"{base_tg}/sendPhoto",
+            data=data,
+            files={"photo": (filename, img_bytes, mime_type)},
+            timeout=25,
+        )
+        if r.ok:
+            return True, _extract_tg_message_id(r)
+        print(f"[TG] multipart sendPhoto failed ({r.status_code}): {r.text[:220]}")
+
+    data_url = {"chat_id": TELEGRAM_CHANNEL_ID, "photo": photo_url, "caption": caption[:1020]}
+    if parse_mode:
+        data_url["parse_mode"] = parse_mode
+    r_url = requests.post(
+        f"{base_tg}/sendPhoto",
+        data=data_url,
+        timeout=20,
+    )
+    if r_url.ok:
+        return True, _extract_tg_message_id(r_url)
+    print(f"[TG] url sendPhoto failed ({r_url.status_code}): {r_url.text[:220]}")
+    return False, None
+
+
+def send_telegram_raw(caption: str, photo_url: str = "", parse_mode: str = "") -> tuple[bool, int | None]:
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHANNEL_ID:
+        print("[TG] Credentials not configured; skipping.")
+        return False, None
+
+    base_tg = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+    try:
+        if photo_url.startswith("https://") and len(caption) <= 1020:
+            sent_photo, msg_id = _send_tg_photo_with_upload(base_tg, caption, photo_url, parse_mode=parse_mode)
+            if sent_photo:
+                return True, msg_id
+
+        msg_data = {
+            "chat_id": TELEGRAM_CHANNEL_ID,
+            "text": caption,
+            "disable_web_page_preview": False,
+        }
+        if parse_mode:
+            msg_data["parse_mode"] = parse_mode
+        r = requests.post(
+            f"{base_tg}/sendMessage",
+            data=msg_data,
+            timeout=15,
+        )
+        if r.ok:
+            return True, _extract_tg_message_id(r)
+        print(f"[TG] sendMessage failed ({r.status_code}): {r.text[:220]}")
+        return False, None
+    except Exception as e:
+        print(f"[TG] Raw send error: {e}")
+        return False, None
 
 
 def post_to_facebook(caption: str, image_url: str = "", link_url: str = SITE_URL) -> bool:
@@ -555,66 +602,94 @@ def evaluate_leg_result(leg: dict, ev: dict) -> str:
     return "lost"
 
 
-def format_daily_slip_post(slip_date_str: str, legs: list[dict], total_odds: float, booking_code: str) -> str:
+def _booking_header_lines(bookmaker: str, booking_code: str) -> list[str]:
+    clean_bm = html.escape(clean_text(bookmaker, 60) or "SportyBet / Bet9ja")
+    clean_code = html.escape(clean_text(booking_code, 40))
+    lines = [f"🏦 Bookmaker: <b>{clean_bm}</b>"]
+    if clean_code:
+        lines.append(f"🎟️ Booking Code: <code>{clean_code}</code> (Tap to copy)")
+    else:
+        lines.append(f"🎟️ Booking Code: Load selections manually on <b>{clean_bm}</b>")
+    return lines
+
+
+def format_daily_slip_post(
+    slip_date_str: str,
+    legs: list[dict],
+    total_odds: float,
+    booking_code: str,
+    bookmaker: str = BOOKMAKER_NAME,
+) -> str:
     lines = [
-        f"⚽🔥 PULSEFEED SMART COMBO SLIP ({slip_date_str})",
-        f"📊 Combined Odds: {total_odds:.2f}x (Safe Bankers + Big Value)",
+        f"⚽🔥 <b>PULSEFEED SMART COMBO SLIP ({html.escape(slip_date_str)})</b>",
+        f"📊 Combined Odds: <b>{total_odds:.2f}x</b> (Safe Bankers + Big Value)",
     ]
-    if booking_code:
-        lines.append(f"🎟️ Booking Code: {booking_code}")
+    lines.extend(_booking_header_lines(bookmaker, booking_code))
     lines.append("")
 
     for idx, leg in enumerate(legs, 1):
         tier_tag = "🛡️" if leg.get("tier") == "SAFE BANKER" else "🚀"
+        match_txt = html.escape(str(leg["match"]))
+        league_txt = html.escape(str(leg["league"]))
+        kickoff_txt = html.escape(str(leg["kickoff_wat"]))
+        pick_txt = html.escape(str(leg["pick_label"]))
         lines.append(
-            f"{idx}. {leg['match']} ({leg['league']})\n"
-            f"   ⏰ {leg['kickoff_wat']} | {tier_tag} {leg['pick_label']} @ {leg['odds']:.2f}"
+            f"{idx}. <b>{match_txt}</b> ({league_txt})\n"
+            f"   ⏰ {kickoff_txt} | {tier_tag} {pick_txt} @ <b>{float(leg['odds']):.2f}</b>"
         )
 
     lines.extend([
         "",
         "🔁 End-of-day verified results drop tonight after full-time!",
-        f"🌐 Live Scores & News: {SITE_URL}",
-        f"💼 Remote Jobs & AI Tools: {JOBS_URL}",
+        f"🌐 Live Scores &amp; News: {SITE_URL}",
+        f"💼 Remote Jobs &amp; AI Tools: {JOBS_URL}",
         "⚠️ 18+ Only • Stake responsibly.",
     ])
     return "\n".join(lines)
 
 
-def format_verified_slip_post(slip_date_str: str, legs: list[dict], total_odds: float, booking_code: str, won_count: int) -> str:
+def format_verified_slip_post(
+    slip_date_str: str,
+    legs: list[dict],
+    total_odds: float,
+    booking_code: str,
+    won_count: int,
+    bookmaker: str = BOOKMAKER_NAME,
+) -> str:
     all_won = won_count == len(legs)
     header = (
-        f"🏆✅ BOOM! VERIFIED WINNING SLIP ({slip_date_str})"
+        f"🏆✅ <b>BOOM! VERIFIED WINNING SLIP ({html.escape(slip_date_str)})</b>"
         if all_won
-        else f"📋✅ END-OF-DAY VERIFIED SLIP RECAP ({slip_date_str})"
+        else f"📋✅ <b>END-OF-DAY VERIFIED SLIP RECAP ({html.escape(slip_date_str)})</b>"
     )
     lines = [
         header,
-        f"📈 Slip Result: {won_count}/{len(legs)} Legs Won | Total Odds: {total_odds:.2f}x",
+        f"📈 Slip Result: <b>{won_count}/{len(legs)} Legs Won</b> | Total Odds: <b>{total_odds:.2f}x</b>",
     ]
-    if booking_code:
-        lines.append(f"🎟️ Booking Code: {booking_code}")
+    lines.extend(_booking_header_lines(bookmaker, booking_code))
     lines.append("")
 
     for idx, leg in enumerate(legs, 1):
         icon = "✅ WON" if leg.get("result") == "won" else "❌ LOST"
-        score_txt = f" [{leg['final_score']}]" if leg.get("final_score") else ""
+        score_txt = f" [{html.escape(str(leg['final_score']))}]" if leg.get("final_score") else ""
+        match_txt = html.escape(str(leg["match"]))
+        pick_txt = html.escape(str(leg["pick_label"]))
         lines.append(
-            f"{idx}. {leg['match']}{score_txt}\n"
-            f"   🎯 {leg['pick_label']} ({leg['odds']:.2f}) — {icon}"
+            f"{idx}. <b>{match_txt}</b>{score_txt}\n"
+            f"   🎯 {pick_txt} ({float(leg['odds']):.2f}) — <b>{icon}</b>"
         )
 
     lines.extend([
         "",
-        "🔔 Turn on channel notifications so you don't miss tomorrow's slip!",
-        f"🌐 Live Football & Breaking News: {SITE_URL}",
+        "📌 Pinned when full slip wins so members can spot verified hits fast!" if all_won else "🔔 Turn on channel notifications so you don't miss tomorrow's slip!",
+        f"🌐 Live Football &amp; Breaking News: {SITE_URL}",
         f"🚀 ViralHook AI ($39+): {GUMROAD_OFFER_URL}",
     ])
     return "\n".join(lines)
 
 
 def process_daily_betting_slips():
-    """Publishes today's Smart Combo Slip once per day and verifies final scores at end of day (WAT)."""
+    """Publishes today's Smart Combo Slip once per day, verifies scores at EOD, and pins wins."""
     now_wat = datetime.now(WAT_TZ)
     today_iso = now_wat.strftime("%Y-%m-%d")
     today_compact = now_wat.strftime("%Y%m%d")
@@ -640,9 +715,11 @@ def process_daily_betting_slips():
             total_odds *= float(leg["odds"])
         total_odds = round(total_odds, 2)
 
-        caption = format_daily_slip_post(today_iso, legs, total_odds, DAILY_BOOKING_CODE)
+        caption = format_daily_slip_post(
+            today_iso, legs, total_odds, DAILY_BOOKING_CODE, bookmaker=BOOKMAKER_NAME
+        )
         banner = FALLBACK_BANNERS["betting"]
-        tg_ok = send_telegram_raw(caption, banner)
+        tg_ok, _ = send_telegram_raw(caption, banner, parse_mode="HTML")
         fb_ok = post_to_facebook(caption, banner, SITE_URL)
 
         if tg_ok or fb_ok:
@@ -653,6 +730,7 @@ def process_daily_betting_slips():
                     json={
                         "slip_date": today_iso,
                         "title": f"PulseFeed Smart Combo Slip {today_iso}",
+                        "bookmaker": BOOKMAKER_NAME,
                         "booking_code": DAILY_BOOKING_CODE,
                         "total_odds": total_odds,
                         "legs": legs,
@@ -662,7 +740,7 @@ def process_daily_betting_slips():
                 )
             except Exception as e:
                 print(f"betting_slips save warning: {e}")
-            print(f"Posted daily Smart Combo slip for {today_iso} (tg={tg_ok}, fb={fb_ok}).")
+            print(f"Posted daily Smart Combo slip for {today_iso} on {BOOKMAKER_NAME} (tg={tg_ok}, fb={fb_ok}).")
         return
 
     if existing_slip and existing_slip.get("status") == "pending" and now_wat.hour >= 21:
@@ -688,14 +766,22 @@ def process_daily_betting_slips():
             print(f"EOD verification waiting: {completed_count}/{len(legs)} matches finished.")
             return
 
-        final_status = "won" if won_count == len(legs) else "settled"
+        all_won = won_count == len(legs)
+        final_status = "won" if all_won else "settled"
         total_odds = float(existing_slip.get("total_odds") or 1.0)
-        b_code = existing_slip.get("booking_code") or ""
+        b_code = existing_slip.get("booking_code") or DAILY_BOOKING_CODE or ""
+        b_maker = existing_slip.get("bookmaker") or BOOKMAKER_NAME
 
-        recap_caption = format_verified_slip_post(today_iso, legs, total_odds, b_code, won_count)
+        recap_caption = format_verified_slip_post(
+            today_iso, legs, total_odds, b_code, won_count, bookmaker=b_maker
+        )
         banner = FALLBACK_BANNERS["betting"]
-        tg_ok = send_telegram_raw(recap_caption, banner)
+        tg_ok, tg_msg_id = send_telegram_raw(recap_caption, banner, parse_mode="HTML")
         fb_ok = post_to_facebook(recap_caption, banner, SITE_URL)
+
+        pinned = False
+        if tg_ok and all_won:
+            pinned = pin_telegram_message(tg_msg_id)
 
         if tg_ok or fb_ok:
             try:
@@ -711,7 +797,10 @@ def process_daily_betting_slips():
                 )
             except Exception as e:
                 print(f"betting_slips EOD patch warning: {e}")
-            print(f"Posted EOD verified slip recap ({won_count}/{len(legs)} won, tg={tg_ok}, fb={fb_ok}).")
+            print(
+                f"Posted EOD verified slip recap ({won_count}/{len(legs)} won, "
+                f"pinned={pinned}, tg={tg_ok}, fb={fb_ok})."
+            )
 
 
 # ==============================================================================
@@ -890,7 +979,8 @@ def send_telegram_post(post: dict) -> bool:
 
         for candidate_url in (media_url, fallback_url):
             if candidate_url.startswith("https://") and len(caption) <= 1020:
-                if _send_tg_photo_with_upload(base_tg, caption, candidate_url):
+                sent_photo, _ = _send_tg_photo_with_upload(base_tg, caption, candidate_url)
+                if sent_photo:
                     return True
 
         r = requests.post(
@@ -996,7 +1086,7 @@ def maybe_post_promo_banner():
         f"💼 Remote Jobs & Offers: {JOBS_URL}"
     )
 
-    tg_ok = send_telegram_raw(promo_caption, PROMO_BANNER_URL)
+    tg_ok, _ = send_telegram_raw(promo_caption, PROMO_BANNER_URL)
     fb_ok = post_to_facebook(promo_caption, PROMO_BANNER_URL, GUMROAD_OFFER_URL)
     print(f"[PROMO] Broadcasted visual promo banner (tg={tg_ok}, fb={fb_ok})")
 
@@ -1054,7 +1144,7 @@ def export_ai_discovery_files(limit: int = 30):
     </item>"""
         )
 
-    feed_xml = f"""<?xml version="1.0" encoding="utf-8"?>
+    feed_xml = f"""<?xml version="2.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
     <title>PulseFeed — Breaking News, Trending &amp; Football</title>

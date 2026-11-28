@@ -1120,9 +1120,7 @@ def maybe_post_promo_banner():
         "✅ Instant AI Hooks & Viral Angles\n"
         "✅ Built for Faceless Creators, TikTok & YouTube Shorts\n"
         "✅ One-Time Access ($39+)\n\n"
-        f"👉 Get Instant Access: {GUMROAD_OFFER_URL}\n"
-        f"🌐 Live News & Scores: {SITE_URL}\n"
-        f"💼 Remote Jobs & Offers: {JOBS_URL}"
+        f"👉 Get Instant Access: {GUMROAD_OFFER_URL}"
     )
 
     tg_ok, _ = send_telegram_raw(promo_caption, PROMO_BANNER_URL)
@@ -1183,7 +1181,7 @@ def export_ai_discovery_files(limit: int = 30):
     </item>"""
         )
 
-    feed_xml = f"""<?xml version="2.0" encoding="utf-8"?>
+    feed_xml = f"""<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
     <title>PulseFeed — Breaking News, Trending &amp; Football</title>

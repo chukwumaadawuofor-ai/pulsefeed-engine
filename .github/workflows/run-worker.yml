@@ -2,71 +2,43 @@ name: Run Global Marketplace Worker
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       bookmaker:
-        description: 'Bookmaker name (e.g. SportyBet, Bet9ja, 1xBet, MSport)'
+        description: "Bookmaker name (e.g. SportyBet, Bet9ja, 1xBet, MSport)"
         required: false
-        default: ''
+        default: ""
       booking_code:
-        description: 'Ready-to-stake booking code for today slip'
+        description: "Ready-to-stake booking code for today slip"
         required: false
-        default: ''
+        default: ""
       force_promo_banner:
-        description: 'Force publish standalone promo banner on this run (true/false)'
+        description: "Force publish standalone promo banner on this run (true/false)"
         required: false
         type: choice
         options:
-          - 'false'
-          - 'true'
-        default: 'false'
-
-permissions:
-  contents: write
+          - "false"
+          - "true"
+        default: "false"
 
 jobs:
-  build:
+  run-worker:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: "3.11"
 
       - name: Install Dependencies
         run: |
-          pip install requests supabase feedparser
-
-      - name: Fetch New Products into Supabase
-        if: false
-        continue-on-error: true
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-        run: python fetch_products.py
-
-      - name: Run Marketplace Worker
-        if: false
-        continue-on-error: true
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-        run: python marketplace_worker.py
-
-      - name: Run Jobs Worker
-        continue-on-error: true
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-        run: python jobs_worker.py
+          pip install requests supabase feedparser requests-oauthlib
 
       - name: Run PulseFeed News & Social Worker
         env:
@@ -76,17 +48,24 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
           BOOKMAKER_NAME: ${{ inputs.bookmaker || secrets.BOOKMAKER_NAME }}
           DAILY_BOOKING_CODE: ${{ inputs.booking_code || secrets.DAILY_BOOKING_CODE }}
           FORCE_PROMO_BANNER: ${{ inputs.force_promo_banner || secrets.FORCE_PROMO_BANNER }}
         run: python worker.py
 
-      - name: Commit updated AI, Jobs & RSS discovery files
+      - name: Commit & Push Updated AI Discovery Files
         run: |
-          git config user.name "pulsefeed-bot"
-          git config user.email "pulsefeed-bot@users.noreply.github.com"
-          git add sitemap.xml feed.xml llms.txt jobs.json jobs.xml robots.txt jobs
-          git diff --staged --quiet || git commit -m "chore: update feeds, jobs, and discovery files"
-          git pull --rebase --autostash origin main
-          git push
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml feed.xml llms.txt || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update AI discovery files [skip ci]"
+            git push
+          fi

@@ -4,6 +4,15 @@ on:
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
+    inputs:
+      bookmaker:
+        description: 'Bookmaker name (e.g. SportyBet, Bet9ja, 1xBet, MSport)'
+        required: false
+        default: ''
+      booking_code:
+        description: 'Ready-to-stake booking code for today slip'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -60,7 +69,8 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
-          DAILY_BOOKING_CODE: ${{ secrets.DAILY_BOOKING_CODE }}
+          BOOKMAKER_NAME: ${{ inputs.bookmaker || secrets.BOOKMAKER_NAME }}
+          DAILY_BOOKING_CODE: ${{ inputs.booking_code || secrets.DAILY_BOOKING_CODE }}
         run: python worker.py
 
       - name: Commit updated AI, Jobs & RSS discovery files

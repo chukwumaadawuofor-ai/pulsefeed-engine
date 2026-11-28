@@ -660,7 +660,6 @@ def format_daily_slip_post(
         "",
         "🔁 End-of-day verified results drop tonight after full-time!",
         f"🌐 Live Scores &amp; News: {SITE_URL}",
-        f"💼 Remote Jobs &amp; AI Tools: {JOBS_URL}",
         "⚠️ 18+ Only • Stake responsibly.",
     ])
     return "\n".join(lines)
@@ -702,7 +701,6 @@ def format_verified_slip_post(
         "",
         "📌 Pinned when full slip wins so members can spot verified hits fast!" if all_won else "🔔 Turn on channel notifications so you don't miss tomorrow's slip!",
         f"🌐 Live Football &amp; Breaking News: {SITE_URL}",
-        f"🚀 ViralHook AI ($39+): {GUMROAD_OFFER_URL}",
     ])
     return "\n".join(lines)
 
@@ -990,9 +988,7 @@ def build_social_caption(post: dict) -> str:
         f"{badge} • {region_label} | {source}\n\n"
         f"{title}\n\n"
         f"{summary}\n\n"
-        f"💬 Comment & Watch Live: {SITE_URL}\n"
-        f"🚀 ViralHook AI ($39+): {GUMROAD_OFFER_URL}\n"
-        f"💼 Remote Jobs & Offers: {JOBS_URL}"
+        f"💬 Comment & Watch Live: {SITE_URL}"
     )
 
 
@@ -1187,7 +1183,7 @@ def export_ai_discovery_files(limit: int = 30):
     </item>"""
         )
 
-    feed_xml = f"""<?xml version="1.0" encoding="utf-8"?>
+    feed_xml = f"""<?xml version="2.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
     <title>PulseFeed — Breaking News, Trending &amp; Football</title>

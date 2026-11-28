@@ -6,7 +6,7 @@ import requests
 import feedparser
 from datetime import datetime, timezone, timedelta
 
-# 1. Environment Secrets (from GitHub Actions)
+# 1. Environment Secrets & Inputs (from GitHub Actions)
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -1144,7 +1144,7 @@ def export_ai_discovery_files(limit: int = 30):
     </item>"""
         )
 
-    feed_xml = f"""<?xml version="2.0" encoding="utf-8"?>
+    feed_xml = f"""<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
     <title>PulseFeed — Breaking News, Trending &amp; Football</title>

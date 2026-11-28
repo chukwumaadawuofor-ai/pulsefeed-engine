@@ -1,10 +1,18 @@
-<?xml version="2.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
     <title>PulseFeed — Breaking News, Trending &amp; Football</title>
     <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
     <description>Real-time global and regional breaking news, football updates, remote jobs, and creator tools.</description>
-    <lastBuildDate>Sat, 28 Nov 2026 18:52:31 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 18:59:48 +0000</lastBuildDate>
+    <item>
+      <title>[GLOBAL] From jeers to European dreams - how Farke transformed Leeds</title>
+      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
+      <guid isPermaLink="false">01f85e10-d20d-4c33-bcc2-4aad4cb42f06</guid>
+      <category>football</category>
+      <description>Leeds United fans are starting to dream of Europe after climbing to sixth in the Premier League - but what is behind the Whites&#x27; rise under boss Daniel Farke?</description>
+      <enclosure url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/dea4/live/ca62d480-eb58-11f1-9cf7-135cfa88f02c.png" type="image/jpeg" />
+    </item>
     <item>
       <title>[AU] Labor&#x27;s past and present ponder its future after historic loss</title>
       <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
@@ -236,14 +244,6 @@
       <category>football</category>
       <description>Longstaff&#x27;s performance was equally impressive as he scored twice in a Premier League match for only the second time in his career.</description>
       <enclosure url="https://cdn.pmnewsnigeria.com/wp-content/uploads/2026/09/LEEDS.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[NG] BREAKING: Lagos West senator Idiat Adebule dies at 56</title>
-      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
-      <guid isPermaLink="false">fd0ea7c8-8ba2-442e-9951-51dadec0b863</guid>
-      <category>breaking</category>
-      <description>Lagos West senator Idiat Adebule dies at 56, a day after her birthday, TVC News reports. She was pronounced dead at a private hospital in Ikeja. Read More: https://punchng.com/breaking-lagos-west-senator-idiat-adebule-dies-at-56/</description>
-      <enclosure url="https://cdn.punchng.com/wp-content/uploads/2026/11/28182254/Jubril-Gawat_1795886574-544x630.webp" type="image/jpeg" />
     </item>
   </channel>
 </rss>

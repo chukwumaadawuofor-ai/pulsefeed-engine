@@ -13,6 +13,14 @@ on:
         description: 'Ready-to-stake booking code for today slip'
         required: false
         default: ''
+      force_promo_banner:
+        description: 'Force publish standalone promo banner on this run (true/false)'
+        required: false
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+        default: 'false'
 
 permissions:
   contents: write
@@ -71,6 +79,7 @@ jobs:
           SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
           BOOKMAKER_NAME: ${{ inputs.bookmaker || secrets.BOOKMAKER_NAME }}
           DAILY_BOOKING_CODE: ${{ inputs.booking_code || secrets.DAILY_BOOKING_CODE }}
+          FORCE_PROMO_BANNER: ${{ inputs.force_promo_banner || secrets.FORCE_PROMO_BANNER }}
         run: python worker.py
 
       - name: Commit updated AI, Jobs & RSS discovery files

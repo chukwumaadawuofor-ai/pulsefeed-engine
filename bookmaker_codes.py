@@ -106,7 +106,6 @@ def _convert_via_betloy(seed_code: str, from_key: str, to_key: str) -> str:
             print(
                 f"[BOOKER] Betloy {from_slug}->{to_slug} HTTP {resp.status_code}: {resp.text[:160]}"
             )
-            _CONVERSION_CACHE[cache_key] = ""
             return ""
 
         payload = resp.json() if resp.text else {}
@@ -114,11 +113,10 @@ def _convert_via_betloy(seed_code: str, from_key: str, to_key: str) -> str:
         converted = clean_code(str(data.get("converted_code") or data.get("code") or ""))
         if converted:
             print(f"[BOOKER] Converted {from_slug} ({seed_code}) -> {to_slug} ({converted})")
-        _CONVERSION_CACHE[cache_key] = converted
+            _CONVERSION_CACHE[cache_key] = converted
         return converted
     except Exception as exc:
         print(f"[BOOKER] Betloy request failed for {to_slug}: {exc}")
-        _CONVERSION_CACHE[cache_key] = ""
         return ""
 
 

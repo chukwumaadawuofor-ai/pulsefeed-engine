@@ -29,8 +29,9 @@ FORCE_PROMO_BANNER = os.environ.get("FORCE_PROMO_BANNER", "").strip().lower() in
 
 WAT_TZ = timezone(timedelta(hours=1))
 
-SITE_URL = "https://dtp-global.github.io/"
-JOBS_URL = "https://dtp-global.github.io/jobs.html"
+SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://dtp-global.github.io").strip().rstrip("/")
+SITE_URL = f"{SITE_BASE_URL}/"
+JOBS_URL = f"{SITE_BASE_URL}/jobs.html"
 GUMROAD_OFFER_URL = (
     "https://chukwuma448.gumroad.com/l/dvfhm"
     "?utm_source=dtp_global&utm_medium=social_auto&utm_campaign=viralhook_ai"
@@ -214,6 +215,88 @@ def pick_best_image_url(media_url: str, media_type: str, lane: str, region: str)
     if is_usable_media_url(u) and media_type != "video":
         return u
     return fallback_url
+
+
+def build_post_slug(title: str, post_id: str) -> str:
+    clean = re.sub(r"[^a-z0-9]+", "-", (title or "news").lower()).strip("-")
+    short_id = re.sub(r"[^a-zA-Z0-9]", "", str(post_id or ""))[:8] or "post"
+    return f"{clean[:60].rstrip('-')}-{short_id}"
+
+
+def get_post_share_url(post: dict) -> str:
+    post_id = str((post or {}).get("id") or "").strip()
+    if not post_id:
+        return SITE_URL
+    slug = build_post_slug((post or {}).get("title") or "news", post_id)
+    return f"{SITE_BASE_URL}/posts/{slug}.html"
+
+
+def export_static_post_page(post: dict, posts_dir: str = "posts") -> str:
+    """Writes posts/<slug>.html with static OG/Twitter image tags and redirects to DTP Global."""
+    post_id = str((post or {}).get("id") or "").strip()
+    if not post_id:
+        return SITE_URL
+
+    os.makedirs(posts_dir, exist_ok=True)
+    title = clean_text((post or {}).get("title") or "DTP Global Update", max_len=160)
+    summary = clean_text(
+        (post or {}).get("summary") or "Latest breaking news, trending stories, and football on DTP Global.",
+        max_len=200,
+    )
+    lane = (post or {}).get("feed_lane") or "trending"
+    region = (post or {}).get("region") or "GLOBAL"
+    og_image = pick_best_image_url(
+        (post or {}).get("media_url") or "",
+        (post or {}).get("media_type") or "image",
+        lane,
+        region,
+    )
+
+    slug = build_post_slug(title, post_id)
+    share_url = f"{SITE_BASE_URL}/posts/{slug}.html"
+    redirect_url = f"{SITE_URL}?post={urllib.parse.quote(post_id)}"
+
+    safe_title = html.escape(title, quote=True)
+    safe_desc = html.escape(summary, quote=True)
+    safe_img = html.escape(og_image, quote=True)
+    safe_share = html.escape(share_url, quote=True)
+    safe_redirect = html.escape(redirect_url, quote=True)
+
+    page_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{safe_title} | DTP Global</title>
+  <meta name="description" content="{safe_desc}" />
+  <link rel="canonical" href="{safe_share}" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="DTP Global" />
+  <meta property="og:title" content="{safe_title}" />
+  <meta property="og:description" content="{safe_desc}" />
+  <meta property="og:image" content="{safe_img}" />
+  <meta property="og:image:secure_url" content="{safe_img}" />
+  <meta property="og:url" content="{safe_share}" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{safe_title}" />
+  <meta name="twitter:description" content="{safe_desc}" />
+  <meta name="twitter:image" content="{safe_img}" />
+
+  <meta http-equiv="refresh" content="0; url={safe_redirect}" />
+  <script>window.location.replace({redirect_url!r});</script>
+</head>
+<body style="background:#0b0f14;color:#f3f6fa;font-family:system-ui,sans-serif;padding:24px;">
+  <p>Opening on <a href="{safe_redirect}" style="color:#58a6ff;">DTP Global</a>...</p>
+</body>
+</html>
+"""
+    out_path = os.path.join(posts_dir, f"{slug}.html")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(page_html)
+
+    return share_url
 
 
 def _download_photo_bytes(url: str) -> tuple[bytes | None, str, str]:
@@ -1193,12 +1276,13 @@ def build_social_caption(post: dict) -> str:
     title = clean_text(post.get("title", ""), max_len=150)
     summary = clean_text(post.get("summary", ""), max_len=240)
     source = clean_text(post.get("source_name", "DTP Global"), max_len=40)
+    post_share_url = get_post_share_url(post)
 
     return (
         f"{badge} • {region_label} | {source}\n\n"
         f"{title}\n\n"
         f"{summary}\n\n"
-        f"💬 Comment & Watch Live: {SITE_URL}"
+        f"💬 Comment & Watch Live: {post_share_url}"
     )
 
 
@@ -1265,7 +1349,8 @@ def send_social_webhook(post: dict):
                 "media_url": post.get("media_url"),
                 "media_type": post.get("media_type"),
                 "caption": build_social_caption(post),
-                "site_url": SITE_URL,
+                "site_url": get_post_share_url(post),
+                "hub_url": SITE_URL,
                 "offer_url": GUMROAD_OFFER_URL,
             },
             timeout=12,
@@ -1293,6 +1378,8 @@ def broadcast_unposted(batch_limit: int = 4):
     now_iso = datetime.now(timezone.utc).isoformat()
     for post in reversed(posts):
         post_id = post["id"]
+        export_static_post_page(post)
+        share_url = get_post_share_url(post)
         caption = build_social_caption(post)
         best_img = pick_best_image_url(
             post.get("media_url") or "",
@@ -1302,7 +1389,7 @@ def broadcast_unposted(batch_limit: int = 4):
         )
 
         tg_ok = send_telegram_post(post)
-        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, best_img, SITE_URL)
+        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, best_img, share_url)
         send_social_webhook(post)
 
         if tg_ok or fb_ok or li_ok or x_ok:
@@ -1342,6 +1429,12 @@ def export_ai_discovery_files(limit: int = 30):
     now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
+    exported_count = 0
+    for p in posts:
+        if p.get("id"):
+            export_static_post_page(p)
+            exported_count += 1
+
     sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -1368,6 +1461,7 @@ def export_ai_discovery_files(limit: int = 30):
         region = html.escape(p.get("region") or "GLOBAL")
         lane = html.escape(p.get("feed_lane") or "trending")
         guid = html.escape(str(p.get("id") or p.get("source_url") or title))
+        post_link = html.escape(get_post_share_url(p))
         media_url = (p.get("media_url") or "").strip()
         enclosure = (
             f'<enclosure url="{html.escape(media_url)}" type="image/jpeg" />'
@@ -1377,7 +1471,7 @@ def export_ai_discovery_files(limit: int = 30):
         rss_items.append(
             f"""    <item>
       <title>[{region}] {title}</title>
-      <link>{SITE_URL}</link>
+      <link>{post_link}</link>
       <guid isPermaLink="false">{guid}</guid>
       <category>{lane}</category>
       <description>{summary}</description>
@@ -1415,12 +1509,13 @@ def export_ai_discovery_files(limit: int = 30):
         t = clean_text(p.get("title", ""), max_len=140)
         s = clean_text(p.get("summary", ""), max_len=200)
         r = p.get("region") or "GLOBAL"
-        lines.append(f"- [{r}] **{t}** — {s} ({SITE_URL})")
+        p_url = get_post_share_url(p)
+        lines.append(f"- [{r}] **{t}** — {s} ({p_url})")
 
     with open("llms.txt", "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
-    print(f"Exported sitemap.xml, feed.xml, and llms.txt ({len(posts)} items).")
+    print(f"Exported sitemap.xml, feed.xml, llms.txt ({len(posts)} items) and {exported_count} post pages.")
 
 
 if __name__ == "__main__":

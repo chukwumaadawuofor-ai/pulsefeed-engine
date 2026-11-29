@@ -2,7 +2,7 @@ name: Sync Job Drops
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "15 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,9 @@ jobs:
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add jobs.json jobs.xml sitemap.xml robots.txt jobs/
+          for target in jobs.json jobs.xml sitemap.xml robots.txt jobs; do
+            [ -e "$target" ] && git add "$target"
+          done
           if ! git diff --staged --quiet; then
             git commit -m "chore(dtp-global): update remote jobs, RSS feed, and SEO pages"
             git pull --rebase --autostash origin HEAD

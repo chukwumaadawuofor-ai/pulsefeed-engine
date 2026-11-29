@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-11-29T17:40:50Z",
+  "updated_at": "2026-11-29T18:44:09Z",
   "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs.html",
   "jobs": [
+    {
+      "id": "aaa17cd0-3570-44b4-9cda-2ca7d8d9d152",
+      "dedupe_key": "b9227b49014d2f8413c32453",
+      "title": "Customer Experience Enablement Lead",
+      "summary": "GitLab — Headquarters: Remote, United States GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/customer-experience-enablement-lead-b9227b49.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-experience-enablement-lead",
+      "date_posted": "2026-11-29"
+    },
     {
       "id": "b04385e7-41ad-4ae8-8c4a-de59ec21d070",
       "dedupe_key": "1126f7826a553f5551479d22",
@@ -319,17 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/threat-intelligence-analyst-crypto-transnational-crime-organizati-042ce7d7.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-threat-intelligence-analyst-crypto-transnational-crime-organizations-trm-labs-1138233",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "0f88d98e-9279-4f84-9a33-a4d5dac0281a",
-      "dedupe_key": "70983444dfe50c88033469ff",
-      "title": "Data Scientist, Enterprise Analytics",
-      "summary": "GitLab — GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/data-scientist-enterprise-analytics-70983444.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-data-scientist-enterprise-analytics-gitlab-1138232",
       "date_posted": "2026-11-29"
     }
   ]

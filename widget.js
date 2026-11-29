@@ -16,12 +16,15 @@
 
   container.innerHTML = `<div style="font-family:system-ui,-apple-system,sans-serif;padding:14px;border:1px solid #30363d;border-radius:12px;background:#0d1117;color:#f0f6fc;">Loading live remote jobs...</div>`;
 
-  fetch(FEED_URL)
-    .then((res) => res.json())
+  fetch(`${FEED_URL}?t=${Date.now()}`, { cache: "no-store" })
+    .then((res) => {
+      if (!res.ok) throw new Error("Feed fetch failed");
+      return res.json();
+    })
     .then((data) => {
       const jobs = (data.jobs || []).slice(0, limit);
       if (!jobs.length) {
-        container.innerHTML = "";
+        container.innerHTML = `<div style="font-family:system-ui,-apple-system,sans-serif;padding:14px;border:1px solid #30363d;border-radius:12px;background:#0d1117;color:#f0f6fc;"><a href="${HUB_URL}" target="_blank" rel="noopener noreferrer" style="color:#58a6ff;font-weight:700;text-decoration:none;">Browse Live Remote Jobs on DTP Global ↗</a></div>`;
         return;
       }
 

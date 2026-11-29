@@ -1,6 +1,7 @@
 import os
 import re
 import html
+import hashlib
 import urllib.parse
 import requests
 import feedparser
@@ -41,7 +42,7 @@ PROMO_BANNER_URL = (
     "?auto=format&fit=crop&w=1200&h=630&q=85"
 )
 
-# 2. RSS Feeds mapped by lane (Breaking, Trending, Football) and region
+# 2. Direct Publisher RSS Feeds (every feed carries real per-article photos)
 FEEDS = [
     # Nigeria (NG)
     {"url": "https://rss.punchng.com/v1/category/latest_news", "source": "Punch NG", "lane": "trending", "region": "NG"},
@@ -49,7 +50,7 @@ FEEDS = [
 
     # United States (US)
     {"url": "https://feeds.npr.org/1001/rss.xml", "source": "NPR News", "lane": "trending", "region": "US"},
-    {"url": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en", "source": "Google News US", "lane": "breaking", "region": "US"},
+    {"url": "https://www.cbsnews.com/latest/rss/main", "source": "CBS News", "lane": "breaking", "region": "US"},
 
     # United Kingdom (UK)
     {"url": "https://feeds.bbci.co.uk/news/uk/rss.xml", "source": "BBC News UK", "lane": "trending", "region": "UK"},
@@ -62,9 +63,10 @@ FEEDS = [
     # Australia (AU)
     {"url": "https://www.abc.net.au/news/feed/45910/rss.xml", "source": "ABC News Australia", "lane": "trending", "region": "AU"},
 
-    # Football Breaking & Transfer News
+    # Football Breaking & Transfer News (feeds with native per-story photos)
     {"url": "https://feeds.bbci.co.uk/sport/football/rss.xml", "source": "BBC Football", "lane": "football", "region": "GLOBAL"},
-    {"url": "https://www.espn.com/espn/rss/soccer/news", "source": "ESPN FC", "lane": "football", "region": "GLOBAL"},
+    {"url": "https://www.theguardian.com/football/rss", "source": "The Guardian Football", "lane": "football", "region": "GLOBAL"},
+    {"url": "https://www.skysports.com/rss/0,20514,11095,00.xml", "source": "Sky Sports Football", "lane": "football", "region": "GLOBAL"},
 
     # High-Intent Tech, AI & Business (GLOBAL)
     {"url": "https://techcrunch.com/feed/", "source": "TechCrunch", "lane": "trending", "region": "GLOBAL"},
@@ -87,18 +89,60 @@ SOCCER_LEAGUES = [
     ("por.1", "Primeira Liga"),
 ]
 
-FALLBACK_BANNERS = {
-    "NG": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=85",
-    "US": "https://images.unsplash.com/photo-1501466044931-62695aada8e9?auto=format&fit=crop&w=1200&h=630&q=85",
-    "UK": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&h=630&q=85",
-    "EU": "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&h=630&q=85",
-    "AU": "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1200&h=630&q=85",
-    "GLOBAL": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=85",
-    "breaking": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&h=630&q=85",
-    "trending": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=85",
-    "football": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&h=630&q=85",
-    "betting": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&h=630&q=85",
+FALLBACK_BANNER_POOLS = {
+    "NG": [
+        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
+    "US": [
+        "https://images.unsplash.com/photo-1501466044931-62695aada8e9?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
+    "UK": [
+        "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
+    "EU": [
+        "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
+    "AU": [
+        "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
+    "GLOBAL": [
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
+    "breaking": [
+        "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
+    "trending": [
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
+    "football": [
+        "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
+    "betting": [
+        "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&h=630&q=85",
+        "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&h=630&q=85",
+    ],
 }
+
+_USED_BATCH_MEDIA: set[str] = set()
 
 REGION_LABELS = {
     "NG": "🇳🇬 Nigeria",
@@ -118,6 +162,7 @@ BAD_MEDIA_TOKENS = (
     "punch-logo",
     "pm-news",
     "1x1",
+    "lh3.googleusercontent.com",
 )
 
 HEADERS_SB = {
@@ -201,20 +246,30 @@ def detect_lane(title: str, summary: str, default_lane: str) -> str:
     return default_lane
 
 
-def get_fallback_banner(lane: str, region: str) -> str:
+def get_fallback_banner(lane: str, region: str, seed_text: str = "") -> str:
+    """Picks a deterministic yet varied fallback photo so adjacent posts never share the same image."""
     if lane in ("football", "betting"):
-        return FALLBACK_BANNERS[lane]
-    if region in FALLBACK_BANNERS:
-        return FALLBACK_BANNERS[region]
-    return FALLBACK_BANNERS.get(lane, FALLBACK_BANNERS["trending"])
+        pool = FALLBACK_BANNER_POOLS[lane]
+    elif region in FALLBACK_BANNER_POOLS:
+        pool = FALLBACK_BANNER_POOLS[region]
+    else:
+        pool = FALLBACK_BANNER_POOLS.get(lane, FALLBACK_BANNER_POOLS["trending"])
+
+    digest = int(hashlib.sha256((seed_text or f"{lane}:{region}").encode("utf-8")).hexdigest(), 16)
+    start_idx = digest % len(pool)
+    for offset in range(len(pool)):
+        candidate = pool[(start_idx + offset) % len(pool)]
+        if candidate not in _USED_BATCH_MEDIA:
+            _USED_BATCH_MEDIA.add(candidate)
+            return candidate
+    return pool[start_idx]
 
 
-def pick_best_image_url(media_url: str, media_type: str, lane: str, region: str) -> str:
-    fallback_url = get_fallback_banner(lane, region)
+def pick_best_image_url(media_url: str, media_type: str, lane: str, region: str, seed_text: str = "") -> str:
     u = (media_url or "").strip()
     if is_usable_media_url(u) and media_type != "video":
         return u
-    return fallback_url
+    return get_fallback_banner(lane, region, seed_text=seed_text)
 
 
 def build_post_slug(title: str, post_id: str) -> str:
@@ -223,12 +278,12 @@ def build_post_slug(title: str, post_id: str) -> str:
     return f"{clean[:60].rstrip('-')}-{short_id}"
 
 
-def get_post_share_url(post: dict) -> str:
+def get_post_live_url(post: dict) -> str:
+    """Always resolves to the live root index.html with ?post=<id> so links never 404."""
     post_id = str((post or {}).get("id") or "").strip()
     if not post_id:
         return SITE_URL
-    slug = build_post_slug((post or {}).get("title") or "news", post_id)
-    return f"{SITE_BASE_URL}/posts/{slug}.html"
+    return f"{SITE_URL}?post={urllib.parse.quote(post_id)}"
 
 
 def export_static_post_page(post: dict, posts_dir: str = "posts") -> str:
@@ -250,11 +305,12 @@ def export_static_post_page(post: dict, posts_dir: str = "posts") -> str:
         (post or {}).get("media_type") or "image",
         lane,
         region,
+        seed_text=title,
     )
 
     slug = build_post_slug(title, post_id)
     share_url = f"{SITE_BASE_URL}/posts/{slug}.html"
-    redirect_url = f"{SITE_URL}?post={urllib.parse.quote(post_id)}"
+    redirect_url = get_post_live_url(post)
 
     safe_title = html.escape(title, quote=True)
     safe_desc = html.escape(summary, quote=True)
@@ -429,7 +485,7 @@ def post_to_facebook(caption: str, image_url: str = "", link_url: str = SITE_URL
         return False
 
     clean_caption = plain_social_text(caption, max_len=2000)
-    photo_target = image_url.strip() if is_usable_media_url(image_url) else FALLBACK_BANNERS["trending"]
+    photo_target = image_url.strip() if is_usable_media_url(image_url) else get_fallback_banner("trending", "GLOBAL", clean_caption)
     try:
         photo_resp = requests.post(
             f"https://graph.facebook.com/v26.0/{FB_PAGE_ID}/photos",
@@ -470,7 +526,7 @@ def post_to_linkedin(caption: str, image_url: str = "") -> bool:
         return False
 
     clean_caption = plain_social_text(caption, max_len=2900)
-    photo_target = image_url.strip() if is_usable_media_url(image_url) else FALLBACK_BANNERS["trending"]
+    photo_target = image_url.strip() if is_usable_media_url(image_url) else get_fallback_banner("trending", "GLOBAL", clean_caption)
     li_headers = {
         "Authorization": f"Bearer {LINKEDIN_ACCESS_TOKEN}",
         "Content-Type": "application/json",
@@ -513,7 +569,7 @@ def post_to_linkedin(caption: str, image_url: str = "") -> bool:
 
         img_bytes, _, mime_type = _download_photo_bytes(photo_target)
         if not img_bytes:
-            img_bytes, _, mime_type = _download_photo_bytes(FALLBACK_BANNERS["trending"])
+            img_bytes, _, mime_type = _download_photo_bytes(get_fallback_banner("trending", "GLOBAL", clean_caption))
         if not img_bytes:
             print("[LI] Could not download image bytes for LinkedIn upload.")
             return False
@@ -571,13 +627,13 @@ def post_to_x(caption: str, image_url: str = "", link_url: str = SITE_URL) -> bo
     if not (X_API_KEY and X_API_SECRET and X_ACCESS_TOKEN and X_ACCESS_SECRET):
         return False
 
-    photo_target = image_url.strip() if is_usable_media_url(image_url) else FALLBACK_BANNERS["trending"]
+    photo_target = image_url.strip() if is_usable_media_url(image_url) else get_fallback_banner("trending", "GLOBAL", caption)
     auth = OAuth1(X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET)
 
     try:
         img_bytes, filename, mime_type = _download_photo_bytes(photo_target)
         if not img_bytes:
-            img_bytes, filename, mime_type = _download_photo_bytes(FALLBACK_BANNERS["trending"])
+            img_bytes, filename, mime_type = _download_photo_bytes(get_fallback_banner("trending", "GLOBAL", caption))
         if not img_bytes:
             print("[X] Could not download image bytes for X media upload.")
             return False
@@ -1038,7 +1094,7 @@ def process_daily_betting_slips():
             bookmaker=BOOKMAKER_NAME,
             bookmaker_map=bookmaker_map,
         )
-        banner = FALLBACK_BANNERS["betting"]
+        banner = get_fallback_banner("betting", "GLOBAL", f"slip-{today_iso}")
         tg_ok, _ = send_telegram_raw(caption, banner, parse_mode="HTML")
         fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, banner, SITE_URL)
 
@@ -1109,7 +1165,7 @@ def process_daily_betting_slips():
             bookmaker=b_maker,
             bookmaker_map=bookmaker_map,
         )
-        banner = FALLBACK_BANNERS["betting"]
+        banner = get_fallback_banner("betting", "GLOBAL", f"recap-{today_iso}")
         tg_ok, tg_msg_id = send_telegram_raw(recap_caption, banner, parse_mode="HTML")
         fb_ok, li_ok, x_ok = broadcast_to_social_targets(recap_caption, banner, SITE_URL)
 
@@ -1138,16 +1194,16 @@ def process_daily_betting_slips():
 
 
 # ==============================================================================
-# 4. EXISTING NEWS & FOOTBALL RSS PIPELINE
+# 4. NEWS & FOOTBALL RSS PIPELINE
 # ==============================================================================
 def extract_og_from_article(article_url: str) -> tuple[str, str]:
     if not article_url.startswith("https://"):
         return "", ""
     try:
-        resp = requests.get(article_url, headers=HEADERS_HTTP, timeout=10)
+        resp = requests.get(article_url, headers=HEADERS_HTTP, timeout=10, allow_redirects=True)
         if not resp.ok or not resp.text:
             return "", ""
-        page = resp.text[:120000]
+        page = resp.text[:140000]
 
         og_vid = re.search(
             r'<meta[^>]+(?:property|name)=["\']og:video(?::secure_url)?["\'][^>]+content=["\'](https://[^"\']+)["\']',
@@ -1162,6 +1218,7 @@ def extract_og_from_article(article_url: str) -> tuple[str, str]:
         for pattern in (
             r'<meta[^>]+(?:property|name)=["\']og:image(?::secure_url)?["\'][^>]+content=["\'](https?://[^"\']+)["\']',
             r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+(?:property|name)=["\']og:image(?::secure_url)?["\']',
+            r'<meta[^>]+(?:property|name)=["\']twitter:image(?::src)?["\'][^>]+content=["\'](https?://[^"\']+)["\']',
         ):
             og_img = re.search(pattern, page, re.I)
             if og_img:
@@ -1175,7 +1232,7 @@ def extract_og_from_article(article_url: str) -> tuple[str, str]:
     return "", ""
 
 
-def extract_media_from_entry(entry, article_url: str, lane: str, region: str) -> tuple[str, str]:
+def extract_media_from_entry(entry, article_url: str, lane: str, region: str, title: str = "") -> tuple[str, str]:
     for enc in entry.get("enclosures", []):
         href = html.unescape((enc.get("href") or enc.get("url") or "").strip())
         mime = (enc.get("type") or "").lower()
@@ -1209,7 +1266,7 @@ def extract_media_from_entry(entry, article_url: str, lane: str, region: str) ->
     if og_url:
         return og_url, og_type
 
-    return get_fallback_banner(lane, region), "image"
+    return get_fallback_banner(lane, region, seed_text=title or article_url), "image"
 
 
 def ingest_feeds(max_per_feed: int = 2):
@@ -1234,7 +1291,7 @@ def ingest_feeds(max_per_feed: int = 2):
                 summary = f"{title} — Read full update and join the live discussion."
 
             lane = detect_lane(title, summary, feed_cfg["lane"])
-            media_url, media_type = extract_media_from_entry(entry, link, lane, region)
+            media_url, media_type = extract_media_from_entry(entry, link, lane, region, title=title)
 
             payload = {
                 "title": title,
@@ -1276,13 +1333,13 @@ def build_social_caption(post: dict) -> str:
     title = clean_text(post.get("title", ""), max_len=150)
     summary = clean_text(post.get("summary", ""), max_len=240)
     source = clean_text(post.get("source_name", "DTP Global"), max_len=40)
-    post_share_url = get_post_share_url(post)
+    live_post_url = get_post_live_url(post)
 
     return (
         f"{badge} • {region_label} | {source}\n\n"
         f"{title}\n\n"
         f"{summary}\n\n"
-        f"💬 Comment & Watch Live: {post_share_url}"
+        f"💬 Comment & Watch Live: {live_post_url}"
     )
 
 
@@ -1296,7 +1353,7 @@ def send_telegram_post(post: dict) -> bool:
     media_type = post.get("media_type") or "image"
     lane = post.get("feed_lane") or "trending"
     region = post.get("region") or "GLOBAL"
-    fallback_url = get_fallback_banner(lane, region)
+    fallback_url = get_fallback_banner(lane, region, seed_text=post.get("title") or "")
     base_tg = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
 
     try:
@@ -1349,7 +1406,7 @@ def send_social_webhook(post: dict):
                 "media_url": post.get("media_url"),
                 "media_type": post.get("media_type"),
                 "caption": build_social_caption(post),
-                "site_url": get_post_share_url(post),
+                "site_url": get_post_live_url(post),
                 "hub_url": SITE_URL,
                 "offer_url": GUMROAD_OFFER_URL,
             },
@@ -1379,17 +1436,18 @@ def broadcast_unposted(batch_limit: int = 4):
     for post in reversed(posts):
         post_id = post["id"]
         export_static_post_page(post)
-        share_url = get_post_share_url(post)
+        live_url = get_post_live_url(post)
         caption = build_social_caption(post)
         best_img = pick_best_image_url(
             post.get("media_url") or "",
             post.get("media_type") or "image",
             post.get("feed_lane") or "trending",
             post.get("region") or "GLOBAL",
+            seed_text=post.get("title") or "",
         )
 
         tg_ok = send_telegram_post(post)
-        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, best_img, share_url)
+        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, best_img, live_url)
         send_social_webhook(post)
 
         if tg_ok or fb_ok or li_ok or x_ok:
@@ -1461,7 +1519,7 @@ def export_ai_discovery_files(limit: int = 30):
         region = html.escape(p.get("region") or "GLOBAL")
         lane = html.escape(p.get("feed_lane") or "trending")
         guid = html.escape(str(p.get("id") or p.get("source_url") or title))
-        post_link = html.escape(get_post_share_url(p))
+        post_link = html.escape(get_post_live_url(p))
         media_url = (p.get("media_url") or "").strip()
         enclosure = (
             f'<enclosure url="{html.escape(media_url)}" type="image/jpeg" />'
@@ -1509,7 +1567,7 @@ def export_ai_discovery_files(limit: int = 30):
         t = clean_text(p.get("title", ""), max_len=140)
         s = clean_text(p.get("summary", ""), max_len=200)
         r = p.get("region") or "GLOBAL"
-        p_url = get_post_share_url(p)
+        p_url = get_post_live_url(p)
         lines.append(f"- [{r}] **{t}** — {s} ({p_url})")
 
     with open("llms.txt", "w", encoding="utf-8") as f:

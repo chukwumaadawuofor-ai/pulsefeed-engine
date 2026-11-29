@@ -212,7 +212,7 @@ def _http_get_text(url: str) -> str:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; PulseFeedJobScout/1.0; +https://github.com/chukwumaadawuofor-ai)",
+            "User-Agent": "Mozilla/5.0 (compatible; DTPGlobalJobScout/1.0; +https://dtp-global.github.io/)",
             "Accept": "application/json, application/xml, text/xml, */*",
         },
     )

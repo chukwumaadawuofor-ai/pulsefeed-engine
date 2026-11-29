@@ -1,7 +1,84 @@
 {
-  "updated_at": "2026-11-29T06:59:02Z",
+  "updated_at": "2026-11-29T08:18:18Z",
   "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs.html",
   "jobs": [
+    {
+      "id": "ba6df228-feef-49fd-bcf1-8ef600975b4d",
+      "dedupe_key": "5f63bc2dd36bf0d995c00484",
+      "title": "Appointment Setter",
+      "summary": "Convertros — Start a career in sales with real earning potential! The Remote Appointment Setter plays a key role in driving growth for Convertrosâ U.S. clients by handling inbound leads, building relationships, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/appointment-setter-5f63bc2d.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-appointment-setter-convertros-1138257",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "2beec225-6db9-4534-9f93-bf8cc7a67538",
+      "dedupe_key": "6cb8572ec27eb3d7253f4f32",
+      "title": "Senior Account Manager â Environmental Analytical Services",
+      "summary": "SGS — Company Description SGS is the world's leading Testing, Inspection and Certification company. We operate a network of over 2,700 laboratories and business facilities across 119 countries, supported by a team of…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-account-manager-environmental-analytical-services-6cb8572e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-account-manager-environmental-analytical-services-sgs-1138256",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "cce9634b-492c-4ca3-8058-4b0ab18481b0",
+      "dedupe_key": "764af6106351ab9bb10d26c9",
+      "title": "Clinical Account Executive, Oncology - Charlotte, NC",
+      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/clinical-account-executive-oncology-charlotte-nc-764af610.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-clinical-account-executive-oncology-charlotte-nc-abbvie-1138255",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "f25b407e-b5b1-44d9-9af7-ae7978dd6bbd",
+      "dedupe_key": "a1e381dde93b327802713aee",
+      "title": "Specialty Representative - Virology HCV - (Greater Seattle, Tacoma, WA, Alaska)",
+      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/specialty-representative-virology-hcv-greater-seattle-tacoma-wa-a-a1e381dd.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-specialty-representative-virology-hcv-greater-seattle-tacoma-wa-alaska-abbvie-1138254",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "c943bd91-7f67-42a5-b442-755272e3f114",
+      "dedupe_key": "7b74477b3122cb736c51e47b",
+      "title": "Senior Magento Developer",
+      "summary": "Lemon.io — Headquarters: New York, NY URL: Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-magento-developer-7b74477b.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-magento-developer",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "b04385e7-41ad-4ae8-8c4a-de59ec21d070",
+      "dedupe_key": "1126f7826a553f5551479d22",
+      "title": "Clinic Receptionist",
+      "summary": "Dutchess County SPCA, Inc — Headquarters: Town of Hyde Park, New York, United States URL: Job Description: Clinic Receptionist Reports to : Medical Manager Pay : $19/hour General Position Summary: The Dutchess County…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/clinic-receptionist-1126f782.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/dutchess-county-spca-inc-clinic-receptionist",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "2d8d29a5-4840-4daa-bf98-b23d04729edd",
+      "dedupe_key": "24e4476824833d92d4f67edf",
+      "title": "Resident Solutions Architect",
+      "summary": "Glean — Headquarters: Remote - US About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work AI…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/resident-solutions-architect-24e44768.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/glean-resident-solutions-architect",
+      "date_posted": "2026-11-29"
+    },
     {
       "id": "dd3dbc80-769a-43d3-9f3a-b40e2093aa7d",
       "dedupe_key": "4711b9ed5c3c6ce49802cf3d",
@@ -33,17 +110,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/endoluminal-sales-representative-b97ad08f.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-endoluminal-sales-representative-intuitive-1138251",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "2d8d29a5-4840-4daa-bf98-b23d04729edd",
-      "dedupe_key": "24e4476824833d92d4f67edf",
-      "title": "Resident Solutions Architect",
-      "summary": "Glean — Headquarters: Remote - US About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work AI…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/resident-solutions-architect-24e44768.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/glean-resident-solutions-architect",
       "date_posted": "2026-11-29"
     },
     {
@@ -265,72 +331,6 @@
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/data-scientist-enterprise-analytics-70983444.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-data-scientist-enterprise-analytics-gitlab-1138232",
       "date_posted": "2026-11-29"
-    },
-    {
-      "id": "b15a44db-1372-4196-8103-6722544f63ea",
-      "dedupe_key": "cd8d52061ec58fa3726921ce",
-      "title": "Manager, Forward Deployed Engineering",
-      "summary": "Databricks — Headquarters: Remote - India CSQ227R28 As a Manager (Forward Deployed Engineering) , you will hire & manage Big Data Engineers / Architects and participate in technical and design discussions with regions…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/manager-forward-deployed-engineering-cd8d5206.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/databricks-manager-forward-deployed-engineering",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "a451793a-4c3c-4274-a4aa-960c932f1f72",
-      "dedupe_key": "4f03274f61d0fce17c9a9428",
-      "title": "Senior Data Engineer",
-      "summary": "Lemon.io — Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. Weâve been doing this since 2015, and more than 1,500 companies…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-data-engineer-4f03274f.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-data-engineer-lemon-io-1138229",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "e4cf8c07-285e-4786-ae23-61deb02d4728",
-      "dedupe_key": "1cf32dd036cfe7b7ee906a03",
-      "title": "Demo Specialist I",
-      "summary": "HighLevel — About us HighLevel is an AI-powered business operating system that gives agencies, entrepreneurs and SMBs the infrastructure to build, automate and scale. Today, HighLevel supports SMBs across 150+…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/demo-specialist-i-1cf32dd0.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-demo-specialist-i-highlevel-1138228",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "daac397a-ca74-42be-a1d0-698ebdf6ac5c",
-      "dedupe_key": "8081c4e18523a074a2b3a527",
-      "title": "Account Manager II",
-      "summary": "HighLevel — About us HighLevel is an AI-powered business operating system that gives agencies, entrepreneurs and SMBs the infrastructure to build, automate and scale. Today, HighLevel supports SMBs across 150+…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/account-manager-ii-8081c4e1.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-manager-ii-highlevel-1138227",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "c1367ae1-78c4-4158-85f1-85ec5334109c",
-      "dedupe_key": "fb40148a31ce34cd2243f281",
-      "title": "Offensive Cybersecurity Engineers: Build RL Environments for AI Evaluation",
-      "summary": "Terac — Headquarters: United States URL: What We're Researching We're hiring offensive cybersecurity experts for a long-term paid project focused on AI evaluation. Our goal is to build and harden reinforcement learning…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/offensive-cybersecurity-engineers-build-rl-environments-for-ai-ev-fb40148a.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/terac-offensive-cybersecurity-engineers-build-rl-environments-for-ai-evaluation",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "88cb8454-b2af-4d9e-adfb-e0b4e418cc15",
-      "dedupe_key": "28ffb02e89627e69e904c530",
-      "title": "Support Engineer, PAYGO",
-      "summary": "Exa — Headquarters: URL: About Exa We raised a $250M Series C to build the search engine for AIs. Led by a16z, with existing investors Benchmark, Lightspeed, and YC doubling down, the round brings Exa's valuation to…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/support-engineer-paygo-28ffb02e.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/exa-support-engineer-paygo",
-      "date_posted": "2026-11-28"
     }
   ]
 }

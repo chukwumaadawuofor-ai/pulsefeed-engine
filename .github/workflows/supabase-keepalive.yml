@@ -19,7 +19,18 @@ jobs:
             echo "Missing SUPABASE_URL or SUPABASE_KEY secret."
             exit 1
           fi
-          curl -s -o /dev/null -w "HTTP Status: %{http_code}\n" \
-            "$SUPABASE_URL/rest/v1/prospect_leads?select=id&limit=1" \
+
+          BASE_URL="${SUPABASE_URL#http://}"
+          BASE_URL="${BASE_URL#https://}"
+          BASE_URL="https://${BASE_URL%/}"
+
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${BASE_URL}/rest/v1/prospect_leads?select=id&limit=1" \
             -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY"
+            -H "Authorization: Bearer $SUPABASE_KEY")
+
+          echo "HTTP Status: ${STATUS}"
+          if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 300 ]; then
+            echo "Supabase keep-alive ping returned non-2xx status: ${STATUS}"
+            exit 1
+          fi

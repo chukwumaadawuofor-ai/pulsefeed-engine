@@ -1,4 +1,4 @@
-const CACHE_NAME = "pulsefeed-jobs-v1";
+const CACHE_NAME = "dtp-global-jobs-v1";
 const ASSETS = ["./jobs.html", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {

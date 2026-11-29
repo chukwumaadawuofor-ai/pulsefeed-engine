@@ -1,9 +1,9 @@
 (function () {
-  const container = document.getElementById("pulsefeed-jobs-widget");
+  const container = document.getElementById("dtp-global-jobs-widget");
   if (!container) return;
 
-  const FEED_URL = "https://chukwumaadwuofor-ai.github.io/pulsefeed-engine/jobs.json";
-  const HUB_URL = "https://chukwumaadwuofor-ai.github.io/pulsefeed-engine/jobs.html";
+  const FEED_URL = "https://dtp-global.github.io/jobs.json";
+  const HUB_URL = "https://dtp-global.github.io/jobs.html";
   const limit = Math.min(parseInt(container.getAttribute("data-limit") || "6", 10), 15);
 
   function esc(str) {
@@ -45,7 +45,7 @@
           </div>
           ${itemsHtml}
           <div style="text-align:right;font-size:11px;color:#8b949e;margin-top:4px;">
-            Powered by <a href="${HUB_URL}" target="_blank" rel="noopener noreferrer" style="color:#58a6ff;text-decoration:none;">PulseFeed Jobs</a>
+            Powered by <a href="${HUB_URL}" target="_blank" rel="noopener noreferrer" style="color:#58a6ff;text-decoration:none;">DTP Global Jobs</a>
           </div>
         </div>
       `;

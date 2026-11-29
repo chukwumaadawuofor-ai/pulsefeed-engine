@@ -24,10 +24,11 @@ jobs:
           BASE_URL="${BASE_URL#https://}"
           BASE_URL="https://${BASE_URL%/}"
 
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+          STATUS=$(curl -sS --max-time 20 --retry 2 --retry-delay 3 \
+            -o /dev/null -w "%{http_code}" \
             "${BASE_URL}/rest/v1/prospect_leads?select=id&limit=1" \
             -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY")
+            -H "Authorization: Bearer $SUPABASE_KEY" || echo "000")
 
           echo "HTTP Status: ${STATUS}"
           if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 300 ]; then

@@ -3,6 +3,10 @@ import os
 import re
 import requests
 
+DTP_GLOBAL_PORTAL_URL = (
+    os.environ.get("DTP_GLOBAL_PORTAL_URL", "https://dtp-global.github.io/").strip().rstrip("/")
+    + "/"
+)
 BETLOY_API_KEY = os.environ.get("BETLOY_API_KEY", "").strip()
 BETLOY_API_BASE = (
     os.environ.get("BETLOY_API_BASE", "https://api.betloy.com/v1").strip().rstrip("/")
@@ -161,3 +165,14 @@ def resolve_bookmaker_codes(
         }
 
     return results
+
+
+def format_booking_codes_block(resolved: dict[str, dict]) -> str:
+    """Formats resolved booking codes into a clean text block branded for DTP Global."""
+    lines = ["⚽ DTP Global Booking Codes"]
+    for entry in resolved.values():
+        name = entry.get("name", "Bookmaker")
+        code = entry.get("code") or "—"
+        lines.append(f"• {name}: {code}")
+    lines.append(f"🌐 {DTP_GLOBAL_PORTAL_URL}")
+    return "\n".join(lines)

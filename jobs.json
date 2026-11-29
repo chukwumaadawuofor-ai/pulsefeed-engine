@@ -1,7 +1,51 @@
 {
-  "updated_at": "2026-11-29T00:54:08Z",
+  "updated_at": "2026-11-29T02:08:55Z",
   "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs.html",
   "jobs": [
+    {
+      "id": "734df9fd-e724-4ef4-8f35-2def8c45ad5e",
+      "dedupe_key": "fb1a91ca2d957b08fa223fa2",
+      "title": "Senior Software Engineer, Cloud Networking",
+      "summary": "Vultr — Who We Are Vultr is on a mission to make high-performance cloud infrastructure easy to use, affordable, and locally accessible for enterprises and AI innovators around the world. With 33 global cloud data center…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-software-engineer-cloud-networking-fb1a91ca.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-cloud-networking-vultr-1138239",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "94391955-bff1-446d-9059-17d78244eef0",
+      "dedupe_key": "f548b1c5b1cf7197ad01b51f",
+      "title": "Senior Full-stack Engineer (React/Node) (Backend-Focused) - Real Estate - Brazil/Remote",
+      "summary": "Truelogic Software — About Truelogic At Truelogic we are a leading provider of nearshore staff augmentation services headquartered in New York. For over two decades, weâve been delivering top-tier technology solutions…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Latin America",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-full-stack-engineer-react-node-backend-focused-real-estate-f548b1c5.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-react-node-backend-focused-real-estate-brazil-remote-truelogic-software-1138238",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "ae84c406-8454-401e-a0e8-529392e70dba",
+      "dedupe_key": "f1d230ea410869e13fa8d560",
+      "title": "Senior Data Engineer - Real Estate",
+      "summary": "Truelogic Software — About Truelogic At Truelogic we are a leading provider of nearshore staff augmentation services headquartered in New York. For over two decades, weâve been delivering top-tier technology solutions…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Latin America",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-data-engineer-real-estate-f1d230ea.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-data-engineer-real-estate-truelogic-software-1138237",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "c0cdf182-dcbe-4900-835a-db770cb7092d",
+      "dedupe_key": "58ef144d08d020739bc280c5",
+      "title": "Senior Data Engineer - Real Estate - Brazil",
+      "summary": "Truelogic Software — About Truelogic At Truelogic we are a leading provider of nearshore staff augmentation services headquartered in New York. For over two decades, weâve been delivering top-tier technology solutions…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Latin America",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-data-engineer-real-estate-brazil-58ef144d.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-data-engineer-real-estate-brazil-truelogic-software-1138236",
+      "date_posted": "2026-11-29"
+    },
     {
       "id": "7ee7ab23-5d39-45c4-8b14-2a26d4321542",
       "dedupe_key": "a250d57e0306a5cb48e8b97f",
@@ -286,50 +330,6 @@
       "location_or_type": "Canada Only",
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-software-engineer-a2860521.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-3y-health-1138212",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "1fe854a7-6d0d-49d0-b7f1-c1096b30fd4e",
-      "dedupe_key": "cc7d6f59cbe61b225098405c",
-      "title": "Software Engineer - Backend",
-      "summary": "Sardine — Who we are: Sardine is the leading agentic risk platform for fighting financial crime. Our integrated solution unifies data across risk teams to help organizations stop fraud in real time, prevent AI-driven…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Asia",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/software-engineer-backend-cc7d6f59.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-software-engineer-backend-sardine-1138211",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "9175c82c-eb67-4bb3-966b-c15578148670",
-      "dedupe_key": "ef9022a445736d47c5fe9a8b",
-      "title": "Manager, DC Commercial Diligence",
-      "summary": "Vultr — Who We Are Vultr is on a mission to make high-performance cloud infrastructure easy to use, affordable, and locally accessible for enterprises and AI innovators around the world. With 33 global cloud data center…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/manager-dc-commercial-diligence-ef9022a4.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-dc-commercial-diligence-vultr-1138210",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "642c1d2b-cf49-4dc5-8c15-9906393a80b1",
-      "dedupe_key": "8180cc5f7fa399ada8aa09b2",
-      "title": "Social Media & Community Manager",
-      "summary": "The Global Talent Co. — Social Media & Community Manager Full-time (flexible, results-based hours), Remote About Us At The Global Talent Co., we provide opportunities to work with leading innovative technology companies…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Africa",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/social-media-community-manager-8180cc5f.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-social-media-community-manager-the-global-talent-co-1138206",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "8c9f47a0-9826-4aa4-8898-d23a65a4db32",
-      "dedupe_key": "b825e189ef30cdbd404d6f11",
-      "title": "Associate, External Resource Management",
-      "summary": "Snowflake — At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/associate-external-resource-management-b825e189.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-associate-external-resource-management-snowflake-1138208",
       "date_posted": "2026-11-28"
     }
   ]

@@ -14,7 +14,7 @@ SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID", "@PulseFeedNG").strip()
 
-SITE_BASE_URL = "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine"
+SITE_BASE_URL = os.getenv("SITE_BASE_URL", "https://dtp-global.github.io").strip().rstrip("/")
 GUMROAD_URL = "https://chukwuma448.gumroad.com/"
 
 MOJIBAKE_MAP = {
@@ -159,7 +159,7 @@ def fetch_remoteok(limit: int = 15) -> list[dict]:
     try:
         resp = requests.get(
             "https://remoteok.com/api",
-            headers={"User-Agent": "PulseFeedJobsBot/1.0"},
+            headers={"User-Agent": "DTPGlobalJobsBot/1.0"},
             timeout=20,
         )
         resp.raise_for_status()
@@ -205,7 +205,7 @@ def fetch_weworkremotely(limit: int = 15) -> list[dict]:
         try:
             resp = requests.get(
                 feed_url,
-                headers={"User-Agent": "PulseFeedJobsBot/1.0"},
+                headers={"User-Agent": "DTPGlobalJobsBot/1.0"},
                 timeout=20,
             )
             resp.raise_for_status()
@@ -271,7 +271,7 @@ def send_telegram_alert(job: dict) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHANNEL_ID:
         return
     title = clean_text(job.get("title", "New Remote Job"), 140)
-    source = clean_text(job.get("source_name", "PulseFeed"), 60)
+    source = clean_text(job.get("source_name", "DTP Global"), 60)
     loc = clean_text(job.get("location_or_type", "Remote"), 60)
     summary = clean_text(job.get("summary", ""), 200)
     slug = slugify(title, job.get("dedupe_key") or title)
@@ -373,7 +373,7 @@ def build_static_files(jobs: list[dict]) -> None:
         dkey = str(job.get("dedupe_key") or jid)
         title = clean_text(job.get("title", "Remote Opportunity"), 140)
         summary = clean_text(job.get("summary", ""), 420)
-        source = clean_text(job.get("source_name", "PulseFeed"), 60)
+        source = clean_text(job.get("source_name", "DTP Global"), 60)
         loc = clean_text(job.get("location_or_type", "Remote"), 80)
         apply_url = normalize_str(job.get("apply_url") or f"{SITE_BASE_URL}/jobs.html").strip()
         img_url = pick_job_image(title, summary, loc, job.get("image_url") or "")
@@ -395,7 +395,7 @@ def build_static_files(jobs: list[dict]) -> None:
             "description": f"<p>{html.escape(summary)}</p><p>Location: {html.escape(loc)}. Source: {html.escape(source)}.</p>",
             "identifier": {
                 "@type": "PropertyValue",
-                "name": "PulseFeed Jobs",
+                "name": "DTP Global Jobs",
                 "value": dkey,
             },
             "datePosted": date_posted,
@@ -419,11 +419,11 @@ def build_static_files(jobs: list[dict]) -> None:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(title)} — Remote Job | PulseFeed</title>
+  <title>{html.escape(title)} — Remote Job | DTP Global</title>
   <meta name="description" content="{html.escape(summary[:155])}" />
   <link rel="canonical" href="{canonical_url}" />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="PulseFeed NG" />
+  <meta property="og:site_name" content="DTP Global" />
   <meta property="og:title" content="{html.escape(title)} — Remote Job" />
   <meta property="og:description" content="{html.escape(summary[:155])}" />
   <meta property="og:url" content="{canonical_url}" />
@@ -466,7 +466,7 @@ def build_static_files(jobs: list[dict]) -> None:
     <aside class="promo">
       <strong style="color:#ff90e8;font-size:0.82rem;text-transform:uppercase;">Creator Toolkit &amp; Remote Guides</strong>
       <h2 style="font-size:1.05rem;margin:6px 0;">Boost Your Remote Income with Automation &amp; Digital Kits</h2>
-      <p style="font-size:0.88rem;color:#8b949e;margin:0 0 12px;">Explore e-books, templates, and community offers on PulseFeed.</p>
+      <p style="font-size:0.88rem;color:#8b949e;margin:0 0 12px;">Explore e-books, templates, and community offers on DTP Global.</p>
       <a class="btn btn-pink" href="{GUMROAD_URL}" target="_blank" rel="noopener noreferrer">Visit Gumroad Store →</a>
     </aside>
   </div>
@@ -516,7 +516,7 @@ def build_static_files(jobs: list[dict]) -> None:
     rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>PulseFeed Remote Jobs &amp; Digital Offers</title>
+    <title>DTP Global Remote Jobs &amp; Digital Offers</title>
     <link>{SITE_BASE_URL}/jobs.html</link>
     <description>Live worldwide remote jobs, tech roles, and creator marketplace drops updated automatically.</description>
     <language>en-us</language>

@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ViralHook AI — Faceless Shorts, Reels &amp; TikTok Studio</title>
+<title>ViralHook AI — Faceless Shorts, Reels &amp; TikTok Studio | DTP Global</title>
+<meta name="description" content="Turn any topic or product into scroll-stopping hooks, word-for-word scripts, scene-by-scene AI B-roll prompts, and viral captions.">
+<link rel="canonical" href="https://dtp-global.github.io/">
+<meta property="og:title" content="ViralHook AI — Faceless Shorts, Reels &amp; TikTok Studio | DTP Global">
+<meta property="og:description" content="Turn any topic or product into scroll-stopping hooks, word-for-word scripts, scene-by-scene AI B-roll prompts, and viral captions.">
+<meta property="og:url" content="https://dtp-global.github.io/">
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: #090d16; color: #e2e8f0; margin: 0; padding: 18px; display: flex; justify-content: center; }
@@ -26,6 +31,9 @@
   .actions { display: flex; gap: 10px; margin-top: 12px; }
   .sec-btn { flex: 1; background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 11px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .sec-btn:hover { border-color: #38bdf8; }
+  .footer-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #1f2937; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .footer-note a { color: #38bdf8; text-decoration: none; }
+  .footer-note a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -76,9 +84,15 @@
       <button type="button" class="sec-btn" onclick="downloadTxt()">⬇️ Download .TXT</button>
     </div>
   </div>
+
+  <div class="footer-note">
+    <span>DTP Global Creator Suite</span>
+    <a href="https://dtp-global.github.io/" target="_blank" rel="noopener noreferrer">dtp-global.github.io</a>
+  </div>
 </div>
 
 <script>
+  const GEMINI_MODEL = "gemini-3.8-flash";
   const keyInput = document.getElementById("apiKey");
   keyInput.value = localStorage.getItem("vh_gemini_key") || "";
   keyInput.addEventListener("input", () => localStorage.setItem("vh_gemini_key", keyInput.value.trim()));
@@ -111,7 +125,7 @@ Structure the output cleanly into these 4 sections:
 4. VIRAL CAPTION, TITLE IDEAS & SEO HASHTAGS`;
 
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })

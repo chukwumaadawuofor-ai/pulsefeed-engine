@@ -4,7 +4,9 @@ import re
 import requests
 
 BETLOY_API_KEY = os.environ.get("BETLOY_API_KEY", "").strip()
-BETLOY_API_BASE = os.environ.get("BETLOY_API_BASE", "https://api.betloy.com/v1").strip().rstrip("/")
+BETLOY_API_BASE = (
+    os.environ.get("BETLOY_API_BASE", "https://api.betloy.com/v1").strip().rstrip("/")
+)
 BOOKMAKER_CODES_JSON = os.environ.get("BOOKMAKER_CODES_JSON", "").strip()
 
 BOOKMAKER_REGISTRY = {
@@ -29,6 +31,8 @@ BOOKMAKER_REGISTRY = {
         "env_var": "MSPORT_BOOKING_CODE",
     },
 }
+
+_CONVERSION_CACHE: dict[tuple[str, str, str], str] = {}
 
 
 def normalize_bookmaker_key(name: str) -> str:
@@ -73,6 +77,11 @@ def _convert_via_betloy(seed_code: str, from_key: str, to_key: str) -> str:
     """Converts a single seed booking code to another bookmaker via Betloy API."""
     if not BETLOY_API_KEY or not seed_code or from_key == to_key:
         return ""
+
+    cache_key = (seed_code, from_key, to_key)
+    if cache_key in _CONVERSION_CACHE:
+        return _CONVERSION_CACHE[cache_key]
+
     from_slug = BOOKMAKER_REGISTRY[from_key]["betloy_slug"]
     to_slug = BOOKMAKER_REGISTRY[to_key]["betloy_slug"]
     try:
@@ -90,16 +99,22 @@ def _convert_via_betloy(seed_code: str, from_key: str, to_key: str) -> str:
             timeout=20,
         )
         if not resp.ok:
-            print(f"[BOOKER] Betloy {from_slug}->{to_slug} HTTP {resp.status_code}: {resp.text[:160]}")
+            print(
+                f"[BOOKER] Betloy {from_slug}->{to_slug} HTTP {resp.status_code}: {resp.text[:160]}"
+            )
+            _CONVERSION_CACHE[cache_key] = ""
             return ""
+
         payload = resp.json() if resp.text else {}
         data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
         converted = clean_code(str(data.get("converted_code") or data.get("code") or ""))
         if converted:
             print(f"[BOOKER] Converted {from_slug} ({seed_code}) -> {to_slug} ({converted})")
+        _CONVERSION_CACHE[cache_key] = converted
         return converted
     except Exception as exc:
         print(f"[BOOKER] Betloy request failed for {to_slug}: {exc}")
+        _CONVERSION_CACHE[cache_key] = ""
         return ""
 
 

@@ -1,7 +1,51 @@
 {
-  "updated_at": "2026-11-29T05:54:01Z",
+  "updated_at": "2026-11-29T06:59:02Z",
   "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs.html",
   "jobs": [
+    {
+      "id": "dd3dbc80-769a-43d3-9f3a-b40e2093aa7d",
+      "dedupe_key": "4711b9ed5c3c6ce49802cf3d",
+      "title": "Account Manager",
+      "summary": "Veremark — Company Description Veremark is a remote-first HR tech scale-up on a mission to help the world trust faster. We started with background and reference checking, pioneering an entirely new approach through…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/account-manager-4711b9ed.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-manager-veremark-1138253",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "4125d09f-dcfa-4096-8975-74e58793e3d2",
+      "dedupe_key": "ed40806f700321d7175bb3d9",
+      "title": "Clinical Sales Representative",
+      "summary": "Intuitive — Company Description At Intuitive, we are united behind our mission: we believe that minimally invasive care is life-enhancing care. Through ingenuity and intelligent technology, we expand the potential of…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/clinical-sales-representative-ed40806f.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-clinical-sales-representative-intuitive-1138252",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "812a9961-af81-476d-b846-fa25db1f361a",
+      "dedupe_key": "b97ad08f6beda87599091846",
+      "title": "Endoluminal Sales Representative",
+      "summary": "Intuitive — Company Description It started with a simple idea: what if surgery could be less invasive and recovery less painful? Nearly 30 years later, that question still fuels everything we do at Intuitive. As a…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/endoluminal-sales-representative-b97ad08f.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-endoluminal-sales-representative-intuitive-1138251",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "2d8d29a5-4840-4daa-bf98-b23d04729edd",
+      "dedupe_key": "24e4476824833d92d4f67edf",
+      "title": "Resident Solutions Architect",
+      "summary": "Glean — Headquarters: Remote - US About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work AI…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/resident-solutions-architect-24e44768.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/glean-resident-solutions-architect",
+      "date_posted": "2026-11-29"
+    },
     {
       "id": "3bd72a8e-f8a8-4c50-9aa6-33eeda49d003",
       "dedupe_key": "fbfab90968f7db1873ca9eef",
@@ -80,6 +124,17 @@
       "date_posted": "2026-11-29"
     },
     {
+      "id": "8566b54b-17d0-48ab-b64c-1a316d42ba46",
+      "dedupe_key": "ce505488e41be1e2e98a723d",
+      "title": "CAD scripting Expert",
+      "summary": "Toptal — Headquarters: Overview We are building evaluation benchmarks that test whether AI agents can complete real professional work from start to finish. We are hiring expert mechanical design and CAD automation…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/cad-scripting-expert-ce505488.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/toptal-cad-scripting-expert",
+      "date_posted": "2026-11-29"
+    },
+    {
       "id": "1a04b969-623c-442c-84d8-d0e880f65c45",
       "dedupe_key": "6c5701b6f1656576f495a583",
       "title": "Commercial Counsel - Germany",
@@ -121,17 +176,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-product-manager-custody-6bdf4c56.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-product-manager-custody-paxos-1138241",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "8566b54b-17d0-48ab-b64c-1a316d42ba46",
-      "dedupe_key": "ce505488e41be1e2e98a723d",
-      "title": "CAD scripting Expert",
-      "summary": "Toptal — Headquarters: Overview We are building evaluation benchmarks that test whether AI agents can complete real professional work from start to finish. We are hiring expert mechanical design and CAD automation…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/cad-scripting-expert-ce505488.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/toptal-cad-scripting-expert",
       "date_posted": "2026-11-29"
     },
     {
@@ -267,28 +311,6 @@
       "date_posted": "2026-11-28"
     },
     {
-      "id": "f1b8edb2-9ea3-404d-b005-b2cd9b6330cf",
-      "dedupe_key": "77b29a78d35d815178d854d7",
-      "title": "Area Sales Representative",
-      "summary": "Intuitive — Company Description It started with a simple idea: what if surgery could be less invasive and recovery less painful? Nearly 30 years later, that question still fuels everything we do at Intuitive . As a…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Canada Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/area-sales-representative-77b29a78.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-area-sales-representative-intuitive-1138226",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "91472685-fff4-413d-8a37-3451583c1fc3",
-      "dedupe_key": "dfa45a463ef4f07feffa1bb1",
-      "title": "Strategic Account Manager - Louisiana and Mississippi",
-      "summary": "AbbVie — Company Description About AbbVie At Allergan Aesthetics, an AbbVie company, we develop, manufacture, and market a portfolio of leading aesthetics brands and products. Our aesthetics portfolio includes facial…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/strategic-account-manager-louisiana-and-mississippi-dfa45a46.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-strategic-account-manager-louisiana-and-mississippi-abbvie-1138225",
-      "date_posted": "2026-11-28"
-    },
-    {
       "id": "c1367ae1-78c4-4158-85f1-85ec5334109c",
       "dedupe_key": "fb40148a31ce34cd2243f281",
       "title": "Offensive Cybersecurity Engineers: Build RL Environments for AI Evaluation",
@@ -308,28 +330,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/support-engineer-paygo-28ffb02e.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/exa-support-engineer-paygo",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "a6b06805-bcb1-451f-8549-e8f0316230b6",
-      "dedupe_key": "5ffcae99069523cdd32b3d8a",
-      "title": "Diagnostic Specialist - Appalachia",
-      "summary": "EVERSANA — Company Description At EVERSANA, we are proud to be a Great Place to Work across the globe. Weâre fueled by our vision to create a healthier world. How? Our global team of more than 6,000 employees is…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/diagnostic-specialist-appalachia-5ffcae99.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-diagnostic-specialist-appalachia-eversana-1138224",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "f6cdf732-42fd-4a80-b591-52574d652055",
-      "dedupe_key": "8dc269db3630526d600fdcda",
-      "title": "Social Systems Lead Auditor - North UK",
-      "summary": "SGS — Company Description We are SGS â the world's leading testing, inspection and certification company. We are recognized as the global benchmark for sustainability, quality and integrity. Our 99,600 employees…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/social-systems-lead-auditor-north-uk-8dc269db.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-social-systems-lead-auditor-north-uk-sgs-1138223",
       "date_posted": "2026-11-28"
     }
   ]

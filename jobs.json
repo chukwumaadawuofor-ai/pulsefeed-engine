@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-11-29T08:18:18Z",
+  "updated_at": "2026-11-29T09:22:25Z",
   "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs.html",
   "jobs": [
+    {
+      "id": "b04385e7-41ad-4ae8-8c4a-de59ec21d070",
+      "dedupe_key": "1126f7826a553f5551479d22",
+      "title": "Clinic Receptionist",
+      "summary": "Dutchess County SPCA, Inc — Headquarters: Town of Hyde Park, New York, United States URL: Job Description: Clinic Receptionist Reports to : Medical Manager Pay : $19/hour General Position Summary: The Dutchess County…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/clinic-receptionist-1126f782.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/dutchess-county-spca-inc-clinic-receptionist",
+      "date_posted": "2026-11-29"
+    },
     {
       "id": "ba6df228-feef-49fd-bcf1-8ef600975b4d",
       "dedupe_key": "5f63bc2dd36bf0d995c00484",
@@ -58,17 +69,6 @@
       "date_posted": "2026-11-29"
     },
     {
-      "id": "b04385e7-41ad-4ae8-8c4a-de59ec21d070",
-      "dedupe_key": "1126f7826a553f5551479d22",
-      "title": "Clinic Receptionist",
-      "summary": "Dutchess County SPCA, Inc — Headquarters: Town of Hyde Park, New York, United States URL: Job Description: Clinic Receptionist Reports to : Medical Manager Pay : $19/hour General Position Summary: The Dutchess County…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/clinic-receptionist-1126f782.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/dutchess-county-spca-inc-clinic-receptionist",
-      "date_posted": "2026-11-29"
-    },
-    {
       "id": "2d8d29a5-4840-4daa-bf98-b23d04729edd",
       "dedupe_key": "24e4476824833d92d4f67edf",
       "title": "Resident Solutions Architect",
@@ -113,17 +113,6 @@
       "date_posted": "2026-11-29"
     },
     {
-      "id": "3bd72a8e-f8a8-4c50-9aa6-33eeda49d003",
-      "dedupe_key": "fbfab90968f7db1873ca9eef",
-      "title": "Clinical Account Executive, Oncology - New Jersey",
-      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/clinical-account-executive-oncology-new-jersey-fbfab909.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-clinical-account-executive-oncology-new-jersey-abbvie-1138250",
-      "date_posted": "2026-11-29"
-    },
-    {
       "id": "4387a586-d636-4a33-a0b2-9f18526c237a",
       "dedupe_key": "67600384750286e03a78a534",
       "title": "Principal AI translation architect 200 languages Rust",
@@ -132,6 +121,17 @@
       "location_or_type": "US Only",
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/principal-ai-translation-architect-200-languages-rust-67600384.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-principal-ai-translation-architect-200-languages-rust-travoom-1138249",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "3bd72a8e-f8a8-4c50-9aa6-33eeda49d003",
+      "dedupe_key": "fbfab90968f7db1873ca9eef",
+      "title": "Clinical Account Executive, Oncology - New Jersey",
+      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/clinical-account-executive-oncology-new-jersey-fbfab909.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-clinical-account-executive-oncology-new-jersey-abbvie-1138250",
       "date_posted": "2026-11-29"
     },
     {

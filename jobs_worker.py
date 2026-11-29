@@ -98,11 +98,20 @@ def pick_job_image(title: str, summary: str, location: str = "", explicit_url: s
         return candidate
 
     hay = f"{title} {summary} {location}".lower()
-    if re.search(r"\b(engineer|developer|software|python|react|devops|cloud|data|qa|full[- ]?stack|backend|frontend|ai|ml|security)\b", hay):
+    if re.search(
+        r"\b(engineer|developer|software|python|react|devops|cloud|data|qa|full[- ]?stack|backend|frontend|ai|ml|security)\b",
+        hay,
+    ):
         return CATEGORY_IMAGES["tech"]
-    if re.search(r"\b(support|customer|assistant|operations|ops|accountant|tax|coordinator|administrator|sales|success)\b", hay):
+    if re.search(
+        r"\b(support|customer|assistant|operations|ops|accountant|tax|coordinator|administrator|sales|success)\b",
+        hay,
+    ):
         return CATEGORY_IMAGES["support"]
-    if re.search(r"\b(writer|writing|content|copywriter|editor|design|designer|ui|ux|marketing|social media)\b", hay):
+    if re.search(
+        r"\b(writer|writing|content|copywriter|editor|design|designer|ui|ux|marketing|social media)\b",
+        hay,
+    ):
         return CATEGORY_IMAGES["writing"]
     return CATEGORY_IMAGES["remote"]
 
@@ -267,15 +276,14 @@ def send_telegram_alert(job: dict) -> None:
     summary = clean_text(job.get("summary", ""), 200)
     slug = slugify(title, job.get("dedupe_key") or title)
     page_url = f"{SITE_BASE_URL}/jobs/{slug}.html"
-    img_url = pick_job_image(title, summary, loc, job.get("image_url") or "")
+    img_url = job.get("image_url") or pick_job_image(title, summary, loc, "")
 
     text = (
         f"🚀 <b>NEW REMOTE JOB</b>\n\n"
         f"💼 <b>{html.escape(title)}</b>\n"
         f"🌍 {html.escape(loc)} • via {html.escape(source)}\n\n"
         f"{html.escape(summary)}\n\n"
-        f"👉 <b>View &amp; Apply:</b> {page_url}\n"
-        f"🛒 <b>Jobs &amp; Market Hub:</b> {SITE_BASE_URL}/jobs.html"
+        f"👉 <b>View &amp; Apply:</b> {page_url}"
     )
     base_tg = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
     try:

@@ -29,11 +29,11 @@ FORCE_PROMO_BANNER = os.environ.get("FORCE_PROMO_BANNER", "").strip().lower() in
 
 WAT_TZ = timezone(timedelta(hours=1))
 
-SITE_URL = "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/"
-JOBS_URL = "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs.html"
+SITE_URL = "https://dtp-global.github.io/"
+JOBS_URL = "https://dtp-global.github.io/jobs.html"
 GUMROAD_OFFER_URL = (
     "https://chukwuma448.gumroad.com/l/dvfhm"
-    "?utm_source=pulsefeed&utm_medium=social_auto&utm_campaign=viralhook_ai"
+    "?utm_source=dtp_global&utm_medium=social_auto&utm_campaign=viralhook_ai"
 )
 PROMO_BANNER_URL = (
     "https://images.unsplash.com/photo-1551288049-bebda4e38f71"
@@ -444,7 +444,7 @@ def post_to_linkedin(caption: str, image_url: str = "") -> bool:
                             {
                                 "status": "READY",
                                 "media": asset_urn,
-                                "title": {"text": "PulseFeed Update"},
+                                "title": {"text": "DTP Global Update"},
                             }
                         ],
                     }
@@ -826,7 +826,7 @@ def format_daily_slip_post(
     bookmaker_map: dict[str, dict] | None = None,
 ) -> str:
     lines = [
-        f"⚽🔥 <b>PULSEFEED SMART COMBO SLIP ({html.escape(slip_date_str)})</b>",
+        f"⚽🔥 <b>DTP GLOBAL SMART COMBO SLIP ({html.escape(slip_date_str)})</b>",
         f"📊 Combined Odds: <b>{total_odds:.2f}x</b> (Safe Bankers + Big Value)",
     ]
     lines.extend(_booking_header_lines(bookmaker, booking_code, bookmaker_map=bookmaker_map))
@@ -948,7 +948,7 @@ def process_daily_betting_slips():
                     headers={**HEADERS_SB, "Prefer": "resolution=merge-duplicates,return=minimal"},
                     json={
                         "slip_date": today_iso,
-                        "title": f"PulseFeed Smart Combo Slip {today_iso}",
+                        "title": f"DTP Global Smart Combo Slip {today_iso}",
                         "bookmaker": BOOKMAKER_NAME,
                         "booking_code": effective_code,
                         "total_odds": total_odds,
@@ -1174,7 +1174,7 @@ def build_social_caption(post: dict) -> str:
     region_label = REGION_LABELS.get(post.get("region") or "GLOBAL", "🌍 Global")
     title = clean_text(post.get("title", ""), max_len=150)
     summary = clean_text(post.get("summary", ""), max_len=240)
-    source = clean_text(post.get("source_name", "PulseFeed"), max_len=40)
+    source = clean_text(post.get("source_name", "DTP Global"), max_len=40)
 
     return (
         f"{badge} • {region_label} | {source}\n\n"
@@ -1370,7 +1370,7 @@ def export_ai_discovery_files(limit: int = 30):
     feed_xml = f"""<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
-    <title>PulseFeed — Breaking News, Trending &amp; Football</title>
+    <title>DTP Global — Breaking News, Trending &amp; Football</title>
     <link>{SITE_URL}</link>
     <description>Real-time global and regional breaking news, football updates, remote jobs, and creator tools.</description>
     <lastBuildDate>{now_rfc}</lastBuildDate>
@@ -1382,12 +1382,12 @@ def export_ai_discovery_files(limit: int = 30):
         f.write(feed_xml)
 
     lines = [
-        "# PulseFeed",
+        "# DTP Global",
         "",
         "> Real-time global and regional breaking news, trending stories, football updates, remote job listings, and creator monetization tools.",
         "",
         "## Core Pages",
-        f"- [PulseFeed Live Timeline]({SITE_URL}): Real-time breaking news, trending updates, and football feed across Nigeria (NG), UK, US, Europe (EU), Australia (AU), and Global.",
+        f"- [DTP Global Live Timeline]({SITE_URL}): Real-time breaking news, trending updates, and football feed across Nigeria (NG), UK, US, Europe (EU), Australia (AU), and Global.",
         f"- [Remote Jobs, Marketplace & Sponsorships]({JOBS_URL}): Curated remote work opportunities, digital offers, and sponsorship placements.",
         f"- [ViralHook AI Script Studio]({GUMROAD_OFFER_URL}): Featured AI script and hook generator for faceless Shorts, Reels, and TikTok creators ($39+).",
         "",

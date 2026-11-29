@@ -29,3 +29,14 @@ jobs:
           TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
           DTP_GLOBAL_PORTAL_URL: "https://dtp-global.github.io/"
         run: python job_scout.py
+
+      # Uncomment below if job_scout.py writes/updates static files in the repo:
+      # - name: Commit and push updated job files
+      #   run: |
+      #     git config user.name "dtp-global-bot"
+      #     git config user.email "bot@users.noreply.github.com"
+      #     git add -A
+      #     if ! git diff --staged --quiet; then
+      #       git commit -m "chore: sync DTP Global remote jobs"
+      #       git push
+      #     fi

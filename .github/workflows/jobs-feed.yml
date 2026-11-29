@@ -23,12 +23,13 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
-      - name: Run jobs_worker.py
+      - name: Run DTP Global jobs_worker.py
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SITE_BASE_URL: "https://dtp-global.github.io"
         run: python jobs_worker.py
 
       - name: Auto-commit updated feeds and SEO job pages
@@ -37,6 +38,7 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add jobs.json jobs.xml sitemap.xml robots.txt jobs/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update remote jobs, RSS feed, and SEO pages"
+            git commit -m "chore(dtp-global): update remote jobs, RSS feed, and SEO pages"
+            git pull --rebase --autostash origin HEAD
             git push
           fi

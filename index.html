@@ -4,35 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0f14" />
-  <meta name="description" content="PulseFeed delivers real-time breaking news, trending stories, football updates across Nigeria, UK, US, Europe, Australia, and Global feeds, plus remote jobs and creator tools." />
-  <link rel="canonical" href="https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/" />
+  <meta name="description" content="DPT (Divine Praising & Thanksgiving) delivers real-time breaking news, trending stories, football updates across Nigeria, UK, US, Europe, Australia, and Global feeds, plus remote jobs and creator tools." />
+  <link rel="canonical" href="https://chukwumaadawuofor-ai.github.io/dpt/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="PulseFeed NG" />
+  <meta property="og:site_name" content="DPT — Divine Praising & Thanksgiving" />
   <meta property="og:locale" content="en_NG" />
-  <meta property="og:title" content="PulseFeed — Breaking News, Trending &amp; Football" />
-  <meta property="og:description" content="Live regional and global breaking news, football updates, remote jobs, and creator tools." />
-  <meta property="og:url" content="https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/" />
+  <meta property="og:title" content="DPT — Divine Praising &amp; Thanksgiving | Live News, Football &amp; Opportunities" />
+  <meta property="og:description" content="Live regional and global breaking news, football updates, remote jobs, and creator tools by Divine Praising & Thanksgiving." />
+  <meta property="og:url" content="https://chukwumaadawuofor-ai.github.io/dpt/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=85" />
   <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=85" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="PulseFeed NG Breaking News, Trending & Football" />
+  <meta property="og:image:alt" content="DPT — Divine Praising & Thanksgiving" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/" />
-  <meta name="twitter:title" content="PulseFeed — Breaking News, Trending &amp; Football" />
+  <meta name="twitter:url" content="https://chukwumaadawuofor-ai.github.io/dpt/" />
+  <meta name="twitter:title" content="DPT — Divine Praising &amp; Thanksgiving" />
   <meta name="twitter:description" content="Live regional and global breaking news, football updates, remote jobs, and creator tools." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=85" />
-  <meta name="twitter:image:alt" content="PulseFeed NG Breaking News, Trending & Football" />
+  <meta name="twitter:image:alt" content="DPT — Divine Praising & Thanksgiving" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="alternate" type="application/rss+xml" title="PulseFeed RSS" href="./feed.xml" />
-  <title>PulseFeed — Breaking News, Trending &amp; Football</title>
+  <link rel="alternate" type="application/rss+xml" title="DPT RSS" href="./feed.xml" />
+  <title>DPT — Divine Praising &amp; Thanksgiving</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "PulseFeed",
-    "url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/",
+    "name": "DPT",
+    "alternateName": "Divine Praising and Thanksgiving",
+    "url": "https://chukwumaadawuofor-ai.github.io/dpt/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Divine Praising and Thanksgiving"
+    },
     "description": "Real-time breaking news, trending topics, football updates, remote jobs, and creator tools."
   }
   </script>
@@ -52,6 +57,7 @@
       --blue: #58a6ff;
       --breaking: #f85149;
       --trending: #f0883e;
+      --gold: #e3b341;
       --sponsor-accent: #d2a8ff;
       --sponsor-cta: #e6edf3;
       --sponsor-cta-text: #0b0f14;
@@ -64,7 +70,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding: 0 14px 32px;
+      padding: 0 14px 36px;
       font-variant-numeric: tabular-nums;
     }
     .container { max-width: 660px; margin: 0 auto; }
@@ -74,7 +80,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 15, 20, 0.9);
+      background: rgba(11, 15, 20, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -89,14 +95,28 @@
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 1.22rem;
-      font-weight: 800;
+      font-size: 1.3rem;
+      font-weight: 900;
       color: #ffffff;
-      letter-spacing: -0.025em;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      padding-left: 16px;
     }
     .live-dot {
       width: 8px;
@@ -104,6 +124,7 @@
       border-radius: 50%;
       background: var(--breaking);
       box-shadow: 0 0 0 4px rgba(248, 81, 73, 0.2);
+      flex-shrink: 0;
     }
     .nav-group {
       display: flex;
@@ -134,8 +155,9 @@
     /* Editorial Lane Tabs */
     .lane-tabs {
       display: flex;
-      gap: 4px;
+      gap: 2px;
       overflow-x: auto;
+      scroll-padding-left: 12px;
       border-bottom: 1px solid var(--border-subtle);
       scrollbar-width: none;
     }
@@ -143,14 +165,17 @@
     .lane-tab {
       position: relative;
       flex: 0 0 auto;
-      padding: 8px 13px 10px;
+      padding: 8px 10px 10px;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: color 0.15s ease;
+    }
+    @media (min-width: 480px) {
+      .lane-tab { padding: 8px 13px 10px; font-size: 0.82rem; }
     }
     .lane-tab:hover { color: var(--text); }
     .lane-tab.active {
@@ -160,8 +185,8 @@
     .lane-tab.active::after {
       content: "";
       position: absolute;
-      left: 10px;
-      right: 10px;
+      left: 8px;
+      right: 8px;
       bottom: 0;
       height: 2px;
       border-radius: 2px 2px 0 0;
@@ -617,6 +642,24 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
+
+    /* Editorial Footer */
+    .site-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+    .footer-brand {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+    }
   </style>
 </head>
 <body>
@@ -624,9 +667,12 @@
     <!-- Sticky Header, Editorial Lane Switcher & Regional Filter -->
     <header class="topbar">
       <div class="topbar-row">
-        <div class="brand">
-          <span class="live-dot"></span>
-          <span>PulseFeed</span>
+        <div class="brand-lockup">
+          <div class="brand">
+            <span class="live-dot"></span>
+            <span>DPT</span>
+          </div>
+          <span class="brand-sub">Divine Praising &amp; Thanksgiving</span>
         </div>
         <div class="nav-group">
           <a class="nav-link" href="./jobs.html">Jobs &amp; Market</a>
@@ -668,7 +714,7 @@
         <div class="spotlight-title">ViralHook AI — Shorts, Reels &amp; TikTok Script Studio ($39+)</div>
       </div>
       <div class="spotlight-actions">
-        <a class="btn btn-sponsor" href="https://chukwuma448.gumroad.com/l/dvfhm?utm_source=pulsefeed&utm_medium=main_feed&utm_campaign=viralhook_ai&utm_content=top_spotlight" target="_blank" rel="noopener noreferrer">Get Access ↗</a>
+        <a class="btn btn-sponsor" href="https://chukwuma448.gumroad.com/l/dvfhm?utm_source=dpt&utm_medium=main_feed&utm_campaign=viralhook_ai&utm_content=top_spotlight" target="_blank" rel="noopener noreferrer">Get Access ↗</a>
         <a class="btn btn-outline" href="./jobs.html">All Offers</a>
       </div>
     </section>
@@ -718,6 +764,11 @@
     <main id="timeline">
       <div class="status-box">Loading live breaking news &amp; trending feed...</div>
     </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">DPT — Divine Praising &amp; Thanksgiving</div>
+      <div>Live Global News, Football Updates, Remote Jobs &amp; Creator Opportunities</div>
+    </footer>
   </div>
 
   <script>
@@ -727,11 +778,11 @@
       STORAGE_BUCKET: "marketplace-images",
       MAX_IMAGE_BYTES: 5 * 1024 * 1024,
       MAX_VIDEO_BYTES: 15 * 1024 * 1024,
-      GUMROAD_DEFAULT: "https://chukwuma448.gumroad.com/l/dvfhm?utm_source=pulsefeed&utm_medium=inline_feed&utm_campaign=viralhook_ai&utm_content=native_card",
+      GUMROAD_DEFAULT: "https://chukwuma448.gumroad.com/l/dvfhm?utm_source=dpt&utm_medium=inline_feed&utm_campaign=viralhook_ai&utm_content=native_card",
       FALLBACK_PROMO_IMG: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=75",
-      REGION_STORAGE_KEY: "pulsefeed_selected_region",
-      LIKED_POSTS_KEY: "pulsefeed_liked_posts",
-      LIKED_COMMENTS_KEY: "pulsefeed_liked_comments"
+      REGION_STORAGE_KEY: "dpt_selected_region",
+      LIKED_POSTS_KEY: "dpt_liked_posts",
+      LIKED_COMMENTS_KEY: "dpt_liked_comments"
     };
 
     const REGION_BADGE_MAP = {
@@ -795,11 +846,10 @@
     }
 
     function cleanEditorialSummary(raw) {
-      const cleaned = String(raw || "")
+      return String(raw || "")
         .replace(/\s*Read More:\s*https?:\/\/\S+/gi, "")
         .replace(/\s+https?:\/\/\S+$/gi, "")
         .trim();
-      return cleaned;
     }
 
     function safeHttpsUrl(raw, fallback = "") {
@@ -1049,7 +1099,7 @@
         updateMediaHint();
         composerCard.classList.remove("open");
         composerToggleBtn.textContent = "+ Post";
-        showToast("Published to live timeline");
+        showToast("Published to DPT live timeline");
         await loadFeed();
       } catch (err) {
         alert("Could not publish post: " + err.message);
@@ -1224,7 +1274,7 @@
             <div class="author-wrap">
               <div class="avatar">SP</div>
               <div class="author-meta">
-                <div class="author-name">${escapeHtml(offer.seller_name || "PulseFeed Partner")}</div>
+                <div class="author-name">${escapeHtml(offer.seller_name || "DPT Partner")}</div>
                 <div class="author-sub">Sponsored • ${escapeHtml(offer.price_label || "Featured")}</div>
               </div>
             </div>
@@ -1245,8 +1295,8 @@
       const comments = commentsByPost[post.id] || [];
       const isOpen = openPostIds.has(post.id);
       const replyTarget = replyTargetByPost[post.id];
-      const sourceOrAuthor = (post.source_name || post.author_name || "PulseFeed").trim();
-      const initials = sourceOrAuthor.replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() || "PF";
+      const sourceOrAuthor = (post.source_name || post.author_name || "DPT").trim();
+      const initials = sourceOrAuthor.replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() || "DP";
       const actionUrl = safeHttpsUrl(post.cta_url) || safeHttpsUrl(post.source_url) || window.location.href;
       const isPromo = Boolean(post.is_sponsored || post.is_pinned);
       const regionBadge = REGION_BADGE_MAP[post.region || "GLOBAL"] || "🌍 Global";

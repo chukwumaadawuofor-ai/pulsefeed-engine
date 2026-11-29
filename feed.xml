@@ -4,7 +4,23 @@
     <title>PulseFeed — Breaking News, Trending &amp; Football</title>
     <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
     <description>Real-time global and regional breaking news, football updates, remote jobs, and creator tools.</description>
-    <lastBuildDate>Sun, 29 Nov 2026 02:08:17 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 03:23:07 +0000</lastBuildDate>
+    <item>
+      <title>[US] 2 earthquakes, aftershocks shake Los Angeles area; no immediate reports of injuries - ABC News - Breaking News, Latest News and Videos</title>
+      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
+      <guid isPermaLink="false">82e03c45-3770-4ce7-a1ba-1cf87cf4fa7c</guid>
+      <category>breaking</category>
+      <description>2 earthquakes, aftershocks shake Los Angeles area; no immediate reports of injuries ABC News - Breaking News, Latest News and Videos Magnitude 5.0 earthquake rattles Southern California. Shaking continues with aftershocks LAist Universal Studios Hollywood floods as series of earthquakes hit Los Angeles KTLA Magnitude…</description>
+      <enclosure url="https://images.unsplash.com/photo-1501466044931-62695aada8e9?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=85" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[US] Federal regulators close United Fidelity in biggest U.S. bank closure since 2024</title>
+      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
+      <guid isPermaLink="false">121b537d-78b8-4c1c-8b8c-597272f45ece</guid>
+      <category>trending</category>
+      <description>United Fidelity Bank is the seventh U.S. bank to fail this year, according to the FDIC.</description>
+      <enclosure url="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4484x2990+0+0/resize/4484x2990!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F42%2F7d%2F4358bf5945d28454ddfd136ee7c3%2Fap26332593571635.jpg" type="image/jpeg" />
+    </item>
     <item>
       <title>[NG] Imo policeman allegedly sells filmmaker’s car</title>
       <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
@@ -228,22 +244,6 @@
       <category>trending</category>
       <description>Patience Jonathan denies claims Goodluck Jonathan has a second wife, asking if two wives can be married in court, in an NTA interview on Saturday. Read More: https://punchng.com/can-you-marry-two-wives-in-court-patience-jonathan-denies-husbands-second-wife/</description>
       <enclosure url="https://cdn.punchng.com/wp-content/uploads/2026/11/28223403/images-29_1795901643.webp" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[GLOBAL] A tech girlie’s Black Friday guide to fabulous nails</title>
-      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
-      <guid isPermaLink="false">88fd27f3-a496-445f-bf1b-59e0450ea1e8</guid>
-      <category>trending</category>
-      <description>You may have noticed some chic press-on nails in The Verge’s product photography over the last few years. I say this because some of you have commented on posts asking where I get these nails. The answer: I buy them in bulk on various shopping holidays like Black Friday, Cyber Monday, and Amazon’s various Prime […]</description>
-      <enclosure url="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25553271/247186_Tippy_Type_AKrales_0089.jpg?quality=90&amp;strip=all&amp;crop=0,0,100,100" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[GLOBAL] Pochettino&#x27;s Man Utd in crisis after Brentford battering</title>
-      <link>https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/</link>
-      <guid isPermaLink="false">9e460cc3-5121-4f06-ac93-6d741cdb6277</guid>
-      <category>football</category>
-      <description>Manchester United lose back-to-back league games by four goals after being thumped by Brentford in Mauricio Pochettino&#x27;s first Premier League game in charge at Old Trafford.</description>
-      <enclosure url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/70d2/live/05850bc0-eb5c-11f1-a094-5fdc692f3e33.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>

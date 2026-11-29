@@ -23,7 +23,7 @@ X_API_SECRET = os.environ.get("X_API_SECRET", "").strip()
 X_ACCESS_TOKEN = os.environ.get("X_ACCESS_TOKEN", "").strip()
 X_ACCESS_SECRET = os.environ.get("X_ACCESS_SECRET", "").strip()
 SOCIAL_WEBHOOK_URL = os.environ.get("SOCIAL_WEBHOOK_URL", "").strip()
-BOOKMAKER_NAME = os.environ.get("BOOKMAKER_NAME", "SportyBet / Bet9ja").strip() or "SportyBet / Bet9ja"
+BOOKMAKER_NAME = os.environ.get("BOOKMAKER_NAME", "DTP Global").strip() or "DTP Global"
 DAILY_BOOKING_CODE = os.environ.get("DAILY_BOOKING_CODE", "").strip()
 FORCE_PROMO_BANNER = os.environ.get("FORCE_PROMO_BANNER", "").strip().lower() in ("1", "true", "yes")
 
@@ -168,6 +168,24 @@ def plain_social_text(raw_html_or_text: str, max_len: int = 2000) -> str:
     if len(text) > max_len:
         text = text[: max_len - 1].rstrip() + "…"
     return text
+
+
+def build_x_tweet_text(caption: str, link_url: str = SITE_URL) -> str:
+    """Builds a tweet that fits within X's character limit while always keeping DTP Global's link."""
+    clean_full = plain_social_text(caption, max_len=275)
+    target_link = (link_url or SITE_URL).strip()
+    if len(clean_full) <= 275 and target_link in clean_full:
+        return clean_full
+
+    lines = [ln.strip() for ln in clean_full.splitlines() if ln.strip()]
+    head = lines[0] if lines else "DTP Global Update"
+    body_line = lines[1] if len(lines) > 1 else ""
+    suffix = f"\n\n{target_link}"
+    budget = max(40, 275 - len(suffix))
+    snippet = f"{head} — {body_line}".strip(" —")
+    if len(snippet) > budget:
+        snippet = snippet[: budget - 1].rstrip() + "…"
+    return f"{snippet}{suffix}"
 
 
 def detect_lane(title: str, summary: str, default_lane: str) -> str:
@@ -465,7 +483,7 @@ def post_to_linkedin(caption: str, image_url: str = "") -> bool:
         return False
 
 
-def post_to_x(caption: str, image_url: str = "") -> bool:
+def post_to_x(caption: str, image_url: str = "", link_url: str = SITE_URL) -> bool:
     """Uploads an image via X v2 media upload and posts a tweet with the image attached."""
     if not (X_API_KEY and X_API_SECRET and X_ACCESS_TOKEN and X_ACCESS_SECRET):
         return False
@@ -497,7 +515,7 @@ def post_to_x(caption: str, image_url: str = "") -> bool:
             print("[X] Missing media_id in upload response.")
             return False
 
-        tweet_text = plain_social_text(caption, max_len=275)
+        tweet_text = build_x_tweet_text(caption, link_url=link_url)
         tweet_resp = requests.post(
             "https://api.x.com/2/tweets",
             auth=auth,
@@ -524,7 +542,7 @@ def broadcast_to_social_targets(caption: str, image_url: str, link_url: str) -> 
     """Publishes an image-accompanied post to Facebook Page, LinkedIn, and X."""
     fb_ok = post_to_facebook(caption, image_url, link_url)
     li_ok = post_to_linkedin(caption, image_url)
-    x_ok = post_to_x(caption, image_url)
+    x_ok = post_to_x(caption, image_url, link_url=link_url)
     return fb_ok, li_ok, x_ok
 
 
@@ -797,7 +815,7 @@ def _booking_header_lines(
     bookmaker_map: dict[str, dict] | None = None,
 ) -> list[str]:
     """Outputs only verified booking codes; omits fallback placeholder text when none are supplied."""
-    clean_bm = html.escape(clean_text(bookmaker, 60) or "SportyBet / Bet9ja")
+    clean_bm = html.escape(clean_text(bookmaker, 60) or "DTP Global")
     clean_code = html.escape(re.sub(r"[^A-Za-z0-9_-]", "", (booking_code or "").strip()).upper())
     lines = [f"🏦 Bookmakers: <b>{clean_bm}</b>"]
 
@@ -1367,7 +1385,7 @@ def export_ai_discovery_files(limit: int = 30):
     </item>"""
         )
 
-    feed_xml = f"""<?xml version="1.0" encoding="utf-8"?>
+    feed_xml = f"""<?xml version="2.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
     <title>DTP Global — Breaking News, Trending &amp; Football</title>

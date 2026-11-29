@@ -1,7 +1,51 @@
 {
-  "updated_at": "2026-11-28T23:36:50Z",
+  "updated_at": "2026-11-29T00:54:08Z",
   "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs.html",
   "jobs": [
+    {
+      "id": "7ee7ab23-5d39-45c4-8b14-2a26d4321542",
+      "dedupe_key": "a250d57e0306a5cb48e8b97f",
+      "title": "Lead Product Manager, Financial Institutions",
+      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/lead-product-manager-financial-institutions-a250d57e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-lead-product-manager-financial-institutions-trm-labs-1138235",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "44851227-d164-45d5-bf74-44507a90c2d1",
+      "dedupe_key": "a4728645b08cedf6ec8c4775",
+      "title": "Senior Product Manager, Offers & Loyalty Partnerships",
+      "summary": "Hopper — About the Role As a Senior Product Manager, Offers & Loyalty Partnerships, you will own a high-visibility offers and loyalty product area that we build and run with large financial-institution partners, setting…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Canada Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-product-manager-offers-loyalty-partnerships-a4728645.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-product-manager-offers-loyalty-partnerships-hopper-1138234",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "a4497d55-2e8d-4273-b83d-e42423816814",
+      "dedupe_key": "042ce7d773617928c12e875d",
+      "title": "Threat Intelligence Analyst, Crypto (Transnational Crime Organizations)",
+      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/threat-intelligence-analyst-crypto-transnational-crime-organizati-042ce7d7.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-threat-intelligence-analyst-crypto-transnational-crime-organizations-trm-labs-1138233",
+      "date_posted": "2026-11-29"
+    },
+    {
+      "id": "0f88d98e-9279-4f84-9a33-a4d5dac0281a",
+      "dedupe_key": "70983444dfe50c88033469ff",
+      "title": "Data Scientist, Enterprise Analytics",
+      "summary": "GitLab — GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/data-scientist-enterprise-analytics-70983444.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-data-scientist-enterprise-analytics-gitlab-1138232",
+      "date_posted": "2026-11-29"
+    },
     {
       "id": "b15a44db-1372-4196-8103-6722544f63ea",
       "dedupe_key": "cd8d52061ec58fa3726921ce",
@@ -286,50 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/associate-external-resource-management-b825e189.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-associate-external-resource-management-snowflake-1138208",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "7a4cb826-a809-4ab6-9b87-0f8bf88f7afb",
-      "dedupe_key": "4442aa49fb0075e8586582f6",
-      "title": "Senior Account Executive (US West)",
-      "summary": "Coder Technologies Inc. — Coder is looking for a Senior Account Executive to grow our diverse customer base. Youâll help bring Coderâs platform to some of the largest companies in the world, who are focused on…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-account-executive-us-west-4442aa49.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-account-executive-us-west-coder-technologies-inc-1138207",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "aa010dc6-7048-4454-b9ec-9190b117f261",
-      "dedupe_key": "a15f1f2015eee9dfd786ee11",
-      "title": "Senior Forward Deployed Engineer (United States)",
-      "summary": "Coder Technologies Inc. — We are looking for a Senior Forward Deployed Engineer to join the Customer Solutions team. You will be the technical authority embedded with our most complex customers, guiding them through…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-forward-deployed-engineer-united-states-a15f1f20.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-forward-deployed-engineer-united-states-coder-technologies-inc-1138209",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "7d32d8f3-e28a-4e0d-a939-f2628388b1d1",
-      "dedupe_key": "573ab738f3cf86cfa15c7065",
-      "title": "VP of Brand and Communications",
-      "summary": "Oscilar — About Oscilar Oscilar is building the Agentic Risk Platformâ¢ for banks and fintechs , reimagining how financial institutions manage fraud, credit risk, compliance and onboarding in the AI era. Our platform…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/vp-of-brand-and-communications-573ab738.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-vp-of-brand-and-communications-oscilar-1138205",
-      "date_posted": "2026-11-28"
-    },
-    {
-      "id": "0a727118-5f48-495c-9ac0-e13eb9f43412",
-      "dedupe_key": "f53437394a5be87ad61691d3",
-      "title": "Senior Software Developer",
-      "summary": "Loopio Inc. — Take your career to new heights with Loopio! ðâ¨ Loopio is a workplace that unleashes learning & growth opportunities for our Loopers. We provide autonomous, challenging work that allows each employee…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Toronto",
-      "hub_url": "https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/jobs/senior-software-developer-f5343739.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-software-developer-loopio-inc-1138202",
       "date_posted": "2026-11-28"
     }
   ]

@@ -1256,7 +1256,7 @@
       const replyTarget = replyTargetByPost[post.id];
       const sourceOrAuthor = (post.source_name || post.author_name || "DTP Global").trim();
       const initials = sourceOrAuthor.replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() || "DG";
-      const actionUrl = safeHttpsUrl(post.cta_url) || safeHttpsUrl(post.source_url) || "https://dtp-global.github.io/";
+      const shareUrl = safeHttpsUrl(post.cta_url) || "https://dtp-global.github.io/";
       const isPromo = Boolean(post.is_sponsored || post.is_pinned);
       const regionBadge = REGION_BADGE_MAP[post.region || "GLOBAL"] || "🌍 Global";
       const postLoved = likedPostIds.has(String(post.id));
@@ -1323,7 +1323,7 @@
             <button type="button" class="action-btn" onclick="toggleComments('${escapeJs(post.id)}')">
               ${comments.length} ${comments.length === 1 ? "Reply" : "Replies"}
             </button>
-            <button type="button" class="action-btn" onclick="sharePost(this, '${escapeJs(post.title)}', '${escapeJs(actionUrl)}')">
+            <button type="button" class="action-btn" onclick="sharePost(this, '${escapeJs(post.title)}', '${escapeJs(shareUrl)}')">
               Share
             </button>
             ${safeHttpsUrl(post.cta_url)

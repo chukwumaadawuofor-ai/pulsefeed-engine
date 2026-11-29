@@ -172,7 +172,10 @@ def plain_social_text(raw_html_or_text: str, max_len: int = 2000) -> str:
 
 def detect_lane(title: str, summary: str, default_lane: str) -> str:
     hay = f"{title} {summary}".lower()
-    if re.search(r"\b(football|soccer|premier league|champions league|arsenal|chelsea|man utd|liverpool|barcelona|real madrid|super eagles|afcon|fifa|uefa|goal|transfer)\b", hay):
+    if re.search(
+        r"\b(football|soccer|premier league|champions league|arsenal|chelsea|man utd|liverpool|barcelona|real madrid|super eagles|afcon|fifa|uefa|goal|transfer)\b",
+        hay,
+    ):
         return "football"
     if re.search(r"\b(breaking|urgent|just in|alert|exclusive|confirmed)\b", hay):
         return "breaking"
@@ -320,7 +323,7 @@ def send_telegram_raw(caption: str, photo_url: str = "", parse_mode: str = "") -
 
 
 def post_to_facebook(caption: str, image_url: str = "", link_url: str = SITE_URL) -> bool:
-    """Publishes an HD photo post to the connected Facebook Page and drops the portal link in a comment."""
+    """Publishes an HD photo post to the connected Facebook Page and drops the link in a comment."""
     if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
         return False
 
@@ -328,7 +331,7 @@ def post_to_facebook(caption: str, image_url: str = "", link_url: str = SITE_URL
     photo_target = image_url.strip() if is_usable_media_url(image_url) else FALLBACK_BANNERS["trending"]
     try:
         photo_resp = requests.post(
-            f"https://graph.facebook.com/v21.0/{FB_PAGE_ID}/photos",
+            f"https://graph.facebook.com/v26.0/{FB_PAGE_ID}/photos",
             data={
                 "url": photo_target,
                 "caption": clean_caption,
@@ -343,9 +346,9 @@ def post_to_facebook(caption: str, image_url: str = "", link_url: str = SITE_URL
             return False
 
         comment_resp = requests.post(
-            f"https://graph.facebook.com/v21.0/{post_id}/comments",
+            f"https://graph.facebook.com/v26.0/{post_id}/comments",
             data={
-                "message": f"Read full story & live feed: {link_url}",
+                "message": f"More details & live updates: {link_url}",
                 "access_token": FB_PAGE_ACCESS_TOKEN,
             },
             timeout=15,
@@ -463,7 +466,7 @@ def post_to_linkedin(caption: str, image_url: str = "") -> bool:
 
 
 def post_to_x(caption: str, image_url: str = "") -> bool:
-    """Uploads an image via X v1.1 media upload and posts a tweet with the image attached."""
+    """Uploads an image via X v2 media upload and posts a tweet with the image attached."""
     if not (X_API_KEY and X_API_SECRET and X_ACCESS_TOKEN and X_ACCESS_SECRET):
         return False
 
@@ -479,7 +482,7 @@ def post_to_x(caption: str, image_url: str = "") -> bool:
             return False
 
         media_resp = requests.post(
-            "https://upload.twitter.com/1.1/media/upload.json",
+            "https://api.x.com/2/media/upload",
             auth=auth,
             files={"media": (filename, img_bytes, mime_type)},
             timeout=25,
@@ -488,14 +491,15 @@ def post_to_x(caption: str, image_url: str = "") -> bool:
             print(f"[X] Media upload failed ({media_resp.status_code}): {media_resp.text[:220]}")
             return False
 
-        media_id = (media_resp.json() or {}).get("media_id_string")
+        media_json = media_resp.json() or {}
+        media_id = media_json.get("media_id_string") or (media_json.get("data") or {}).get("id")
         if not media_id:
-            print("[X] Missing media_id_string in upload response.")
+            print("[X] Missing media_id in upload response.")
             return False
 
         tweet_text = plain_social_text(caption, max_len=275)
         tweet_resp = requests.post(
-            "https://api.twitter.com/2/tweets",
+            "https://api.x.com/2/tweets",
             auth=auth,
             headers={"Content-Type": "application/json"},
             json={
@@ -792,24 +796,24 @@ def _booking_header_lines(
     booking_code: str,
     bookmaker_map: dict[str, dict] | None = None,
 ) -> list[str]:
-    clean_bm = html.escape(clean_text(bookmaker, 60) or "Bet9ja")
+    """Outputs only verified booking codes; omits fallback placeholder text when none are supplied."""
+    clean_bm = html.escape(clean_text(bookmaker, 60) or "SportyBet / Bet9ja")
     clean_code = html.escape(re.sub(r"[^A-Za-z0-9_-]", "", (booking_code or "").strip()).upper())
-    lines = [f"🏦 Primary Bookmaker: <b>{clean_bm}</b>"]
+    lines = [f"🏦 Bookmakers: <b>{clean_bm}</b>"]
 
     if bookmaker_map:
-        available = [item for item in bookmaker_map.values() if item.get("code")]
+        available = [item for item in bookmaker_map.values() if (item.get("code") or "").strip()]
         if available:
-            lines.append("🎟️ <b>Shop / App Booking Codes</b> (Tap to copy):")
+            lines.append("🎟️ <b>Verified Booking Codes</b> (Tap to copy):")
             for item in available:
-                b_name = html.escape(item["name"])
-                b_code = html.escape(item["code"])
+                b_name = html.escape(str(item["name"]))
+                b_code = html.escape(str(item["code"]).strip().upper())
                 lines.append(f"   • {b_name}: <code>{b_code}</code>")
             return lines
 
     if clean_code:
         lines.append(f"🎟️ Booking Code: <code>{clean_code}</code> (Tap to copy)")
-    else:
-        lines.append(f"🎟️ Booking Code: Load selections on <b>{clean_bm}</b>")
+
     return lines
 
 
@@ -842,7 +846,7 @@ def format_daily_slip_post(
     lines.extend([
         "",
         "🔁 End-of-day verified results drop tonight after full-time!",
-        f"🌐 Live Scores &amp; News: {SITE_URL}",
+        f"💬 Comment &amp; Watch Live: {SITE_URL}",
         "⚠️ 18+ Only • Stake responsibly.",
     ])
     return "\n".join(lines)
@@ -882,8 +886,10 @@ def format_verified_slip_post(
 
     lines.extend([
         "",
-        "📌 Pinned when full slip wins so members can spot verified hits fast!" if all_won else "🔔 Turn on channel notifications so you don't miss tomorrow's slip!",
-        f"🌐 Live Football &amp; Breaking News: {SITE_URL}",
+        "📌 Pinned when full slip wins so members can spot verified hits fast!"
+        if all_won
+        else "🔔 Turn on channel notifications so you don't miss tomorrow's slip!",
+        f"💬 Comment &amp; Watch Live: {SITE_URL}",
     ])
     return "\n".join(lines)
 
@@ -921,7 +927,7 @@ def process_daily_betting_slips():
             targets=["bet9ja", "sportybet", "1xbet", "msport"],
         )
         primary_bm_key = "bet9ja" if "bet9ja" in BOOKMAKER_NAME.lower() else next(iter(bookmaker_map))
-        effective_code = bookmaker_map.get(primary_bm_key, {}).get("code") or DAILY_BOOKING_CODE
+        effective_code = (bookmaker_map.get(primary_bm_key, {}).get("code") or DAILY_BOOKING_CODE or "").strip()
 
         caption = format_daily_slip_post(
             today_iso,
@@ -985,7 +991,7 @@ def process_daily_betting_slips():
         all_won = won_count == len(legs)
         final_status = "won" if all_won else "settled"
         total_odds = float(existing_slip.get("total_odds") or 1.0)
-        b_code = existing_slip.get("booking_code") or DAILY_BOOKING_CODE or ""
+        b_code = (existing_slip.get("booking_code") or DAILY_BOOKING_CODE or "").strip()
         b_maker = existing_slip.get("bookmaker") or BOOKMAKER_NAME
         bookmaker_map = resolve_bookmaker_codes(
             primary_bookmaker=b_maker,
@@ -1297,24 +1303,15 @@ def broadcast_unposted(batch_limit: int = 4):
 
 
 def maybe_post_promo_banner():
-    """Publishes a dedicated visual promo card to Telegram, Facebook, LinkedIn & X every 4 hours (WAT) or when forced."""
+    """Publishes a dedicated standalone ViralHook AI banner with only the single purchase link."""
     now_wat = datetime.now(WAT_TZ)
     if not FORCE_PROMO_BANNER and (now_wat.hour % 4 != 0 or now_wat.minute >= 30):
         return
 
-    promo_caption = (
-        "🚀🔥 VIRALHOOK AI SCRIPT STUDIO — TURN IDEAS INTO VIRAL VIDEOS!\n\n"
-        "Stop staring at a blank screen. Generate scroll-stopping hooks, Shorts/Reels scripts, "
-        "and high-retention angles in seconds.\n\n"
-        "✅ Instant AI Hooks & Viral Angles\n"
-        "✅ Built for Faceless Creators, TikTok & YouTube Shorts\n"
-        "✅ One-Time Access ($39+)\n\n"
-        f"👉 Get Instant Access: {GUMROAD_OFFER_URL}"
-    )
-
+    promo_caption = f"👉 Get Instant Access: {GUMROAD_OFFER_URL}"
     tg_ok, _ = send_telegram_raw(promo_caption, PROMO_BANNER_URL)
     fb_ok, li_ok, x_ok = broadcast_to_social_targets(promo_caption, PROMO_BANNER_URL, GUMROAD_OFFER_URL)
-    print(f"[PROMO] Broadcasted visual promo banner (tg={tg_ok}, fb={fb_ok}, li={li_ok}, x={x_ok})")
+    print(f"[PROMO] Broadcasted standalone promo banner (tg={tg_ok}, fb={fb_ok}, li={li_ok}, x={x_ok})")
 
 
 def export_ai_discovery_files(limit: int = 30):

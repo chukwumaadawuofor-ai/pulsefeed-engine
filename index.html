@@ -731,6 +731,8 @@
   </div>
 
   <script>
+    const SITE_BASE_URL = "https://dtp-global.github.io";
+
     const CONFIG = {
       SUPABASE_URL: "https://pzaavnfswisvosgdfbgl.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp",
@@ -814,6 +816,26 @@
     function safeHttpsUrl(raw, fallback = "") {
       const val = String(raw || "").trim();
       return /^https:\/\//i.test(val) ? val : fallback;
+    }
+
+    function buildPostSlug(title, postId) {
+      const clean = String(title || "news")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      const shortId = String(postId || "")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .slice(0, 8) || "post";
+      return `${clean.slice(0, 60).replace(/-+$/g, "")}-${shortId}`;
+    }
+
+    function getPostShareUrl(post, explicitUrl) {
+      const safeExplicit = safeHttpsUrl(explicitUrl);
+      if (safeExplicit && safeExplicit !== `${SITE_BASE_URL}/`) return safeExplicit;
+      if (post && post.id) {
+        return `${SITE_BASE_URL}/posts/${buildPostSlug(post.title, post.id)}.html`;
+      }
+      return `${SITE_BASE_URL}/`;
     }
 
     function timeAgo(iso) {
@@ -1124,24 +1146,31 @@
     };
 
     /* Share helper */
-    window.sharePost = async function(btn, title, url) {
-      const shareUrl = url || "https://dtp-global.github.io/";
-      const text = `${title}\n${shareUrl}`;
+    window.sharePost = async function(btn, title, url, postId) {
+      const cleanTitle = String(title || "DTP Global Breaking Update").trim();
+      const shareUrl = getPostShareUrl({ id: postId, title: cleanTitle }, url);
+
       if (navigator.share) {
         try {
-          await navigator.share({ title, text, url: shareUrl });
+          await navigator.share({
+            title: cleanTitle,
+            text: cleanTitle,
+            url: shareUrl
+          });
           return;
         } catch (e) {
           if (e && e.name === "AbortError") return;
         }
       }
+
+      const fallbackText = `${cleanTitle}\n${shareUrl}`;
       try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(fallbackText);
         const old = btn.textContent;
         btn.textContent = "Copied";
         setTimeout(() => { btn.textContent = old; }, 1500);
       } catch {
-        alert(text);
+        alert(fallbackText);
       }
     };
 
@@ -1256,7 +1285,7 @@
       const replyTarget = replyTargetByPost[post.id];
       const sourceOrAuthor = (post.source_name || post.author_name || "DTP Global").trim();
       const initials = sourceOrAuthor.replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() || "DG";
-      const shareUrl = safeHttpsUrl(post.cta_url) || "https://dtp-global.github.io/";
+      const shareUrl = getPostShareUrl(post, post.cta_url);
       const isPromo = Boolean(post.is_sponsored || post.is_pinned);
       const regionBadge = REGION_BADGE_MAP[post.region || "GLOBAL"] || "🌍 Global";
       const postLoved = likedPostIds.has(String(post.id));
@@ -1323,7 +1352,7 @@
             <button type="button" class="action-btn" onclick="toggleComments('${escapeJs(post.id)}')">
               ${comments.length} ${comments.length === 1 ? "Reply" : "Replies"}
             </button>
-            <button type="button" class="action-btn" onclick="sharePost(this, '${escapeJs(post.title)}', '${escapeJs(shareUrl)}')">
+            <button type="button" class="action-btn" onclick="sharePost(this, '${escapeJs(post.title)}', '${escapeJs(shareUrl)}', '${escapeJs(post.id)}')">
               Share
             </button>
             ${safeHttpsUrl(post.cta_url)
@@ -1415,6 +1444,17 @@
         ]);
 
         allPosts = posts || [];
+
+        const params = new URLSearchParams(window.location.search);
+        const targetPostId = params.get("post");
+        if (targetPostId && Array.isArray(allPosts)) {
+          const idx = allPosts.findIndex((p) => String(p.id) === String(targetPostId));
+          if (idx > 0) {
+            const [matched] = allPosts.splice(idx, 1);
+            allPosts.unshift(matched);
+          }
+        }
+
         marketOffers = listings || [];
 
         const grouped = {};

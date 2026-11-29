@@ -6,13 +6,13 @@ import requests
 from bs4 import BeautifulSoup
 from supabase import create_client, Client
 
-SUPABASE_URL = os.environ.get("SUPABASE_URL")
-SUPABASE_KEY = os.environ.get("SUPABASE_KEY")
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+SUPABASE_URL = (os.environ.get("SUPABASE_URL") or "").strip()
+SUPABASE_KEY = (os.environ.get("SUPABASE_KEY") or "").strip()
+TELEGRAM_BOT_TOKEN = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
 TELEGRAM_CHAT_ID = (
-    os.environ.get("TELEGRAM_ADMIN_CHAT_ID")
-    or os.environ.get("TELEGRAM_CHAT_ID")
-    or os.environ.get("TELEGRAM_CHANNEL_ID")
+    (os.environ.get("TELEGRAM_ADMIN_CHAT_ID") or "").strip()
+    or (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    or (os.environ.get("TELEGRAM_CHANNEL_ID") or "").strip()
     or "6540485008"
 )
 SERPER_API_KEY = os.environ.get("SERPER_API_KEY", "").strip()
@@ -47,7 +47,11 @@ HEADERS = {
     "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8",
 }
 
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+
+def get_supabase_client() -> Client:
+    if not SUPABASE_URL or not SUPABASE_KEY:
+        raise RuntimeError("Missing SUPABASE_URL or SUPABASE_KEY environment variables.")
+    return create_client(SUPABASE_URL, SUPABASE_KEY)
 
 
 def _extract_real_url(href: str) -> str:
@@ -246,13 +250,13 @@ def build_outreach_draft(region: str, site_url: str, gap: str):
         f"Subject: Quick idea for {domain}\n\n"
         f"Hi there,\n\n"
         f"I was reviewing your website ({site_url}) and noticed a quick conversion opportunity: {gap}.\n\n"
-        f"At Curated AI & SaaS Software Deals, we build lightweight custom AI web tools and automated lead-capture workflows "
+        f"At DTP Global, we build lightweight custom AI web tools and automated lead-capture workflows "
         f"that solve this in days—with zero recurring monthly server fees.\n\n"
-        f"You can view our live software showcase here: https://chukwumaadawuofor-ai.github.io/pulsefeed-engine/\n\n"
+        f"You can view our live showcase here: https://dtp-global.github.io/\n\n"
         f"Would you be open to me sending over a quick 1-page mockup tailored to your site?\n\n"
         f"Best regards,\n"
         f"Damian Adawuofor\n"
-        f"Founder, Curated AI & SaaS Software Deals\n"
+        f"DTP Global\n"
         f"Reply 'no thanks' anytime if this isn't a fit."
     )
 
@@ -282,6 +286,7 @@ def send_telegram_report(text: str):
 
 
 def run_scout():
+    supabase = get_supabase_client()
     region = (os.environ.get("TARGET_REGION") or TARGET_REGION).upper().strip()
     niche = (os.environ.get("TARGET_NICHE") or TARGET_NICHE).strip()
 

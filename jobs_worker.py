@@ -12,7 +12,7 @@ import requests
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()
 SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-TELEGRAM_CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID", "@PulseFeedNG").strip()
+TELEGRAM_CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID", "").strip()
 
 SITE_BASE_URL = os.getenv("SITE_BASE_URL", "https://dtp-global.github.io").strip().rstrip("/")
 GUMROAD_URL = "https://chukwuma448.gumroad.com/"
@@ -159,7 +159,7 @@ def fetch_remoteok(limit: int = 15) -> list[dict]:
     try:
         resp = requests.get(
             "https://remoteok.com/api",
-            headers={"User-Agent": "DTPGlobalJobsBot/1.0"},
+            headers={"User-Agent": f"DTPGlobalJobsBot/1.0 (+{SITE_BASE_URL})"},
             timeout=20,
         )
         resp.raise_for_status()
@@ -205,7 +205,7 @@ def fetch_weworkremotely(limit: int = 15) -> list[dict]:
         try:
             resp = requests.get(
                 feed_url,
-                headers={"User-Agent": "DTPGlobalJobsBot/1.0"},
+                headers={"User-Agent": f"DTPGlobalJobsBot/1.0 (+{SITE_BASE_URL})"},
                 timeout=20,
             )
             resp.raise_for_status()

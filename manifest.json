@@ -1,6 +1,6 @@
 {
-  "name": "PulseFeed Jobs & Market",
-  "short_name": "PulseFeed Jobs",
+  "name": "DTP Global Jobs & Market",
+  "short_name": "DTP Global Jobs",
   "description": "Live remote job drops, community offers, and Gumroad digital tools.",
   "start_url": "./jobs.html",
   "scope": "./",
@@ -9,7 +9,7 @@
   "theme_color": "#0d1117",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230d1117'/%3E%3Ccircle cx='256' cy='256' r='176' fill='%233fb950'/%3E%3Ctext x='256' y='305' font-family='sans-serif' font-size='200' font-weight='bold' text-anchor='middle' fill='%230d1117'%3EP%3C/text%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230d1117'/%3E%3Ccircle cx='256' cy='256' r='176' fill='%233fb950'/%3E%3Ctext x='256' y='305' font-family='sans-serif' font-size='200' font-weight='bold' text-anchor='middle' fill='%230d1117'%3ED%3C/text%3E%3C/svg%3E",
       "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"

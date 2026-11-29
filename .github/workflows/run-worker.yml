@@ -40,7 +40,7 @@ jobs:
         run: |
           pip install requests supabase feedparser requests-oauthlib
 
-      - name: Run PulseFeed News & Social Worker
+      - name: Run DTP Global Worker
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
@@ -66,6 +66,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add sitemap.xml feed.xml llms.txt || true
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update AI discovery files [skip ci]"
+            git commit -m "chore(dtp-global): update AI discovery files [skip ci]"
+            git pull --rebase --autostash origin HEAD
             git push
           fi

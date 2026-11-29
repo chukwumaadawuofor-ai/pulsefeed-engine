@@ -55,10 +55,18 @@ jobs:
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
-          BOOKMAKER_NAME: ${{ inputs.bookmaker || secrets.BOOKMAKER_NAME }}
-          DAILY_BOOKING_CODE: ${{ inputs.booking_code || secrets.DAILY_BOOKING_CODE }}
-          FORCE_PROMO_BANNER: ${{ inputs.force_promo_banner || secrets.FORCE_PROMO_BANNER }}
-        run: python worker.py
+          DTP_GLOBAL_PORTAL_URL: "https://dtp-global.github.io/"
+          BOOKMAKER_INPUT: ${{ inputs.bookmaker }}
+          BOOKMAKER_SECRET: ${{ secrets.BOOKMAKER_NAME }}
+          BOOKING_CODE_INPUT: ${{ inputs.booking_code }}
+          BOOKING_CODE_SECRET: ${{ secrets.DAILY_BOOKING_CODE }}
+          FORCE_PROMO_INPUT: ${{ inputs.force_promo_banner }}
+          FORCE_PROMO_SECRET: ${{ secrets.FORCE_PROMO_BANNER }}
+        run: |
+          export BOOKMAKER_NAME="${BOOKMAKER_INPUT:-$BOOKMAKER_SECRET}"
+          export DAILY_BOOKING_CODE="${BOOKING_CODE_INPUT:-$BOOKING_CODE_SECRET}"
+          export FORCE_PROMO_BANNER="${FORCE_PROMO_INPUT:-$FORCE_PROMO_SECRET}"
+          python worker.py
 
       - name: Commit & Push Updated AI Discovery Files
         run: |

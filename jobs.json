@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T13:41:01Z",
+  "updated_at": "2026-11-30T16:22:12Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
     {
@@ -278,17 +278,6 @@
       "date_posted": "2026-11-30"
     },
     {
-      "id": "0932ba7b-11d6-4cd9-b28c-79e73fd2ddc9",
-      "dedupe_key": "85f45f5482d71c0a6bb00d2e",
-      "title": "Senior Full-stack Engineer (Python/React) - Advertising",
-      "summary": "Truelogic Software — About Truelogic At Truelogic we are a leading provider of nearshore staff augmentation services headquartered in New York. For over two decades, weâve been delivering top-tier technology solutions…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Latin America",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-full-stack-engineer-python-react-advertising-85f45f54.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-python-react-advertising-truelogic-software-1138332",
-      "date_posted": "2026-11-30"
-    },
-    {
       "id": "a21cc22b-20a1-4b15-830b-6a94691e793f",
       "dedupe_key": "938a8e546995bbe6c8f0e167",
       "title": "Specialty Representative, Urology, Oncology & Gynecology - Los Angeles, S.",
@@ -297,6 +286,17 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/specialty-representative-urology-oncology-gynecology-los-angeles-938a8e54.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-specialty-representative-urology-oncology-gynecology-los-angeles-s-abbvie-1138335",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "0932ba7b-11d6-4cd9-b28c-79e73fd2ddc9",
+      "dedupe_key": "85f45f5482d71c0a6bb00d2e",
+      "title": "Senior Full-stack Engineer (Python/React) - Advertising",
+      "summary": "Truelogic Software — About Truelogic At Truelogic we are a leading provider of nearshore staff augmentation services headquartered in New York. For over two decades, weâve been delivering top-tier technology solutions…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Latin America",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-full-stack-engineer-python-react-advertising-85f45f54.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-python-react-advertising-truelogic-software-1138332",
       "date_posted": "2026-11-30"
     },
     {

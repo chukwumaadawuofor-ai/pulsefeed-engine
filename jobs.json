@@ -1,7 +1,29 @@
 {
-  "updated_at": "2026-11-30T19:24:20Z",
+  "updated_at": "2026-11-30T22:20:23Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "b478eaf8-07ae-4828-a25e-53b4162593e6",
+      "dedupe_key": "71d6101a3f00a005d4725c08",
+      "title": "Leadership Recruiter, R&D",
+      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/leadership-recruiter-r-d-71d6101a.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-leadership-recruiter-rd-trm-labs-1138347",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "22febd41-aaa9-4390-8e0f-94e1de7e2b9a",
+      "dedupe_key": "b0974c4c34a8850cef628e71",
+      "title": "Conversation Designer",
+      "summary": "Netomi — Headquarters: Remote About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, United, and others to…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/conversation-designer-b0974c4c.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/netomi-conversation-designer",
+      "date_posted": "2026-11-30"
+    },
     {
       "id": "2d5f0a92-499f-424a-9507-7de9693d03f3",
       "dedupe_key": "458932fc2474f9782017f421",
@@ -309,28 +331,6 @@
       "hub_url": "https://dtp-global.github.io/jobs/senior-full-stack-engineer-python-react-advertising-85f45f54.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-python-react-advertising-truelogic-software-1138332",
       "date_posted": "2026-11-30"
-    },
-    {
-      "id": "aaa17cd0-3570-44b4-9cda-2ca7d8d9d152",
-      "dedupe_key": "b9227b49014d2f8413c32453",
-      "title": "Customer Experience Enablement Lead",
-      "summary": "GitLab — Headquarters: Remote, United States GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-experience-enablement-lead-b9227b49.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-experience-enablement-lead",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "b04385e7-41ad-4ae8-8c4a-de59ec21d070",
-      "dedupe_key": "1126f7826a553f5551479d22",
-      "title": "Clinic Receptionist",
-      "summary": "Dutchess County SPCA, Inc — Headquarters: Town of Hyde Park, New York, United States URL: Job Description: Clinic Receptionist Reports to : Medical Manager Pay : $19/hour General Position Summary: The Dutchess County…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/clinic-receptionist-1126f782.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/dutchess-county-spca-inc-clinic-receptionist",
-      "date_posted": "2026-11-29"
     }
   ]
 }

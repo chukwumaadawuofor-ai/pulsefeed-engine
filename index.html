@@ -504,7 +504,7 @@
       color: var(--secondary);
       line-height: 1.55;
       margin-bottom: 12px;
-      white-space: pre-line;
+            white-space: pre-line;
     }
     .post-media {
       width: 100%;
@@ -1010,7 +1010,7 @@
     function clearComposerPreview() {
       if (previewUrl) {
         URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
+                previewUrl = null;
       }
       imgPrev.style.display = "none";
       imgPrev.src = "";
@@ -1290,7 +1290,7 @@
       const replyTarget = replyTargetByPost[post.id];
       const sourceOrAuthor = (post.source_name || post.author_name || "DTP Global").trim();
       const initials = sourceOrAuthor.replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() || "DG";
-      const shareUrl = getPostShareUrl(post, post.cta_url);
+      const shareUrl = getPostShareUrl(post);
       const isPromo = Boolean(post.is_sponsored || post.is_pinned);
       const isFocused = Boolean(focusedPostId && String(post.id) === String(focusedPostId));
       const regionBadge = REGION_BADGE_MAP[post.region || "GLOBAL"] || "🌍 Global";

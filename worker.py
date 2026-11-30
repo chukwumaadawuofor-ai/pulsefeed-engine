@@ -26,21 +26,12 @@ X_ACCESS_SECRET = os.environ.get("X_ACCESS_SECRET", "").strip()
 SOCIAL_WEBHOOK_URL = os.environ.get("SOCIAL_WEBHOOK_URL", "").strip()
 BOOKMAKER_NAME = os.environ.get("BOOKMAKER_NAME", "DTP Global").strip() or "DTP Global"
 DAILY_BOOKING_CODE = os.environ.get("DAILY_BOOKING_CODE", "").strip()
-FORCE_PROMO_BANNER = os.environ.get("FORCE_PROMO_BANNER", "").strip().lower() in ("1", "true", "yes")
 
 WAT_TZ = timezone(timedelta(hours=1))
 
 SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://dtp-global.github.io").strip().rstrip("/")
 SITE_URL = f"{SITE_BASE_URL}/"
 JOBS_URL = f"{SITE_BASE_URL}/jobs.html"
-GUMROAD_OFFER_URL = (
-    "https://chukwuma448.gumroad.com/l/dvfhm"
-    "?utm_source=dtp_global&utm_medium=social_auto&utm_campaign=viralhook_ai"
-)
-PROMO_BANNER_URL = (
-    "https://images.unsplash.com/photo-1551288049-bebda4e38f71"
-    "?auto=format&fit=crop&w=1200&h=630&q=85"
-)
 
 # 2. Direct Publisher RSS Feeds (every feed carries real per-article photos)
 FEEDS = [
@@ -216,11 +207,11 @@ def plain_social_text(raw_html_or_text: str, max_len: int = 2000) -> str:
     return text
 
 
-def build_x_tweet_text(caption: str, link_url: str = SITE_URL) -> str:
-    """Builds a tweet that fits within X's character limit while always keeping the target link."""
+def build_x_tweet_text(caption: str, link_url: str = "") -> str:
+    """Builds a tweet that fits within X's character limit and only appends a link if explicitly given."""
     clean_full = plain_social_text(caption, max_len=275)
-    target_link = (link_url or SITE_URL).strip()
-    if len(clean_full) <= 275 and target_link in clean_full:
+    target_link = (link_url or "").strip()
+    if not target_link or target_link in clean_full:
         return clean_full
 
     lines = [ln.strip() for ln in clean_full.splitlines() if ln.strip()]
@@ -494,8 +485,8 @@ def send_telegram_raw(caption: str, photo_url: str = "", parse_mode: str = "") -
         return False, None
 
 
-def post_to_facebook(caption: str, image_url: str = "", link_url: str = SITE_URL) -> bool:
-    """Publishes an HD photo post to the connected Facebook Page and drops the link in a comment."""
+def post_to_facebook(caption: str, image_url: str = "", link_url: str = "") -> bool:
+    """Publishes an HD photo post to the connected Facebook Page."""
     if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
         return False
 
@@ -517,16 +508,17 @@ def post_to_facebook(caption: str, image_url: str = "", link_url: str = SITE_URL
             print(f"[FB] Publish failed ({photo_resp.status_code}): {str(data)[:240]}")
             return False
 
-        comment_resp = requests.post(
-            f"https://graph.facebook.com/v26.0/{post_id}/comments",
-            data={
-                "message": f"More details & live updates: {link_url}",
-                "access_token": FB_PAGE_ACCESS_TOKEN,
-            },
-            timeout=15,
-        )
-        if not comment_resp.ok:
-            print(f"[FB] Link comment warning ({comment_resp.status_code}): {comment_resp.text[:180]}")
+        if link_url:
+            comment_resp = requests.post(
+                f"https://graph.facebook.com/v26.0/{post_id}/comments",
+                data={
+                    "message": f"More details & live updates: {link_url}",
+                    "access_token": FB_PAGE_ACCESS_TOKEN,
+                },
+                timeout=15,
+            )
+            if not comment_resp.ok:
+                print(f"[FB] Link comment warning ({comment_resp.status_code}): {comment_resp.text[:180]}")
 
         print(f"[FB] Published post {post_id}")
         return True
@@ -637,7 +629,7 @@ def post_to_linkedin(caption: str, image_url: str = "") -> bool:
         return False
 
 
-def post_to_x(caption: str, image_url: str = "", link_url: str = SITE_URL) -> bool:
+def post_to_x(caption: str, image_url: str = "", link_url: str = "") -> bool:
     """Uploads an image via X v2 media upload and posts a tweet with the image attached."""
     if not (X_API_KEY and X_API_SECRET and X_ACCESS_TOKEN and X_ACCESS_SECRET):
         return False
@@ -692,7 +684,7 @@ def post_to_x(caption: str, image_url: str = "", link_url: str = SITE_URL) -> bo
         return False
 
 
-def broadcast_to_social_targets(caption: str, image_url: str, link_url: str) -> tuple[bool, bool, bool]:
+def broadcast_to_social_targets(caption: str, image_url: str, link_url: str = "") -> tuple[bool, bool, bool]:
     """Publishes an image-accompanied post to Facebook Page, LinkedIn, and X."""
     fb_ok = post_to_facebook(caption, image_url, link_url)
     li_ok = post_to_linkedin(caption, image_url)
@@ -1018,7 +1010,6 @@ def format_daily_slip_post(
     lines.extend([
         "",
         "🔁 End-of-day verified results drop tonight after full-time!",
-        f"💬 Comment &amp; Watch Live: {SITE_URL}",
         "⚠️ 18+ Only • Stake responsibly.",
     ])
     return "\n".join(lines)
@@ -1061,7 +1052,6 @@ def format_verified_slip_post(
         "📌 Pinned when full slip wins so members can spot verified hits fast!"
         if all_won
         else "🔔 Turn on channel notifications so you don't miss tomorrow's slip!",
-        f"💬 Comment &amp; Watch Live: {SITE_URL}",
     ])
     return "\n".join(lines)
 
@@ -1111,7 +1101,7 @@ def process_daily_betting_slips():
         )
         banner = get_fallback_banner("betting", "GLOBAL", f"slip-{today_iso}")
         tg_ok, _ = send_telegram_raw(caption, banner, parse_mode="HTML")
-        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, banner, SITE_URL)
+        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, banner)
 
         if tg_ok or fb_ok or li_ok or x_ok:
             try:
@@ -1182,7 +1172,7 @@ def process_daily_betting_slips():
         )
         banner = get_fallback_banner("betting", "GLOBAL", f"recap-{today_iso}")
         tg_ok, tg_msg_id = send_telegram_raw(recap_caption, banner, parse_mode="HTML")
-        fb_ok, li_ok, x_ok = broadcast_to_social_targets(recap_caption, banner, SITE_URL)
+        fb_ok, li_ok, x_ok = broadcast_to_social_targets(recap_caption, banner)
 
         pinned = False
         if tg_ok and all_won:
@@ -1425,7 +1415,6 @@ def send_social_webhook(post: dict):
                 "site_url": share_url,
                 "live_url": get_post_live_url(post),
                 "hub_url": SITE_URL,
-                "offer_url": GUMROAD_OFFER_URL,
             },
             timeout=12,
         )
@@ -1479,18 +1468,6 @@ def broadcast_unposted(batch_limit: int = 4):
             )
         else:
             print(f"Skipped marking post {post_id} as broadcasted because no social destination succeeded.")
-
-
-def maybe_post_promo_banner():
-    """Publishes a dedicated standalone ViralHook AI banner with only the single purchase link."""
-    now_wat = datetime.now(WAT_TZ)
-    if not FORCE_PROMO_BANNER and (now_wat.hour % 4 != 0 or now_wat.minute >= 30):
-        return
-
-    promo_caption = f"👉 Get Instant Access: {GUMROAD_OFFER_URL}"
-    tg_ok, _ = send_telegram_raw(promo_caption, PROMO_BANNER_URL)
-    fb_ok, li_ok, x_ok = broadcast_to_social_targets(promo_caption, PROMO_BANNER_URL, GUMROAD_OFFER_URL)
-    print(f"[PROMO] Broadcasted standalone promo banner (tg={tg_ok}, fb={fb_ok}, li={li_ok}, x={x_ok})")
 
 
 def export_ai_discovery_files(limit: int = 30):
@@ -1575,7 +1552,6 @@ def export_ai_discovery_files(limit: int = 30):
         "## Core Pages",
         f"- [DTP Global Live Timeline]({SITE_URL}): Real-time breaking news, trending updates, and football feed across Nigeria (NG), UK, US, Europe (EU), Australia (AU), and Global.",
         f"- [Remote Jobs, Marketplace & Sponsorships]({JOBS_URL}): Curated remote work opportunities, digital offers, and sponsorship placements.",
-        f"- [ViralHook AI Script Studio]({GUMROAD_OFFER_URL}): Featured AI script and hook generator for faceless Shorts, Reels, and TikTok creators ($39+).",
         "",
         "## Latest Headlines",
     ]
@@ -1596,7 +1572,6 @@ if __name__ == "__main__":
     if not SUPABASE_URL or not SUPABASE_KEY:
         raise RuntimeError("Missing SUPABASE_URL or SUPABASE_KEY environment variables.")
     process_daily_betting_slips()
-    maybe_post_promo_banner()
     ingest_feeds(max_per_feed=2)
     broadcast_unposted(batch_limit=4)
     export_ai_discovery_files(limit=30)

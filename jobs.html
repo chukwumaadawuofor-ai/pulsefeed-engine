@@ -800,6 +800,7 @@
       LOGO_URL: "./logo.jpg",
       SUPABASE_URL: "https://pzaavnfswisvosgdfbgl.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp",
+      VAPID_PUBLIC_KEY: "BGVjZjsfUK2bP87kwQRmk2UFN6eoOjI_xXXyBXqW56mITpXJdLp9ShJUWgX44H7Ww68ChXLgwRRal7lLKmNqtQ0",
       HUB_URL: "https://dtp-global.github.io/jobs.html",
       GUMROAD_URL: "https://chukwuma448.gumroad.com/?utm_source=dtp_global&utm_medium=jobs_hub&utm_campaign=job_seekers&utm_content=jobs_hub_banner",
       VIRALHOOK_URL: "https://chukwuma448.gumroad.com/l/dvfhm?utm_source=dtp_global&utm_medium=jobs_hub&utm_campaign=viralhook_ai&utm_content=jobs_hub_banner",
@@ -814,6 +815,58 @@
 
     const CACHE_JOBS_KEY = "dtp_global_cached_jobs_v2";
     const CACHE_COMMENTS_KEY = "dtp_global_cached_comments_v2";
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const rawData = atob(base64);
+      return Uint8Array.from([...rawData].map((char) => char.charCodeAt(0)));
+    }
+
+    function arrayBufferToBase64(buffer) {
+      if (!buffer) return "";
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    async function syncJobsPushSubscription(registration, alertType = "jobs") {
+      if (!registration || !("pushManager" in registration) || !CONFIG.VAPID_PUBLIC_KEY) {
+        return null;
+      }
+
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(CONFIG.VAPID_PUBLIC_KEY)
+        });
+      }
+
+      const json = subscription.toJSON ? subscription.toJSON() : {};
+      const p256dh = json.keys?.p256dh || arrayBufferToBase64(subscription.getKey("p256dh"));
+      const auth = json.keys?.auth || arrayBufferToBase64(subscription.getKey("auth"));
+
+      if (subscription.endpoint && p256dh && auth) {
+        await sbFetch("push_subscriptions?on_conflict=endpoint", {
+          method: "POST",
+          headers: {
+            Prefer: "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify({
+            endpoint: subscription.endpoint,
+            p256dh,
+            auth,
+            alert_type: alertType
+          })
+        });
+      }
+
+      return subscription;
+    }
 
     function appendUtmParams(rawUrl, utmOverrides = {}) {
       const fallback = CONFIG.GUMROAD_URL;
@@ -947,7 +1000,7 @@
     let previewObjectUrl = null;
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=4").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=5").then((reg) => {
         swRegistration = reg;
       }).catch((err) => console.warn("SW registration skipped:", err));
     }
@@ -1057,8 +1110,10 @@
       const options = {
         body,
         icon: "./logo.jpg",
+        badge: "./logo.jpg",
         tag: "dtp-global-new-job",
-        renotify: true
+        renotify: true,
+        data: { url: "./jobs.html?install=1" }
       };
       if (swRegistration && swRegistration.showNotification) {
         await swRegistration.showNotification(title, options);
@@ -1072,17 +1127,43 @@
         alert("Notifications are not supported in this browser.");
         return;
       }
-      if (Notification.permission === "granted") {
-        await sendJobNotification("DTP Global Job Alerts Active", "You will be notified whenever new remote jobs drop.");
+      if (Notification.permission === "denied") {
+        alert("Notifications are blocked in your browser site settings. Please allow notifications for dtp-global.github.io.");
         return;
       }
-      const perm = await Notification.requestPermission();
-      updateNotifyButton();
-      if (perm === "granted") {
-        if (allJobs.length) {
-          localStorage.setItem("dtp_global_seen_job_ids", JSON.stringify(allJobs.map((j) => j.id)));
+
+      const prevText = notifyBtn.textContent;
+      notifyBtn.disabled = true;
+      notifyBtn.textContent = "Enabling...";
+
+      try {
+        const perm = Notification.permission === "granted"
+          ? "granted"
+          : await Notification.requestPermission();
+
+        if (perm === "granted") {
+          if ("serviceWorker" in navigator) {
+            swRegistration = swRegistration || await navigator.serviceWorker.register("./sw.js?v=5");
+            await navigator.serviceWorker.ready;
+            await syncJobsPushSubscription(swRegistration, "jobs");
+          }
+
+          if (allJobs.length) {
+            localStorage.setItem("dtp_global_seen_job_ids", JSON.stringify(allJobs.map((j) => j.id)));
+          }
+
+          updateNotifyButton();
+          await sendJobNotification("DTP Global Job Alerts Enabled!", "You will receive alerts when new remote jobs drop.");
+          showFeedToast("✓ Job alerts enabled & synced");
+        } else {
+          notifyBtn.textContent = prevText;
         }
-        await sendJobNotification("DTP Global Job Alerts Enabled!", "You will receive alerts when new remote jobs drop.");
+      } catch (err) {
+        console.warn("Job push setup note:", err);
+        notifyBtn.textContent = prevText;
+        showFeedToast("Could not sync push subscription — try again");
+      } finally {
+        notifyBtn.disabled = false;
       }
     });
 

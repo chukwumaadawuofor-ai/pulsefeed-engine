@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d1117" />
+  <meta name="theme-color" content="#0b0f14" />
   <meta name="description" content="DTP Global Jobs &amp; Gumroad Marketplace — Curated remote jobs, ViralHook AI ($39+), digital templates, and community offers." />
   <link rel="canonical" href="https://dtp-global.github.io/jobs.html" />
   <meta property="og:type" content="website" />
@@ -12,8 +12,8 @@
   <meta property="og:title" content="DTP Global Jobs &amp; Gumroad Marketplace" />
   <meta property="og:description" content="Curated remote jobs, ViralHook AI ($39+), digital templates, and community offers." />
   <meta property="og:url" content="https://dtp-global.github.io/jobs.html" />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=85" />
-  <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta property="og:image" content="https://dtp-global.github.io/logo.jpg" />
+  <meta property="og:image:secure_url" content="https://dtp-global.github.io/logo.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,19 +22,27 @@
   <meta name="twitter:url" content="https://dtp-global.github.io/jobs.html" />
   <meta name="twitter:title" content="DTP Global Jobs &amp; Gumroad Marketplace" />
   <meta name="twitter:description" content="Curated remote jobs, ViralHook AI ($39+), digital templates, and community offers." />
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:image" content="https://dtp-global.github.io/logo.jpg" />
   <meta name="twitter:image:alt" content="DTP Global Jobs &amp; Gumroad Marketplace" />
   <link rel="manifest" href="./manifest.json" />
   <title>DTP Global Jobs &amp; Gumroad Marketplace</title>
   <style>
     :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #30363d;
-      --text: #f0f6fc;
-      --muted: #8b949e;
+      --bg: #0b0f14;
+      --surface: #11161d;
+      --card: #151b23;
+      --card-elevated: #19212b;
+      --border: #262f3a;
+      --border-subtle: #1d242e;
+      --text: #f3f6fa;
+      --secondary: #cbd5e1;
+      --muted: #8b98a9;
       --accent: #3fb950;
       --accent-dark: #238636;
+      --blue: #58a6ff;
+      --sponsor-accent: #d2a8ff;
+      --sponsor-cta: #e6edf3;
+      --sponsor-cta-text: #0b0f14;
       --gumroad: #ff90e8;
       --gumroad-dark: #e06fd0;
       --gold: #f59e0b;
@@ -45,48 +53,120 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 18px;
+      line-height: 1.55;
+      padding: 0 14px 36px;
+      font-variant-numeric: tabular-nums;
     }
     .container { max-width: 720px; margin: 0 auto; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+
+    /* Sticky Top Bar with Centered Logo & Expanded Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0 12px;
+      margin-bottom: 14px;
     }
-    h1 { font-size: 1.35rem; font-weight: 800; color: #ffffff; }
-    .header-actions {
+    .brand-center {
       display: flex;
-      gap: 8px;
+      flex-direction: column;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .brand-logo-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(210, 168, 255, 0.45);
+      box-shadow: 0 4px 14px rgba(88, 166, 255, 0.22);
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+    .brand-logo-fallback {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(88, 166, 255, 0.22));
+    }
+    .brand-name {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+    .hub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .nav-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 540px) {
+      .nav-group { grid-template-columns: 1fr 1fr; }
+      .nav-group .nav-link:last-child { grid-column: 1 / -1; }
     }
     .nav-link {
-      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      background: var(--card);
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 8px;
+      background: var(--surface);
+      color: #ffffff;
       cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.12s ease;
     }
-    .nav-link:hover { border-color: #58a6ff; }
+    .nav-link:hover {
+      border-color: var(--blue);
+      background: var(--card-elevated);
+    }
+    .nav-link:active { transform: scale(0.99); }
     .nav-link.active {
       border-color: var(--accent);
       color: var(--accent);
+      background: rgba(63, 185, 80, 0.08);
     }
+
+    /* Marketplace & ViralHook AI Banner */
     .market-banner {
-      background: linear-gradient(155deg, #1b1629 0%, var(--card) 100%);
-      border: 1px solid var(--gumroad);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gumroad);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 14px;
     }
     .market-banner-top {
       display: flex;
@@ -95,25 +175,25 @@
       margin-bottom: 14px;
     }
     .market-banner-thumb {
-      width: 84px;
-      height: 84px;
+      width: 72px;
+      height: 72px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1px solid rgba(255, 144, 232, 0.5);
+      border: 1px solid var(--border);
       flex-shrink: 0;
-      background: #0d1117;
+      background: var(--bg);
     }
     .badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       padding: 3px 9px;
       border-radius: 6px;
-      background: rgba(255, 144, 232, 0.16);
+      background: rgba(255, 144, 232, 0.14);
       color: var(--gumroad);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .seller-badge {
       display: inline-block;
@@ -122,42 +202,68 @@
       padding: 2px 7px;
       border-radius: 999px;
       background: rgba(88, 166, 255, 0.14);
-      color: #58a6ff;
+      color: var(--blue);
       margin-left: 6px;
       vertical-align: middle;
     }
-    .market-banner h2 { font-size: 1.1rem; color: #ffffff; margin-bottom: 5px; }
-    .market-banner p { font-size: 0.9rem; color: var(--muted); }
-    .market-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .market-banner h2 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .market-banner p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .market-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    /* Expanded Buttons */
     .btn {
-      display: inline-block;
-      padding: 9px 15px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 15px;
+      border-radius: 10px;
       font-weight: 700;
       font-size: 0.88rem;
       text-decoration: none;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
+    .btn:active { transform: scale(0.99); }
     .btn-gumroad { background: var(--gumroad); color: #111111; }
     .btn-gumroad:hover { background: var(--gumroad-dark); }
     .btn-outline {
-      background: #0d1117;
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--secondary);
     }
-    .btn-outline:hover { border-color: #58a6ff; }
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: #ffffff;
+      background: var(--card-elevated);
+    }
     .btn-green { background: var(--accent-dark); color: #ffffff; }
     .btn-green:hover { background: var(--accent); color: #06210d; }
+
+    /* Mode Tabs */
     .mode-tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 14px;
     }
     .mode-tab {
-      flex: 1;
+      min-height: 46px;
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
@@ -167,70 +273,89 @@
       text-align: center;
       transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
+    .mode-tab:hover { color: #ffffff; }
     .mode-tab.active {
-      background: #1f242d;
-      border-color: var(--gumroad);
+      background: var(--card-elevated);
+      border-color: var(--blue);
       color: #ffffff;
     }
+
+    /* Search & Filter Pills */
     .search-bar {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
+      min-height: 48px;
+      padding: 10px 15px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--surface);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       margin-bottom: 12px;
+      transition: border-color 0.15s ease;
     }
-    .search-bar:focus { outline: none; border-color: #58a6ff; }
+    .search-bar::placeholder { color: var(--muted); }
+    .search-bar:focus { outline: none; border-color: var(--blue); }
+
     .filter-pills {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
     }
+    .filter-pills::-webkit-scrollbar { display: none; }
     .pill {
-      padding: 6px 12px;
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.8rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--secondary);
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .pill:hover { border-color: #58a6ff; color: var(--text); }
-    .pill.active {
-      background: var(--accent-dark);
-      border-color: var(--accent);
+    .pill:hover {
+      border-color: var(--border);
       color: #ffffff;
     }
+    .pill.active {
+      background: rgba(88, 166, 255, 0.16);
+      border-color: rgba(88, 166, 255, 0.6);
+      color: #ffffff;
+    }
+
     .offline-note {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #d29922;
       background: rgba(210, 153, 34, 0.12);
       border: 1px solid rgba(210, 153, 34, 0.4);
-      padding: 8px 12px;
+      padding: 9px 13px;
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: none;
     }
     .feed-toast {
       display: none;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--accent);
       background: rgba(63, 185, 80, 0.12);
       border: 1px solid rgba(63, 185, 80, 0.35);
-      padding: 8px 12px;
+      padding: 9px 13px;
       border-radius: 8px;
       margin-bottom: 12px;
     }
+
+    /* Seller / Listing Composer Card */
     .seller-form-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: none;
     }
     .seller-form-card.open { display: block; }
@@ -250,7 +375,8 @@
     }
     .form-grid input, .form-grid select, .form-grid textarea {
       width: 100%;
-      padding: 9px 11px;
+      min-height: 42px;
+      padding: 9px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -259,7 +385,7 @@
       font-family: inherit;
     }
     .form-grid input[type="file"] {
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-size: 0.82rem;
       color: var(--muted);
     }
@@ -273,33 +399,37 @@
     .listing-preview {
       display: none;
       width: 100%;
-      max-height: 200px;
+      max-height: 210px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #0d1117;
+      background: var(--bg);
     }
     .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus {
       outline: none;
-      border-color: #58a6ff;
+      border-color: var(--blue);
     }
+
+    /* Job & Market Cards */
     .job-card, .market-item-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 16px;
       margin-bottom: 14px;
       overflow: hidden;
+      transition: border-color 0.15s ease;
     }
+    .job-card:hover, .market-item-card:hover { border-color: #323d4b; }
     .job-thumb {
       width: 100%;
-      height: 156px;
+      height: 170px;
       object-fit: cover;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       margin-bottom: 12px;
       display: block;
-      background: #0d1117;
+      background: var(--bg);
     }
     .job-meta {
       display: flex;
@@ -312,36 +442,57 @@
       align-items: center;
     }
     .price-pill {
-      background: rgba(63, 185, 80, 0.16);
+      background: rgba(63, 185, 80, 0.15);
       color: var(--accent);
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       font-size: 0.8rem;
     }
-    .job-title { font-size: 1.05rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
-    .job-summary { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
-    .job-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .job-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.38;
+      margin-bottom: 6px;
+    }
+    .job-summary {
+      font-size: 0.92rem;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+    .job-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
     .comments-box {
-      margin-top: 14px;
+      margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-subtle);
       display: none;
     }
     .comments-box.open { display: block; }
     .comment-item {
-      background: #0d1117;
-      border: 1px solid #21262d;
-      padding: 8px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 12px;
       border-radius: 8px;
       margin-bottom: 8px;
       font-size: 0.85rem;
     }
     .comment-author { font-weight: 700; color: var(--gumroad); margin-right: 6px; }
-    .comment-form { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
     .comment-form input, .comment-form textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 9px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -351,17 +502,19 @@
     }
     .comment-form input:focus, .comment-form textarea:focus {
       outline: none;
-      border-color: #58a6ff;
+      border-color: var(--blue);
     }
     .status-msg {
       text-align: center;
       color: var(--muted);
-      padding: 24px 12px;
+      padding: 28px 16px;
       font-size: 0.92rem;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
     }
+
+    /* Sponsorship & Embed Sections */
     .tiers {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -372,22 +525,23 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 12px;
     }
     .tier-card.featured { border-color: var(--gold); }
     .tier-price { font-size: 1.25rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
-    .tier-card ul { list-style: none; color: var(--muted); font-size: 0.84rem; margin-bottom: 12px; }
+    .tier-card ul { list-style: none; color: var(--muted); font-size: 0.84rem; margin-bottom: 8px; }
     .tier-card li { margin-bottom: 5px; }
     .tier-card li::before { content: "✓ "; color: var(--accent); font-weight: bold; }
     .embed-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 16px;
-      margin-top: 18px;
+      margin-top: 14px;
     }
     .embed-box h3 {
       font-size: 0.98rem;
@@ -401,7 +555,7 @@
     }
     .embed-code {
       width: 100%;
-      background: #0d1117;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
       color: #79c0ff;
@@ -415,13 +569,39 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>DTP Global Jobs &amp; Market</h1>
-      <div class="header-actions">
+    <!-- Sticky Header with Centered Logo & Expanded Action Buttons -->
+    <header class="topbar">
+      <div class="brand-center">
+        <div class="brand-row">
+          <img
+            id="brandLogoImg"
+            class="brand-logo-img"
+            src="./logo.jpg"
+            alt="DTP Global Logo"
+            onerror="this.style.display='none';document.getElementById('brandLogoFallback').style.display='block';"
+          />
+          <svg id="brandLogoFallback" class="brand-logo-fallback" style="display:none;" viewBox="0 0 64 64" width="48" height="48" aria-label="DTP Global Logo" role="img">
+            <defs>
+              <linearGradient id="dtpLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#58a6ff" />
+                <stop offset="55%" stop-color="#3fb950" />
+                <stop offset="100%" stop-color="#d2a8ff" />
+              </linearGradient>
+            </defs>
+            <rect x="3" y="3" width="58" height="58" rx="16" fill="#131a24" stroke="url(#dtpLogoGrad)" stroke-width="2.5" />
+            <circle cx="32" cy="32" r="20" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+            <text x="32" y="38" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="900" letter-spacing="1">DTP</text>
+          </svg>
+          <span class="brand-name">DTP Global Jobs &amp; Market</span>
+        </div>
+        <span class="hub-pill">Remote Careers &amp; Creator Store</span>
+      </div>
+
+      <nav class="nav-group" aria-label="Jobs and marketplace actions">
         <button id="installBtn" type="button" class="nav-link" style="display:none;">📲 Install App</button>
         <button id="notifyBtn" type="button" class="nav-link">🔔 Enable Job Alerts</button>
         <a class="nav-link" href="./index.html">← Main Feed</a>
-      </div>
+      </nav>
     </header>
 
     <!-- Gumroad Store, ViralHook AI & Creator Offers Card -->
@@ -548,6 +728,7 @@
 
   <script>
     const CONFIG = {
+      LOGO_URL: "./logo.jpg",
       SUPABASE_URL: "https://pzaavnfswisvosgdfbgl.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp",
       HUB_URL: "https://dtp-global.github.io/jobs.html",
@@ -556,6 +737,11 @@
       STORAGE_BUCKET: "marketplace-images",
       MAX_IMAGE_BYTES: 5 * 1024 * 1024
     };
+
+    const brandLogoEl = document.getElementById("brandLogoImg");
+    if (brandLogoEl && CONFIG.LOGO_URL) {
+      brandLogoEl.src = CONFIG.LOGO_URL;
+    }
 
     const CACHE_JOBS_KEY = "dtp_global_cached_jobs_v2";
     const CACHE_COMMENTS_KEY = "dtp_global_cached_comments_v2";
@@ -624,7 +810,7 @@
       tech: makeArtworkDataUri("TECH & DEV", "Engineering & Software Roles", "#0f172a", "#16243b", "#58a6ff"),
       support: makeArtworkDataUri("SUPPORT & OPS", "Operations & Client Success", "#111f1a", "#173326", "#3fb950"),
       writing: makeArtworkDataUri("CREATIVE & DESIGN", "Writing, Content & Design", "#231429", "#341b3d", "#ff90e8"),
-      remote: makeArtworkDataUri("REMOTE WORK", "Global & Flexible Positions", "#161b22", "#222936", "#d29922")
+      remote: makeArtworkDataUri("REMOTE WORK", "Global & Flexible Positions", "#151b23", "#19212b", "#d29922")
     };
 
     function getFallbackJobArtwork(job) {
@@ -701,7 +887,7 @@
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      installBtn.style.display = "inline-block";
+      installBtn.style.display = "inline-flex";
     });
 
     installBtn.addEventListener("click", async () => {
@@ -1056,7 +1242,7 @@
       listingFormHeading.textContent = "Edit Listing";
       listingFormSubtext.textContent = "Update your details or attach a new photo, then save changes.";
       publishListingBtn.textContent = "Save Changes";
-      cancelEditBtn.style.display = "inline-block";
+      cancelEditBtn.style.display = "inline-flex";
 
       document.getElementById("sellerFormCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
     };

@@ -498,13 +498,13 @@
       color: #ffffff;
       line-height: 1.38;
       margin-bottom: 6px;
-          }
+    }
     .post-body {
       font-size: 0.92rem;
       color: var(--secondary);
       line-height: 1.55;
       margin-bottom: 12px;
-            white-space: pre-line;
+      white-space: pre-line;
     }
     .post-media {
       width: 100%;
@@ -675,7 +675,7 @@
         src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=75"
         alt="ViralHook AI Creator Studio"
         loading="lazy"
-        onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=75'"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=75'"
       />
       <div class="spotlight-text">
         <span class="spotlight-tag">Sponsored • Creator Tool</span>
@@ -1010,7 +1010,7 @@
     function clearComposerPreview() {
       if (previewUrl) {
         URL.revokeObjectURL(previewUrl);
-                previewUrl = null;
+        previewUrl = null;
       }
       imgPrev.style.display = "none";
       imgPrev.src = "";
@@ -1297,6 +1297,8 @@
       const postLoved = likedPostIds.has(String(post.id));
       const postLikes = Number(post.likes_count) || 0;
       const cleanSummary = cleanEditorialSummary(post.summary);
+      const safeCtaUrl = safeHttpsUrl(post.cta_url);
+      const safeSourceUrl = safeHttpsUrl(post.source_url);
 
       const topLevel = comments.filter((c) => !c.parent_comment_id);
       const byParent = {};
@@ -1361,10 +1363,10 @@
             <button type="button" class="action-btn" onclick="sharePost(this, '${escapeJs(post.title)}', '${escapeJs(shareUrl)}', '${escapeJs(post.id)}')">
               Share
             </button>
-            ${safeHttpsUrl(post.cta_url)
-              ? `<a class="btn btn-sponsor" href="${escapeHtml(safeHttpsUrl(post.cta_url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(post.cta_label || "View Offer ↗")}</a>`
-              : (safeHttpsUrl(post.source_url)
-                  ? `<a class="action-btn" href="${escapeHtml(safeHttpsUrl(post.source_url))}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
+            ${safeCtaUrl
+              ? `<a class="btn btn-sponsor" href="${escapeHtml(safeCtaUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(post.cta_label || "View Offer ↗")}</a>`
+              : (safeSourceUrl
+                  ? `<a class="action-btn" href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
                   : "")
             }
           </div>
@@ -1383,8 +1385,9 @@
           </div>
         </article>
       `;
-              }
-        function sortBySelectedRegion(posts, regionCode, minLocalCount = 3) {
+    }
+
+    function sortBySelectedRegion(posts, regionCode, minLocalCount = 3) {
       if (!regionCode || regionCode === "ALL") return posts;
       const local = posts.filter((p) => (p.region || "GLOBAL") === regionCode);
       if (local.length >= minLocalCount) return local;
@@ -1410,7 +1413,7 @@
         );
       });
 
-      const filtered = sortBySelectedRegion(laneAndSearchFiltered, activeRegion);
+      const filtered = [...sortBySelectedRegion(laneAndSearchFiltered, activeRegion)];
 
       if (focusedPostId) {
         const idx = filtered.findIndex((p) => String(p.id) === String(focusedPostId));
@@ -1457,20 +1460,21 @@
           sbFetch("market_listings?status=eq.published&order=created_at.desc&limit=20").catch(() => [])
         ]);
 
-        allPosts = posts || [];
+        const nextPosts = [...(posts || [])];
 
         const params = new URLSearchParams(window.location.search);
         const targetPostId = params.get("post");
-        if (targetPostId && Array.isArray(allPosts)) {
+        if (targetPostId) {
           focusedPostId = String(targetPostId);
           openPostIds.add(focusedPostId);
-          const idx = allPosts.findIndex((p) => String(p.id) === focusedPostId);
+          const idx = nextPosts.findIndex((p) => String(p.id) === focusedPostId);
           if (idx > 0) {
-            const [matched] = allPosts.splice(idx, 1);
-            allPosts.unshift(matched);
+            const [matched] = nextPosts.splice(idx, 1);
+            nextPosts.unshift(matched);
           }
         }
 
+        allPosts = nextPosts;
         marketOffers = listings || [];
 
         const grouped = {};

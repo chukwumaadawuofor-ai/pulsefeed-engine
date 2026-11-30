@@ -426,6 +426,10 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .post-card:hover { border-color: #323d4b; }
+    .post-card.highlighted {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+    }
     .post-card.sponsored {
       border-color: rgba(210, 168, 255, 0.35);
       background: var(--surface);
@@ -793,6 +797,7 @@
     let activeLane = "all";
     let activeRegion = detectDefaultRegion();
     let previewUrl = null;
+    let focusedPostId = "";
 
     function escapeHtml(str) {
       return String(str || "")
@@ -818,22 +823,11 @@
       return /^https:\/\//i.test(val) ? val : fallback;
     }
 
-    function buildPostSlug(title, postId) {
-      const clean = String(title || "news")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
-      const shortId = String(postId || "")
-        .replace(/[^a-zA-Z0-9]/g, "")
-        .slice(0, 8) || "post";
-      return `${clean.slice(0, 60).replace(/-+$/g, "")}-${shortId}`;
-    }
-
     function getPostShareUrl(post, explicitUrl) {
       const safeExplicit = safeHttpsUrl(explicitUrl);
       if (safeExplicit && safeExplicit !== `${SITE_BASE_URL}/`) return safeExplicit;
       if (post && post.id) {
-        return `${SITE_BASE_URL}/posts/${buildPostSlug(post.title, post.id)}.html`;
+        return `${SITE_BASE_URL}/?post=${encodeURIComponent(String(post.id))}`;
       }
       return `${SITE_BASE_URL}/`;
     }
@@ -1287,6 +1281,7 @@
       const initials = sourceOrAuthor.replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() || "DG";
       const shareUrl = getPostShareUrl(post, post.cta_url);
       const isPromo = Boolean(post.is_sponsored || post.is_pinned);
+      const isFocused = Boolean(focusedPostId && String(post.id) === String(focusedPostId));
       const regionBadge = REGION_BADGE_MAP[post.region || "GLOBAL"] || "🌍 Global";
       const postLoved = likedPostIds.has(String(post.id));
       const postLikes = Number(post.likes_count) || 0;
@@ -1329,7 +1324,7 @@
         : `<div style="font-size:0.8rem;color:var(--muted);">No replies yet — start the conversation.</div>`;
 
       return `
-        <article class="post-card ${isPromo ? "sponsored" : ""}">
+        <article class="post-card ${isPromo ? "sponsored" : ""} ${isFocused ? "highlighted" : ""}">
           <div class="post-header">
             <div class="author-wrap">
               <div class="avatar">${escapeHtml(initials)}</div>
@@ -1393,6 +1388,7 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
 
       const laneAndSearchFiltered = allPosts.filter((p) => {
+        if (focusedPostId && String(p.id) === String(focusedPostId)) return true;
         if (activeLane !== "all" && !p.is_pinned && p.feed_lane !== activeLane) return false;
         if (!q) return true;
         return (
@@ -1405,6 +1401,14 @@
       });
 
       const filtered = sortBySelectedRegion(laneAndSearchFiltered, activeRegion);
+
+      if (focusedPostId) {
+        const idx = filtered.findIndex((p) => String(p.id) === String(focusedPostId));
+        if (idx > 0) {
+          const [matched] = filtered.splice(idx, 1);
+          filtered.unshift(matched);
+        }
+      }
 
       if (!filtered.length && !marketOffers.length) {
         timeline.innerHTML = `<div class="status-box">No posts in this lane yet. Be the first to post above.</div>`;
@@ -1448,7 +1452,9 @@
         const params = new URLSearchParams(window.location.search);
         const targetPostId = params.get("post");
         if (targetPostId && Array.isArray(allPosts)) {
-          const idx = allPosts.findIndex((p) => String(p.id) === String(targetPostId));
+          focusedPostId = String(targetPostId);
+          openPostIds.add(focusedPostId);
+          const idx = allPosts.findIndex((p) => String(p.id) === focusedPostId);
           if (idx > 0) {
             const [matched] = allPosts.splice(idx, 1);
             allPosts.unshift(matched);

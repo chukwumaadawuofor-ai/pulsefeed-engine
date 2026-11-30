@@ -1,4 +1,4 @@
-const CACHE_NAME = "dtp-global-cache-v4";
+const CACHE_NAME = "dtp-global-cache-v5";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -60,9 +60,55 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+self.addEventListener("push", (event) => {
+  let payload = {
+    title: "⚽ LIVE SCOREBOX • DTP GLOBAL",
+    body: "PREMIER LEAGUE • LIVE\nHome: 0\nAway: 0",
+    url: "./?install=1&source=push",
+    scoresUrl: "./?install=1&source=push",
+    tag: "dtp-live-scorebox"
+  };
+
+  if (event.data) {
+    try {
+      payload = { ...payload, ...event.data.json() };
+    } catch {
+      payload.body = event.data.text();
+    }
+  }
+
+  const options = {
+    body: payload.body,
+    icon: "./logo.jpg",
+    badge: "./logo.jpg",
+    tag: payload.tag || "dtp-live-scorebox",
+    renotify: true,
+    vibrate: [120, 60, 120],
+    data: {
+      url: payload.url || "./?install=1",
+      scoresUrl: payload.scoresUrl || payload.url || "./?install=1"
+    },
+    actions: [
+      { action: "open_scores", title: "⚽ Live Scoreboard" },
+      { action: "open_jobs", title: "💼 Jobs & Market" }
+    ]
+  };
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title, options)
+  );
+});
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || "./index.html";
+  const data = event.notification.data || {};
+  let targetUrl = data.url || "./index.html?install=1";
+
+  if (event.action === "open_scores") {
+    targetUrl = data.scoresUrl || "./index.html?install=1";
+  } else if (event.action === "open_jobs") {
+    targetUrl = "./jobs.html?install=1";
+  }
 
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {

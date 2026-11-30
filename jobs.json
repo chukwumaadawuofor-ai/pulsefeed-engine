@@ -1,7 +1,106 @@
 {
-  "updated_at": "2026-11-30T10:39:48Z",
+  "updated_at": "2026-11-30T13:41:01Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "086b813f-32d9-495f-8777-2d632a1bc348",
+      "dedupe_key": "4475092db21484935c79fc57",
+      "title": "Customer Success Architect, Australia",
+      "summary": "GitLab — Headquarters: Remote, Australia GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-architect-australia-4475092d.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-architect-australia",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "98ee9fa2-cacc-4c92-83dd-6aeb3b0b4100",
+      "dedupe_key": "6ca5210f56b7609a8871d4c9",
+      "title": "Solutions Architect",
+      "summary": "Glean — Headquarters: Remote - US About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work AI…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/solutions-architect-6ca5210f.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/glean-solutions-architect",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "4d950701-0e42-47f6-b8b6-7c412f0e6bab",
+      "dedupe_key": "84fc7eb010dfccb3e02c1532",
+      "title": "Customer Success Architect",
+      "summary": "GitLab — Headquarters: Remote, United States GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-architect-84fc7eb0.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-architect",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "2684dde0-81e7-4ac2-a1f9-609ec1c29c90",
+      "dedupe_key": "57925fe937eea854e7210404",
+      "title": "Director, Sales Engineering - SLED",
+      "summary": "Zscaler — Headquarters: Remote - USA Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/director-sales-engineering-sled-57925fe9.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/zscaler-director-sales-engineering-sled",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "c40c6767-0178-414e-91a1-03d0d45d3ea5",
+      "dedupe_key": "864dcb9366d7c068bdc4e9d4",
+      "title": "Executive Advisory Programs Manager",
+      "summary": "Stripe — Headquarters: South San Francisco HQ, New York, Remote US Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/executive-advisory-programs-manager-864dcb93.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/stripe-executive-advisory-programs-manager",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "1cb9f118-0f00-497f-ba2a-b7daffa011d4",
+      "dedupe_key": "21de1ed87b07c19fc393161d",
+      "title": "Sr. Customer Success Manager - East",
+      "summary": "Smartsheet — Headquarters: -REMOTE, USA- For over 20 years, Smartsheet has empowered teams to manage work seamlessly and scale solutions smarter. Now, in our most ambitious chapter yet, we are uniting human teams with…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/sr-customer-success-manager-east-21de1ed8.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/smartsheet-sr-customer-success-manager-east",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "55eece91-15f4-4f20-b5c5-c422e2166399",
+      "dedupe_key": "182385ed62d70750edcba89b",
+      "title": "Contract and Billing Specialist - USA",
+      "summary": "Samsara — Headquarters: Remote - US Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/contract-and-billing-specialist-usa-182385ed.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-contract-and-billing-specialist-usa",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "647e033d-9064-4572-8a51-3bf327dd004b",
+      "dedupe_key": "e8eb92b1574b5743a03bfed1",
+      "title": "Program Manager, Customer Programs",
+      "summary": "Dropbox — Headquarters: Remote - US: Select locations Role Description Dropbox is looking for a Senior Program Manager, Customer Programs to lead complex, cross-functional programs that deepen how we engage, learn from…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/program-manager-customer-programs-e8eb92b1.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/dropbox-program-manager-customer-programs",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "e3d6bf03-f117-4262-8124-fcee03c2864f",
+      "dedupe_key": "9821f042418eed0ffa9b6c0d",
+      "title": "Founding Forward Deployed Engineer",
+      "summary": "Glean — Headquarters: Remote - US About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work AI…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/founding-forward-deployed-engineer-9821f042.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/glean-founding-forward-deployed-engineer",
+      "date_posted": "2026-11-30"
+    },
     {
       "id": "6d1f38fc-a4ef-4e61-9595-64d13b836468",
       "dedupe_key": "ccf476f3f2279e0ca5686386",
@@ -25,17 +124,6 @@
       "date_posted": "2026-11-30"
     },
     {
-      "id": "954a9c20-1843-4679-abe2-5eab3ac85b9a",
-      "dedupe_key": "8c870efd9052396dfa4c481f",
-      "title": "Solutions Engineer, Canada",
-      "summary": "Glean — Headquarters: Remote - Canada About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/solutions-engineer-canada-8c870efd.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/glean-solutions-engineer-canada",
-      "date_posted": "2026-11-30"
-    },
-    {
       "id": "be8fe5ff-177b-4953-9aa1-3317e660fd0a",
       "dedupe_key": "3c6e934a4ccec72155044e40",
       "title": "Business System Analyst",
@@ -44,6 +132,17 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/business-system-analyst-3c6e934a.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/proarch-business-system-analyst",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "954a9c20-1843-4679-abe2-5eab3ac85b9a",
+      "dedupe_key": "8c870efd9052396dfa4c481f",
+      "title": "Solutions Engineer, Canada",
+      "summary": "Glean — Headquarters: Remote - Canada About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/solutions-engineer-canada-8c870efd.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/glean-solutions-engineer-canada",
       "date_posted": "2026-11-30"
     },
     {
@@ -231,105 +330,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/appointment-setter-5f63bc2d.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-appointment-setter-convertros-1138257",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "2beec225-6db9-4534-9f93-bf8cc7a67538",
-      "dedupe_key": "6cb8572ec27eb3d7253f4f32",
-      "title": "Senior Account Manager â Environmental Analytical Services",
-      "summary": "SGS — Company Description SGS is the world's leading Testing, Inspection and Certification company. We operate a network of over 2,700 laboratories and business facilities across 119 countries, supported by a team of…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-account-manager-environmental-analytical-services-6cb8572e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-account-manager-environmental-analytical-services-sgs-1138256",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "f25b407e-b5b1-44d9-9af7-ae7978dd6bbd",
-      "dedupe_key": "a1e381dde93b327802713aee",
-      "title": "Specialty Representative - Virology HCV - (Greater Seattle, Tacoma, WA, Alaska)",
-      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/specialty-representative-virology-hcv-greater-seattle-tacoma-wa-a-a1e381dd.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-specialty-representative-virology-hcv-greater-seattle-tacoma-wa-alaska-abbvie-1138254",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "c943bd91-7f67-42a5-b442-755272e3f114",
-      "dedupe_key": "7b74477b3122cb736c51e47b",
-      "title": "Senior Magento Developer",
-      "summary": "Lemon.io — Headquarters: New York, NY URL: Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-magento-developer-7b74477b.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-magento-developer",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "cce9634b-492c-4ca3-8058-4b0ab18481b0",
-      "dedupe_key": "764af6106351ab9bb10d26c9",
-      "title": "Clinical Account Executive, Oncology - Charlotte, NC",
-      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/clinical-account-executive-oncology-charlotte-nc-764af610.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-clinical-account-executive-oncology-charlotte-nc-abbvie-1138255",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "2d8d29a5-4840-4daa-bf98-b23d04729edd",
-      "dedupe_key": "24e4476824833d92d4f67edf",
-      "title": "Resident Solutions Architect",
-      "summary": "Glean — Headquarters: Remote - US About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work AI…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/resident-solutions-architect-24e44768.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/glean-resident-solutions-architect",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "dd3dbc80-769a-43d3-9f3a-b40e2093aa7d",
-      "dedupe_key": "4711b9ed5c3c6ce49802cf3d",
-      "title": "Account Manager",
-      "summary": "Veremark — Company Description Veremark is a remote-first HR tech scale-up on a mission to help the world trust faster. We started with background and reference checking, pioneering an entirely new approach through…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/account-manager-4711b9ed.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-manager-veremark-1138253",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "4125d09f-dcfa-4096-8975-74e58793e3d2",
-      "dedupe_key": "ed40806f700321d7175bb3d9",
-      "title": "Clinical Sales Representative",
-      "summary": "Intuitive — Company Description At Intuitive, we are united behind our mission: we believe that minimally invasive care is life-enhancing care. Through ingenuity and intelligent technology, we expand the potential of…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/clinical-sales-representative-ed40806f.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-clinical-sales-representative-intuitive-1138252",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "812a9961-af81-476d-b846-fa25db1f361a",
-      "dedupe_key": "b97ad08f6beda87599091846",
-      "title": "Endoluminal Sales Representative",
-      "summary": "Intuitive — Company Description It started with a simple idea: what if surgery could be less invasive and recovery less painful? Nearly 30 years later, that question still fuels everything we do at Intuitive. As a…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/endoluminal-sales-representative-b97ad08f.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-endoluminal-sales-representative-intuitive-1138251",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "4387a586-d636-4a33-a0b2-9f18526c237a",
-      "dedupe_key": "67600384750286e03a78a534",
-      "title": "Principal AI translation architect 200 languages Rust",
-      "summary": "Travoom — Company Description Build the AI that replaces search with conversation. AskOle is building something fundamentally different from todayâs ticket exchanges, online travel agencies, and search engines. Today…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/principal-ai-translation-architect-200-languages-rust-67600384.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-principal-ai-translation-architect-200-languages-rust-travoom-1138249",
       "date_posted": "2026-11-29"
     }
   ]

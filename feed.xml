@@ -4,7 +4,15 @@
     <title>DTP Global — Breaking News, Trending &amp; Football</title>
     <link>https://dtp-global.github.io/</link>
     <description>Real-time global and regional breaking news, football updates, remote jobs, and creator tools.</description>
-    <lastBuildDate>Mon, 30 Nov 2026 07:10:19 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 07:22:04 +0000</lastBuildDate>
+    <item>
+      <title>[NG] Mock election: NEIS tackles INEC, APC, insists on independence</title>
+      <link>https://dtp-global.github.io/posts/mock-election-neis-tackles-inec-apc-insists-on-independence-6b817e55.html</link>
+      <guid isPermaLink="false">6b817e55-6717-4ff4-a555-61e6f3836f9a</guid>
+      <category>breaking</category>
+      <description>However, responding to the controversy in a statement issued in Abuja on Monday, November 30, NEIS rejected allegations of political affiliation, insisting that it was neither working for the APC, ADC or NDC nor connected to INEC.</description>
+      <enclosure url="https://cdn.pmnewsnigeria.com/wp-content/uploads/2026/11/TVRtMPnc-1.jpg" type="image/jpeg" />
+    </item>
     <item>
       <title>[AU] Telemarketers using AI bots to target super, ASIC warns</title>
       <link>https://dtp-global.github.io/posts/telemarketers-using-ai-bots-to-target-super-asic-warns-4364445e.html</link>
@@ -236,14 +244,6 @@
       <category>trending</category>
       <description>Ogun police arrest three suspects and rescue a 15-year-old girl, as investigators probe an alleged Nigeria-Libya trafficking route via Sokoto and Niger Rep Read More: https://punchng.com/three-arrested-as-police-uncover-alleged-nigeria-libya-trafficking-route/</description>
       <enclosure url="https://cdn.punchng.com/wp-content/uploads/2026/11/29230714/Screenshot-2026-11-29-230653_1795990034.webp" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[NG] DHQ silent on bandits’ threats to disrupt 2027 elections</title>
-      <link>https://dtp-global.github.io/posts/dhq-silent-on-bandits-threats-to-disrupt-2027-elections-0b6965d3.html</link>
-      <guid isPermaLink="false">0b6965d3-de14-4ca0-9e87-9e69e981bf92</guid>
-      <category>trending</category>
-      <description>The Defence Headquarters declined to comment on bandits’ threats to disrupt the 2027 elections, as a SARI Global report flags rising attacks in Zamfara. Read More: https://punchng.com/dhq-silent-on-bandits-threats-to-disrupt-2027-elections/</description>
-      <enclosure url="https://punchng.com/wp-content/uploads/2026/07/DHQ_1782920171.webp" type="image/jpeg" />
     </item>
   </channel>
 </rss>

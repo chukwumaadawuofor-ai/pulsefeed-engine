@@ -217,7 +217,7 @@ def plain_social_text(raw_html_or_text: str, max_len: int = 2000) -> str:
 
 
 def build_x_tweet_text(caption: str, link_url: str = SITE_URL) -> str:
-    """Builds a tweet that fits within X's character limit while always keeping DTP Global's link."""
+    """Builds a tweet that fits within X's character limit while always keeping the target link."""
     clean_full = plain_social_text(caption, max_len=275)
     target_link = (link_url or SITE_URL).strip()
     if len(clean_full) <= 275 and target_link in clean_full:
@@ -267,7 +267,11 @@ def get_fallback_banner(lane: str, region: str, seed_text: str = "") -> str:
 
 def pick_best_image_url(media_url: str, media_type: str, lane: str, region: str, seed_text: str = "") -> str:
     u = (media_url or "").strip()
-    if is_usable_media_url(u) and media_type != "video":
+    if (
+        is_usable_media_url(u)
+        and (media_type or "").lower() != "video"
+        and not re.search(r"\.(mp4|webm|mov)(\?|$)", u, re.I)
+    ):
         return u
     return get_fallback_banner(lane, region, seed_text=seed_text)
 
@@ -279,15 +283,25 @@ def build_post_slug(title: str, post_id: str) -> str:
 
 
 def get_post_live_url(post: dict) -> str:
-    """Always resolves to the live root index.html with ?post=<id> so links never 404."""
+    """Returns the live root index.html deep-link URL with ?post=<id>."""
     post_id = str((post or {}).get("id") or "").strip()
     if not post_id:
         return SITE_URL
     return f"{SITE_URL}?post={urllib.parse.quote(post_id)}"
 
 
+def get_post_share_url(post: dict) -> str:
+    """Returns the static per-article preview URL (/posts/<slug>-<id>.html) for social sharing."""
+    post_id = str((post or {}).get("id") or "").strip()
+    if not post_id:
+        return SITE_URL
+    title = clean_text((post or {}).get("title") or "DTP Global Update", max_len=160)
+    slug = build_post_slug(title, post_id)
+    return f"{SITE_BASE_URL}/posts/{slug}.html"
+
+
 def export_static_post_page(post: dict, posts_dir: str = "posts") -> str:
-    """Writes posts/<slug>.html with static OG/Twitter image tags and redirects to DTP Global."""
+    """Writes posts/<slug>-<id>.html with static OG/Twitter tags and no instant redirect."""
     post_id = str((post or {}).get("id") or "").strip()
     if not post_id:
         return SITE_URL
@@ -310,13 +324,13 @@ def export_static_post_page(post: dict, posts_dir: str = "posts") -> str:
 
     slug = build_post_slug(title, post_id)
     share_url = f"{SITE_BASE_URL}/posts/{slug}.html"
-    redirect_url = get_post_live_url(post)
+    feed_url = get_post_live_url(post)
 
     safe_title = html.escape(title, quote=True)
     safe_desc = html.escape(summary, quote=True)
     safe_img = html.escape(og_image, quote=True)
     safe_share = html.escape(share_url, quote=True)
-    safe_redirect = html.escape(redirect_url, quote=True)
+    safe_feed = html.escape(feed_url, quote=True)
 
     page_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -339,12 +353,13 @@ def export_static_post_page(post: dict, posts_dir: str = "posts") -> str:
   <meta name="twitter:title" content="{safe_title}" />
   <meta name="twitter:description" content="{safe_desc}" />
   <meta name="twitter:image" content="{safe_img}" />
-
-  <meta http-equiv="refresh" content="0; url={safe_redirect}" />
-  <script>window.location.replace({redirect_url!r});</script>
 </head>
-<body style="background:#0b0f14;color:#f3f6fa;font-family:system-ui,sans-serif;padding:24px;">
-  <p>Opening on <a href="{safe_redirect}" style="color:#58a6ff;">DTP Global</a>...</p>
+<body style="background:#0b0f14;color:#f3f6fa;font-family:system-ui,sans-serif;padding:24px;max-width:660px;margin:0 auto;">
+  <p style="font-size:0.85rem;color:#8b98a9;margin-bottom:8px;">DTP Global</p>
+  <h1 style="font-size:1.4rem;line-height:1.35;margin-bottom:12px;">{html.escape(title)}</h1>
+  <img src="{safe_img}" alt="{safe_title}" style="width:100%;max-height:360px;object-fit:cover;border-radius:10px;margin-bottom:14px;" />
+  <p style="color:#cbd5e1;line-height:1.55;margin-bottom:18px;">{html.escape(summary)}</p>
+  <p><a href="{safe_feed}" style="color:#58a6ff;font-weight:600;">Read full discussion on DTP Global →</a></p>
 </body>
 </html>
 """
@@ -1333,13 +1348,13 @@ def build_social_caption(post: dict) -> str:
     title = clean_text(post.get("title", ""), max_len=150)
     summary = clean_text(post.get("summary", ""), max_len=240)
     source = clean_text(post.get("source_name", "DTP Global"), max_len=40)
-    live_post_url = get_post_live_url(post)
+    share_post_url = get_post_share_url(post)
 
     return (
         f"{badge} • {region_label} | {source}\n\n"
         f"{title}\n\n"
         f"{summary}\n\n"
-        f"💬 Comment & Watch Live: {live_post_url}"
+        f"💬 Read & Comment: {share_post_url}"
     )
 
 
@@ -1395,6 +1410,7 @@ def send_social_webhook(post: dict):
     if not SOCIAL_WEBHOOK_URL.startswith("https://"):
         return
     try:
+        share_url = get_post_share_url(post)
         requests.post(
             SOCIAL_WEBHOOK_URL,
             json={
@@ -1406,7 +1422,8 @@ def send_social_webhook(post: dict):
                 "media_url": post.get("media_url"),
                 "media_type": post.get("media_type"),
                 "caption": build_social_caption(post),
-                "site_url": get_post_live_url(post),
+                "site_url": share_url,
+                "live_url": get_post_live_url(post),
                 "hub_url": SITE_URL,
                 "offer_url": GUMROAD_OFFER_URL,
             },
@@ -1435,8 +1452,7 @@ def broadcast_unposted(batch_limit: int = 4):
     now_iso = datetime.now(timezone.utc).isoformat()
     for post in reversed(posts):
         post_id = post["id"]
-        export_static_post_page(post)
-        live_url = get_post_live_url(post)
+        share_url = export_static_post_page(post)
         caption = build_social_caption(post)
         best_img = pick_best_image_url(
             post.get("media_url") or "",
@@ -1447,7 +1463,7 @@ def broadcast_unposted(batch_limit: int = 4):
         )
 
         tg_ok = send_telegram_post(post)
-        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, best_img, live_url)
+        fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, best_img, share_url)
         send_social_webhook(post)
 
         if tg_ok or fb_ok or li_ok or x_ok:
@@ -1519,7 +1535,7 @@ def export_ai_discovery_files(limit: int = 30):
         region = html.escape(p.get("region") or "GLOBAL")
         lane = html.escape(p.get("feed_lane") or "trending")
         guid = html.escape(str(p.get("id") or p.get("source_url") or title))
-        post_link = html.escape(get_post_live_url(p))
+        post_link = html.escape(get_post_share_url(p))
         media_url = (p.get("media_url") or "").strip()
         enclosure = (
             f'<enclosure url="{html.escape(media_url)}" type="image/jpeg" />'
@@ -1567,7 +1583,7 @@ def export_ai_discovery_files(limit: int = 30):
         t = clean_text(p.get("title", ""), max_len=140)
         s = clean_text(p.get("summary", ""), max_len=200)
         r = p.get("region") or "GLOBAL"
-        p_url = get_post_live_url(p)
+        p_url = get_post_share_url(p)
         lines.append(f"- [{r}] **{t}** — {s} ({p_url})")
 
     with open("llms.txt", "w", encoding="utf-8") as f:

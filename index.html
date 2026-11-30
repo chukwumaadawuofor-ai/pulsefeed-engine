@@ -1109,6 +1109,7 @@
       LOGO_URL: "./logo.jpg",
       SUPABASE_URL: "https://pzaavnfswisvosgdfbgl.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp",
+      VAPID_PUBLIC_KEY: "BGVjZjsfUK2bP87kwQRmk2UFN6eoOjI_xXXyBXqW56mITpXJdLp9ShJUWgX44H7Ww68ChXLgwRRal7lLKmNqtQ0",
       STORAGE_BUCKET: "marketplace-images",
       MAX_IMAGE_BYTES: 5 * 1024 * 1024,
       MAX_VIDEO_BYTES: 15 * 1024 * 1024,
@@ -1249,6 +1250,59 @@
       window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
+    /* VAPID Web Push Helpers & Supabase Subscription Sync */
+    function urlBase64ToUint8Array(base64String) {
+      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const rawData = atob(base64);
+      return Uint8Array.from([...rawData].map((char) => char.charCodeAt(0)));
+    }
+
+    function arrayBufferToBase64(buffer) {
+      if (!buffer) return "";
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    async function syncWebPushSubscription(registration, alertType = "goals") {
+      if (!registration || !("pushManager" in registration) || !CONFIG.VAPID_PUBLIC_KEY) {
+        return null;
+      }
+
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(CONFIG.VAPID_PUBLIC_KEY)
+        });
+      }
+
+      const json = subscription.toJSON ? subscription.toJSON() : {};
+      const p256dh = json.keys?.p256dh || arrayBufferToBase64(subscription.getKey("p256dh"));
+      const auth = json.keys?.auth || arrayBufferToBase64(subscription.getKey("auth"));
+
+      if (subscription.endpoint && p256dh && auth) {
+        await sbFetch("push_subscriptions?on_conflict=endpoint", {
+          method: "POST",
+          headers: {
+            Prefer: "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify({
+            endpoint: subscription.endpoint,
+            p256dh,
+            auth,
+            alert_type: alertType
+          })
+        });
+      }
+
+      return subscription;
+    }
+
     /* Shareable Direct-Install App Card (?install=1) */
     (function initPwaInstallCard() {
       let deferredInstallEvent = null;
@@ -1344,9 +1398,10 @@
 
     /* Service Worker & Background Periodic Sync for Score Notifications */
     async function initServiceWorkerAndSync() {
-      if (!("serviceWorker" in navigator)) return;
+      if (!("serviceWorker" in navigator)) return null;
       try {
-        swReg = await navigator.serviceWorker.register("./sw.js?v=4");
+        swReg = await navigator.serviceWorker.register("./sw.js?v=5");
+        await navigator.serviceWorker.ready;
         if (swReg && "periodicSync" in swReg && "permissions" in navigator) {
           const status = await navigator.permissions.query({ name: "periodic-background-sync" });
           if (status.state === "granted") {
@@ -1355,8 +1410,10 @@
             });
           }
         }
+        return swReg;
       } catch (e) {
         console.warn("SW/PeriodicSync setup note:", e);
+        return swReg;
       }
     }
 
@@ -1377,7 +1434,7 @@
         badge: "./logo.jpg",
         tag,
         renotify: true,
-        data: { url: "./index.html" }
+        data: { url: "./?install=1" }
       };
       try {
         if (swReg && swReg.showNotification) {
@@ -1399,25 +1456,38 @@
         alert("Notifications are blocked in your browser site settings. Please allow notifications for dtp-global.github.io.");
         return;
       }
-      const perm = Notification.permission === "granted"
-        ? "granted"
-        : await Notification.requestPermission();
 
-      if (perm === "granted") {
-        const nextState = localStorage.getItem(CONFIG.SCORE_ALERTS_KEY) === "1" ? "0" : "1";
-        localStorage.setItem(CONFIG.SCORE_ALERTS_KEY, nextState);
-        updateScoreAlertsUi();
-        if (nextState === "1") {
-          await initServiceWorkerAndSync();
+      const prevLabel = scoreAlertsBtn.textContent;
+      scoreAlertsBtn.disabled = true;
+      scoreAlertsBtn.textContent = "Enabling...";
+
+      try {
+        const perm = Notification.permission === "granted"
+          ? "granted"
+          : await Notification.requestPermission();
+
+        if (perm === "granted") {
+          const reg = await initServiceWorkerAndSync();
+          await syncWebPushSubscription(reg, "goals");
+
+          localStorage.setItem(CONFIG.SCORE_ALERTS_KEY, "1");
+          updateScoreAlertsUi();
+
           await pushPhoneNotification(
-            "⚽ DTP Global Live Score Alerts On",
-            "You'll receive live goal & match notifications on your phone.",
+            "⚽ DTP GLOBAL • SCOREBOX ALERTS ON",
+            "LIVE • GOALS & SCORES\nBackground push enabled for live football alerts.",
             "dtp-score-welcome"
           );
-          showToast("Live match notifications enabled");
+          showToast("Background goal alerts enabled & synced");
         } else {
-          showToast("Live match notifications paused");
+          updateScoreAlertsUi();
         }
+      } catch (err) {
+        console.warn("Push alert setup error:", err);
+        scoreAlertsBtn.textContent = prevLabel;
+        showToast("Could not sync push subscription — try again");
+      } finally {
+        scoreAlertsBtn.disabled = false;
       }
     });
 
@@ -1539,23 +1609,25 @@
 
         if (m.state === "in" && prev.state === "pre") {
           pushPhoneNotification(
-            `🟢 KICKOFF (${m.league})`,
-            `${m.homeName} vs ${m.awayName} is now LIVE!`,
+            `🟢 KICKOFF • ${m.homeName} vs ${m.awayName}`,
+            `${m.league.toUpperCase()} • LIVE\n${m.homeName}: 0\n${m.awayName}: 0`,
             `kickoff-${m.id}`
           );
         } else if (
           m.state === "in" &&
           (m.homeScore !== prev.homeScore || m.awayScore !== prev.awayScore)
         ) {
+          const homeScored = Number(m.homeScore) > Number(prev.homeScore);
+          const awayScored = Number(m.awayScore) > Number(prev.awayScore);
           pushPhoneNotification(
-            `⚽ GOAL! ${m.homeName} ${m.homeScore} - ${m.awayScore} ${m.awayName}`,
-            `${m.league} • ${m.clock} (Live)`,
+            `⚽ GOAL • ${m.homeName} ${m.homeScore}–${m.awayScore} ${m.awayName}`,
+            `${m.league.toUpperCase()} • ${m.clock}\n${m.homeName}: ${m.homeScore}${homeScored ? " ⚽" : ""}\n${m.awayName}: ${m.awayScore}${awayScored ? " ⚽" : ""}`,
             `goal-${m.id}`
           );
         } else if (m.state === "post" && prev.state === "in") {
           pushPhoneNotification(
-            `🏁 FULL TIME (${m.league})`,
-            `${m.homeName} ${m.homeScore} - ${m.awayScore} ${m.awayName}`,
+            `🏁 FULL TIME • ${m.homeName} ${m.homeScore}–${m.awayScore} ${m.awayName}`,
+            `${m.league.toUpperCase()} • FT\n${m.homeName}: ${m.homeScore}\n${m.awayName}: ${m.awayScore}`,
             `ft-${m.id}`
           );
         }

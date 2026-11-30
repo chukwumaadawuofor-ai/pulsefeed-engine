@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-11-30T16:22:12Z",
+  "updated_at": "2026-11-30T19:24:20Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "2d5f0a92-499f-424a-9507-7de9693d03f3",
+      "dedupe_key": "458932fc2474f9782017f421",
+      "title": "Solutions Engineering Manager, Central",
+      "summary": "Glean — Headquarters: Remote - US About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work AI…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/solutions-engineering-manager-central-458932fc.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/glean-solutions-engineering-manager-central",
+      "date_posted": "2026-11-30"
+    },
     {
       "id": "086b813f-32d9-495f-8777-2d632a1bc348",
       "dedupe_key": "4475092db21484935c79fc57",
@@ -319,17 +330,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/clinic-receptionist-1126f782.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/dutchess-county-spca-inc-clinic-receptionist",
-      "date_posted": "2026-11-29"
-    },
-    {
-      "id": "ba6df228-feef-49fd-bcf1-8ef600975b4d",
-      "dedupe_key": "5f63bc2dd36bf0d995c00484",
-      "title": "Appointment Setter",
-      "summary": "Convertros — Start a career in sales with real earning potential! The Remote Appointment Setter plays a key role in driving growth for Convertrosâ U.S. clients by handling inbound leads, building relationships, and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/appointment-setter-5f63bc2d.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-appointment-setter-convertros-1138257",
       "date_posted": "2026-11-29"
     }
   ]

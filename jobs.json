@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T07:55:32Z",
+  "updated_at": "2026-11-30T10:39:48Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
     {
@@ -25,17 +25,6 @@
       "date_posted": "2026-11-30"
     },
     {
-      "id": "be8fe5ff-177b-4953-9aa1-3317e660fd0a",
-      "dedupe_key": "3c6e934a4ccec72155044e40",
-      "title": "Business System Analyst",
-      "summary": "ProArch — Headquarters: India URL: ESSENTIAL JOB FUNCTIONS Partner with product owners, product managers, business stakeholders, and SMEs to elicit, analyze, validate, and document functional and non-functional needs…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/business-system-analyst-3c6e934a.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/proarch-business-system-analyst",
-      "date_posted": "2026-11-30"
-    },
-    {
       "id": "954a9c20-1843-4679-abe2-5eab3ac85b9a",
       "dedupe_key": "8c870efd9052396dfa4c481f",
       "title": "Solutions Engineer, Canada",
@@ -44,6 +33,17 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/solutions-engineer-canada-8c870efd.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/glean-solutions-engineer-canada",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "be8fe5ff-177b-4953-9aa1-3317e660fd0a",
+      "dedupe_key": "3c6e934a4ccec72155044e40",
+      "title": "Business System Analyst",
+      "summary": "ProArch — Headquarters: India URL: ESSENTIAL JOB FUNCTIONS Partner with product owners, product managers, business stakeholders, and SMEs to elicit, analyze, validate, and document functional and non-functional needs…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/business-system-analyst-3c6e934a.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/proarch-business-system-analyst",
       "date_posted": "2026-11-30"
     },
     {
@@ -91,17 +91,6 @@
       "date_posted": "2026-11-30"
     },
     {
-      "id": "e66fe961-3495-4287-966e-353f84423036",
-      "dedupe_key": "c47ba2644b38ec52f6058948",
-      "title": "Regional Payroll Director, Americas",
-      "summary": "NielsenIQ — Company Description Reports to: VP, Head of Global Payroll Geographic Scope: North America, Central America, and Latin America Operational Scope: 32 countries and approximately 8,000 employees Location…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/regional-payroll-director-americas-c47ba264.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-regional-payroll-director-americas-nielseniq-1138342",
-      "date_posted": "2026-11-30"
-    },
-    {
       "id": "f6c80c09-df71-4c8f-82e3-b64e8a9aca84",
       "dedupe_key": "02aa3b5d31f26d98619c6ada",
       "title": "Field Service Engineer",
@@ -146,14 +135,14 @@
       "date_posted": "2026-11-30"
     },
     {
-      "id": "a21cc22b-20a1-4b15-830b-6a94691e793f",
-      "dedupe_key": "938a8e546995bbe6c8f0e167",
-      "title": "Specialty Representative, Urology, Oncology & Gynecology - Los Angeles, S.",
-      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
+      "id": "e66fe961-3495-4287-966e-353f84423036",
+      "dedupe_key": "c47ba2644b38ec52f6058948",
+      "title": "Regional Payroll Director, Americas",
+      "summary": "NielsenIQ — Company Description Reports to: VP, Head of Global Payroll Geographic Scope: North America, Central America, and Latin America Operational Scope: 32 countries and approximately 8,000 employees Location…",
       "source_name": "RemoteOK",
       "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/specialty-representative-urology-oncology-gynecology-los-angeles-938a8e54.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-specialty-representative-urology-oncology-gynecology-los-angeles-s-abbvie-1138335",
+      "hub_url": "https://dtp-global.github.io/jobs/regional-payroll-director-americas-c47ba264.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-regional-payroll-director-americas-nielseniq-1138342",
       "date_posted": "2026-11-30"
     },
     {
@@ -198,6 +187,17 @@
       "location_or_type": "Latin America",
       "hub_url": "https://dtp-global.github.io/jobs/senior-full-stack-engineer-python-react-advertising-85f45f54.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-python-react-advertising-truelogic-software-1138332",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "a21cc22b-20a1-4b15-830b-6a94691e793f",
+      "dedupe_key": "938a8e546995bbe6c8f0e167",
+      "title": "Specialty Representative, Urology, Oncology & Gynecology - Los Angeles, S.",
+      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/specialty-representative-urology-oncology-gynecology-los-angeles-938a8e54.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-specialty-representative-urology-oncology-gynecology-los-angeles-s-abbvie-1138335",
       "date_posted": "2026-11-30"
     },
     {

@@ -411,6 +411,108 @@
       padding: 6px 2px;
     }
 
+    /* Shareable Direct-Install App Card (?install=1) */
+    .pwa-install-banner {
+      display: none;
+      background: linear-gradient(180deg, #15221b 0%, var(--surface) 100%);
+      border: 1px solid rgba(63, 185, 80, 0.5);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .pwa-install-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+    .pwa-install-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(63, 185, 80, 0.55);
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+    .pwa-install-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .pwa-install-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(63, 185, 80, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+    .pwa-install-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .pwa-install-sub {
+      font-size: 0.8rem;
+      color: var(--secondary);
+      margin-top: 2px;
+    }
+    .pwa-dismiss-btn {
+      min-width: 34px;
+      min-height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+    .pwa-install-actions {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+    .pwa-install-btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #051b0b;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .pwa-share-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .pwa-manual-guide {
+      display: none;
+      margin-top: 11px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
     /* Restrained Top Spotlight */
     .spotlight-bar {
       background: var(--surface);
@@ -905,6 +1007,35 @@
       </div>
     </section>
 
+    <!-- Shareable Direct-Install App Card (?install=1) -->
+    <section id="pwaInstallBanner" class="pwa-install-banner" aria-label="Install DTP Global App">
+      <div class="pwa-install-top">
+        <img
+          src="./logo.jpg"
+          alt="DTP Global App"
+          class="pwa-install-icon"
+          onerror="this.style.display='none'"
+        />
+        <div class="pwa-install-meta">
+          <span class="pwa-install-badge">Official Web App • Free</span>
+          <div class="pwa-install-title">DTP Global — Live Scores &amp; News</div>
+          <div class="pwa-install-sub">Instant goal alerts, live football, breaking news &amp; jobs on your home screen.</div>
+        </div>
+        <button id="pwaDismissBtn" type="button" aria-label="Close" class="pwa-dismiss-btn">✕</button>
+      </div>
+
+      <div class="pwa-install-actions">
+        <button id="pwaInstallActionBtn" type="button" class="pwa-install-btn">⬇ Install App Now</button>
+        <button id="pwaShareLinkBtn" type="button" class="pwa-share-btn">📤 Share App Link</button>
+      </div>
+
+      <div id="pwaManualGuide" class="pwa-manual-guide">
+        <strong style="color:#ffffff;">Quick 2-Step Install:</strong><br/>
+        1. Tap your browser menu (<strong>⋮</strong> at top-right on Chrome/Android, or <strong>Share ⍗</strong> on iPhone).<br/>
+        2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+      </div>
+    </section>
+
     <!-- Restrained Sponsored Creator Spotlight -->
     <section class="spotlight-bar">
       <img
@@ -1118,6 +1249,99 @@
       window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
+    /* Shareable Direct-Install App Card (?install=1) */
+    (function initPwaInstallCard() {
+      let deferredInstallEvent = null;
+      const banner = document.getElementById("pwaInstallBanner");
+      const installBtn = document.getElementById("pwaInstallActionBtn");
+      const shareBtn = document.getElementById("pwaShareLinkBtn");
+      const dismissBtn = document.getElementById("pwaDismissBtn");
+      const guideBox = document.getElementById("pwaManualGuide");
+
+      if (!banner) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const forceInstallView = params.get("install") === "1" || params.get("download") === "1";
+
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+      if (isStandalone) return;
+
+      function openInstallCard(autoExpandGuide = false) {
+        banner.style.display = "block";
+        if (autoExpandGuide && !deferredInstallEvent) {
+          guideBox.style.display = "block";
+        }
+      }
+
+      if (forceInstallView) {
+        openInstallCard(true);
+      } else {
+        setTimeout(() => openInstallCard(false), 2000);
+      }
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredInstallEvent = event;
+        banner.style.display = "block";
+        guideBox.style.display = "none";
+        installBtn.textContent = "⬇ Install App Now";
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (deferredInstallEvent) {
+          deferredInstallEvent.prompt();
+          const choice = await deferredInstallEvent.userChoice;
+          deferredInstallEvent = null;
+          if (choice && choice.outcome === "accepted") {
+            banner.style.display = "none";
+            showToast("DTP Global app installed");
+          }
+        } else {
+          guideBox.style.display = guideBox.style.display === "block" ? "none" : "block";
+        }
+      });
+
+      shareBtn.addEventListener("click", async () => {
+        const inviteUrl = `${SITE_BASE_URL}/?install=1`;
+        const shareData = {
+          title: "DTP Global — Live Football Scores & Breaking News",
+          text: "Install the DTP Global web app for live football scores, goal alerts, breaking news & remote jobs:",
+          url: inviteUrl
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        try {
+          await navigator.clipboard.writeText(`${shareData.text}\n${inviteUrl}`);
+          const prev = shareBtn.textContent;
+          shareBtn.textContent = "✓ Link Copied!";
+          showToast("App install link copied to clipboard");
+          setTimeout(() => { shareBtn.textContent = prev; }, 1800);
+        } catch {
+          alert(inviteUrl);
+        }
+      });
+
+      dismissBtn.addEventListener("click", () => {
+        banner.style.display = "none";
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallEvent = null;
+        banner.style.display = "none";
+      });
+    })();
+
     /* Service Worker & Background Periodic Sync for Score Notifications */
     async function initServiceWorkerAndSync() {
       if (!("serviceWorker" in navigator)) return;
@@ -1226,7 +1450,7 @@
               const away = competitors.find((c) => c.homeAway === "away") || competitors[1] || {};
               const statusObj = ev.status || comp.status || {};
               const typeObj = statusObj.type || {};
-              const state = typeObj.state || "pre"; // "in" = live, "pre" = upcoming, "post" = final
+              const state = typeObj.state || "pre";
               const clock = statusObj.displayClock || typeObj.shortDetail || "";
 
               return {

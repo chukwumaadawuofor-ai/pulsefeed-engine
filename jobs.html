@@ -159,6 +159,56 @@
       background: rgba(63, 185, 80, 0.08);
     }
 
+    /* Shareable Direct-Install Card (?install=1) */
+    .pwa-install-banner {
+      display: none;
+      background: linear-gradient(180deg, #15221b 0%, var(--surface) 100%);
+      border: 1px solid rgba(63, 185, 80, 0.5);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+    .pwa-install-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .pwa-install-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(63, 185, 80, 0.5);
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+    .pwa-install-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .pwa-install-sub {
+      font-size: 0.8rem;
+      color: var(--secondary);
+    }
+    .pwa-install-actions {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto;
+      gap: 8px;
+    }
+    .pwa-manual-guide {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
     /* Marketplace & ViralHook AI Banner */
     .market-banner {
       background: var(--surface);
@@ -604,6 +654,25 @@
       </nav>
     </header>
 
+    <!-- Shareable Direct-Install Banner (?install=1) -->
+    <section id="jobsInstallBanner" class="pwa-install-banner" aria-label="Install DTP Global App">
+      <div class="pwa-install-top">
+        <img src="./logo.jpg" alt="DTP Global App" class="pwa-install-icon" onerror="this.style.display='none'" />
+        <div>
+          <div class="pwa-install-title">Get DTP Global on Your Home Screen</div>
+          <div class="pwa-install-sub">One-tap access to remote jobs, live football scores &amp; breaking news.</div>
+        </div>
+      </div>
+      <div class="pwa-install-actions">
+        <button id="jobsBannerInstallBtn" type="button" class="btn btn-green">⬇ Install App</button>
+        <button id="jobsBannerShareBtn" type="button" class="btn btn-outline">📤 Share Link</button>
+        <button id="jobsBannerDismissBtn" type="button" class="btn btn-outline" aria-label="Dismiss">✕</button>
+      </div>
+      <div id="jobsManualGuide" class="pwa-manual-guide">
+        Tap your browser menu (<strong>⋮</strong> on Chrome/Android or <strong>Share ⍗</strong> on iPhone) and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+      </div>
+    </section>
+
     <!-- Gumroad Store, ViralHook AI & Creator Offers Card -->
     <section class="market-banner">
       <div class="market-banner-top">
@@ -878,30 +947,93 @@
     let previewObjectUrl = null;
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=3").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=4").then((reg) => {
         swRegistration = reg;
       }).catch((err) => console.warn("SW registration skipped:", err));
     }
 
     const installBtn = document.getElementById("installBtn");
+    const jobsInstallBanner = document.getElementById("jobsInstallBanner");
+    const jobsBannerInstallBtn = document.getElementById("jobsBannerInstallBtn");
+    const jobsBannerShareBtn = document.getElementById("jobsBannerShareBtn");
+    const jobsBannerDismissBtn = document.getElementById("jobsBannerDismissBtn");
+    const jobsManualGuide = document.getElementById("jobsManualGuide");
+
+    const isStandaloneMode =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    const urlParams = new URLSearchParams(window.location.search);
+    const wantsDirectInstall = urlParams.get("install") === "1" || urlParams.get("download") === "1";
+
+    if (!isStandaloneMode && wantsDirectInstall && jobsInstallBanner) {
+      jobsInstallBanner.style.display = "block";
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      installBtn.style.display = "inline-flex";
+      if (!isStandaloneMode) {
+        installBtn.style.display = "inline-flex";
+        if (wantsDirectInstall && jobsInstallBanner) {
+          jobsInstallBanner.style.display = "block";
+        }
+      }
     });
 
-    installBtn.addEventListener("click", async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === "accepted") {
-        installBtn.style.display = "none";
+    async function triggerInstallPromptOrGuide() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === "accepted") {
+          installBtn.style.display = "none";
+          if (jobsInstallBanner) jobsInstallBanner.style.display = "none";
+        }
+        deferredInstallPrompt = null;
+      } else if (jobsManualGuide) {
+        if (jobsInstallBanner) jobsInstallBanner.style.display = "block";
+        jobsManualGuide.style.display = jobsManualGuide.style.display === "block" ? "none" : "block";
       }
-      deferredInstallPrompt = null;
-    });
+    }
+
+    installBtn.addEventListener("click", triggerInstallPromptOrGuide);
+    if (jobsBannerInstallBtn) {
+      jobsBannerInstallBtn.addEventListener("click", triggerInstallPromptOrGuide);
+    }
+    if (jobsBannerShareBtn) {
+      jobsBannerShareBtn.addEventListener("click", async () => {
+        const inviteUrl = `${CONFIG.HUB_URL}?install=1`;
+        const shareData = {
+          title: "DTP Global Jobs & Market",
+          text: "Install DTP Global for remote jobs, live football scores & breaking news:",
+          url: inviteUrl
+        };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(`${shareData.text}\n${inviteUrl}`);
+          const prev = jobsBannerShareBtn.textContent;
+          jobsBannerShareBtn.textContent = "✓ Copied!";
+          setTimeout(() => { jobsBannerShareBtn.textContent = prev; }, 1600);
+        } catch {
+          alert(inviteUrl);
+        }
+      });
+    }
+    if (jobsBannerDismissBtn && jobsInstallBanner) {
+      jobsBannerDismissBtn.addEventListener("click", () => {
+        jobsInstallBanner.style.display = "none";
+      });
+    }
 
     window.addEventListener("appinstalled", () => {
       installBtn.style.display = "none";
+      if (jobsInstallBanner) jobsInstallBanner.style.display = "none";
     });
 
     const notifyBtn = document.getElementById("notifyBtn");
@@ -924,6 +1056,7 @@
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       const options = {
         body,
+        icon: "./logo.jpg",
         tag: "dtp-global-new-job",
         renotify: true
       };

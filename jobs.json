@@ -1,17 +1,61 @@
 {
-  "updated_at": "2026-11-30T22:20:23Z",
+  "updated_at": "2026-12-01T02:11:37Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
     {
-      "id": "b478eaf8-07ae-4828-a25e-53b4162593e6",
-      "dedupe_key": "71d6101a3f00a005d4725c08",
-      "title": "Leadership Recruiter, R&D",
-      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
+      "id": "03d9127a-2f99-4a79-8ec4-95b052c4d852",
+      "dedupe_key": "1d4a4bc1e31d726412749994",
+      "title": "Cost Manager / Quantity Surveyor - Data Center Construction",
+      "summary": "Turner & Townsend — Company Description Turner & Townsend is a global professional services company with over 22,000 people in more than 60 countries. Working with our clients across real estate, infrastructure, energy…",
       "source_name": "RemoteOK",
       "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/leadership-recruiter-r-d-71d6101a.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-leadership-recruiter-rd-trm-labs-1138347",
-      "date_posted": "2026-11-30"
+      "hub_url": "https://dtp-global.github.io/jobs/cost-manager-quantity-surveyor-data-center-construction-1d4a4bc1.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-cost-manager-quantity-surveyor-data-center-construction-turner-townsend-1138354",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "e9151da1-1eee-4e86-8f60-961fa2e55cde",
+      "dedupe_key": "ef04331c22698c90a4144622",
+      "title": "Principal AI Architect â OleOle",
+      "summary": "Travoom — Company Description Company Description OleOle is building a global social network and messaging platform for football fans. Our mission is to create a single global community where supporters can follow their…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/principal-ai-architect-oleole-ef04331c.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-principal-ai-architect-oleole-travoom-1138353",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "e8d8c9dd-0a04-4b40-8a4e-da5f1afe2b07",
+      "dedupe_key": "81e74628c6839e317483a214",
+      "title": "Senior Brand & Digital Consultant",
+      "summary": "Cielo — Company Description Are you ready to accelerate your career? Join Cielo as a Brand & Digital Consultant! A career at Cielo will give you the opportunity to work with the industryâs smartest people and to take…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-brand-digital-consultant-81e74628.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-brand-digital-consultant-cielo-1138352",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "44b89bd5-db3a-4b80-8f6c-05873970bf4f",
+      "dedupe_key": "ebaa333232268532c99aca8c",
+      "title": "Senior Project Manager, Market Research (Remote)",
+      "summary": "M3USA — Company Description M3 USA is at the forefront of healthcare innovation, offering digital solutions across healthcare, life sciences, pharmaceuticals, and more. Since our inception in 2000, weâve seen…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-project-manager-market-research-remote-ebaa3332.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-project-manager-market-research-remote-m3usa-1138351",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "da8e5671-26b2-404f-a9f5-fe2e7f686b59",
+      "dedupe_key": "153ce5551954cda7d826a21c",
+      "title": "Temp-to-Hire Customer Service Representative – Remote (NM, TX, OK, or LA)",
+      "summary": "UNITY BPO — Headquarters: New Mexico, United States URL: Description Candidate Must Reside in New Mexico, Texas, Oklahoma, or Louisiana. Temp-to-Hire Remote (Applicant MUST reside in NM, TX, OK, or LA) Pay $13 per hour…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/temp-to-hire-customer-service-representative-remote-nm-tx-ok-or-l-153ce555.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/unity-bpo-temp-to-hire-customer-service-representative-remote-nm-tx-ok-or-la",
+      "date_posted": "2026-12-01"
     },
     {
       "id": "22febd41-aaa9-4390-8e0f-94e1de7e2b9a",
@@ -22,6 +66,17 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/conversation-designer-b0974c4c.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/netomi-conversation-designer",
+      "date_posted": "2026-11-30"
+    },
+    {
+      "id": "b478eaf8-07ae-4828-a25e-53b4162593e6",
+      "dedupe_key": "71d6101a3f00a005d4725c08",
+      "title": "Leadership Recruiter, R&D",
+      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/leadership-recruiter-r-d-71d6101a.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-leadership-recruiter-rd-trm-labs-1138347",
       "date_posted": "2026-11-30"
     },
     {
@@ -275,61 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/regional-payroll-director-americas-c47ba264.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-regional-payroll-director-americas-nielseniq-1138342",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "0f7d1969-c78b-46ef-baf1-5bdbcb3b16b6",
-      "dedupe_key": "88b3c19060bb1896f11969de",
-      "title": "Senior Product Designer - Travel & Hospitality",
-      "summary": "Truelogic Software — About Truelogic At Truelogic we are a leading provider of nearshore staff augmentation services headquartered in New York. For over two decades, weâve been delivering top-tier technology solutions…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Latin America",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-product-designer-travel-hospitality-88b3c190.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-product-designer-travel-hospitality-truelogic-software-1138334",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "c69d5b02-76f5-4855-ac82-21d15539a861",
-      "dedupe_key": "361d0a6bb4e9b882b10235eb",
-      "title": "Specialty Representative, Migraine - Brooklyn North, NY",
-      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/specialty-representative-migraine-brooklyn-north-ny-361d0a6b.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-specialty-representative-migraine-brooklyn-north-ny-abbvie-1138336",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "ac93c36e-64a5-4ba1-86e1-00e9b6c9bb67",
-      "dedupe_key": "18a9fc49d0295faf8f8958e8",
-      "title": "Senior Full-Stack Engineer (React/Next.js) - Media Production",
-      "summary": "Truelogic Software — About Truelogic At Truelogic we are a leading provider of nearshore staff augmentation services headquartered in New York. For over two decades, weâve been delivering top-tier technology solutions…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Latin America",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-full-stack-engineer-react-next-js-media-production-18a9fc49.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-react-next-js-media-production-truelogic-software-1138333",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "a21cc22b-20a1-4b15-830b-6a94691e793f",
-      "dedupe_key": "938a8e546995bbe6c8f0e167",
-      "title": "Specialty Representative, Urology, Oncology & Gynecology - Los Angeles, S.",
-      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/specialty-representative-urology-oncology-gynecology-los-angeles-938a8e54.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-specialty-representative-urology-oncology-gynecology-los-angeles-s-abbvie-1138335",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "0932ba7b-11d6-4cd9-b28c-79e73fd2ddc9",
-      "dedupe_key": "85f45f5482d71c0a6bb00d2e",
-      "title": "Senior Full-stack Engineer (Python/React) - Advertising",
-      "summary": "Truelogic Software — About Truelogic At Truelogic we are a leading provider of nearshore staff augmentation services headquartered in New York. For over two decades, weâve been delivering top-tier technology solutions…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Latin America",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-full-stack-engineer-python-react-advertising-85f45f54.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-python-react-advertising-truelogic-software-1138332",
       "date_posted": "2026-11-30"
     }
   ]

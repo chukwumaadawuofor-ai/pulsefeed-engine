@@ -3,15 +3,11 @@
   const SUPABASE_ANON_KEY = "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp";
   const BOT_DEEP_LINK = "https://t.me/Pulsefeednewsng_bot?start=livetv";
 
-  // Default fixture-first items:
-  // 1) Jumps straight to today's live football fixtures & scores on the page
-  // 2) Opens your Telegram Goal & Match Alerts bot for live match updates
-  // Use /addstream <YOUTUBE_ID> | <League> | <Team A vs Team B> whenever a real live video ID is active.
   const DEFAULT_FIXTURES = [
     {
       id: "fixture-scores-now",
       title: "Today's Football Fixtures, Kickoffs & Live Scores",
-      competition: "Live Match Center • On Page",
+      competition: "Live Match Center • Instant View",
       stream_type: "scroll_scores",
       is_live: true
     },
@@ -121,6 +117,38 @@
         text-decoration: none;
         white-space: nowrap;
       }
+      .dtp-tv-drawer {
+        display: none;
+        margin-bottom: 12px;
+        background: #0d1218;
+        border: 1px solid #2b4c7e;
+        border-radius: 10px;
+        padding: 11px;
+      }
+      .dtp-tv-drawer-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #58a6ff;
+      }
+      .dtp-tv-fixture-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dtp-tv-fixture-item {
+        background: #151c26;
+        border: 1px solid #222c3a;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 0.84rem;
+        color: #f3f6fa;
+        line-height: 1.35;
+      }
       .dtp-tv-player-wrap {
         display: none;
         margin-bottom: 12px;
@@ -217,10 +245,6 @@
         border-color: #3fb950;
         color: #ffffff;
       }
-      .dtp-tv-flash {
-        outline: 2px solid #3fb950 !important;
-        transition: outline 0.25s ease;
-      }
     `;
     document.head.appendChild(style);
   }
@@ -252,6 +276,9 @@
   function mountPlayer(container, youtubeId, title) {
     const cleanId = String(youtubeId || "").replace(/[^a-zA-Z0-9_-]/g, "");
     if (!cleanId) return;
+    const drawer = container.querySelector(".dtp-tv-drawer");
+    if (drawer) drawer.style.display = "none";
+
     const wrap = container.querySelector(".dtp-tv-player-wrap");
     const label = container.querySelector(".dtp-tv-now-playing");
     const slot = container.querySelector(".dtp-tv-aspect");
@@ -273,24 +300,39 @@
     wrap.style.display = "none";
   }
 
-  function jumpToMatchCenter(tvSection) {
-    const allBlocks = Array.from(document.querySelectorAll("section, div, article"));
-    const matchBox = allBlocks.find(
-      (el) =>
-        el !== tvSection &&
-        !tvSection.contains(el) &&
-        /MATCH CENTER/i.test(el.textContent || "") &&
-        el.offsetHeight > 60 &&
-        el.offsetHeight < 900
-    );
-
-    if (matchBox) {
-      matchBox.scrollIntoView({ behavior: "smooth", block: "center" });
-      matchBox.classList.add("dtp-tv-flash");
-      setTimeout(() => matchBox.classList.remove("dtp-tv-flash"), 1400);
-    } else {
-      window.scrollTo({ top: document.body.scrollHeight * 0.45, behavior: "smooth" });
+  function extractPageFixtures(tvSection) {
+    const lines = [];
+    const blocks = Array.from(document.querySelectorAll("section, div, article, li, tr"));
+    for (const el of blocks) {
+      if (el === tvSection || tvSection.contains(el)) continue;
+      if (el.offsetHeight < 24 || el.offsetHeight > 260) continue;
+      const txt = (el.innerText || "").replace(/\s+/g, " ").trim();
+      if (!txt || txt.length > 140) continue;
+      if (/\b\d{1,2}:\d{2}\b/.test(txt) && !/MATCH CENTER|Goal Alerts/i.test(txt)) {
+        if (!lines.includes(txt)) lines.push(txt);
+      }
+      if (lines.length >= 6) break;
     }
+    return lines;
+  }
+
+  function toggleFixturesDrawer(tvSection) {
+    const playerWrap = tvSection.querySelector(".dtp-tv-player-wrap");
+    if (playerWrap) unmountPlayer(tvSection);
+
+    const drawer = tvSection.querySelector(".dtp-tv-drawer");
+    const listEl = tvSection.querySelector(".dtp-tv-fixture-list");
+    const fixtures = extractPageFixtures(tvSection);
+
+    if (fixtures.length) {
+      listEl.innerHTML = fixtures
+        .map((f) => `<div class="dtp-tv-fixture-item">⚽ ${esc(f)}</div>`)
+        .join("");
+    } else {
+      listEl.innerHTML = `<div class="dtp-tv-fixture-item">⚽ Scroll down to <b>MATCH CENTER • TODAY</b> for live kickoff times &amp; scores, or tap <b>🤖 Alerts</b> for instant goal updates.</div>`;
+    }
+
+    drawer.style.display = drawer.style.display === "block" ? "none" : "block";
   }
 
   function renderCards(grid, streams) {
@@ -372,10 +414,17 @@
         </div>
       </div>
       <div class="dtp-tv-sponsor"></div>
+      <div class="dtp-tv-drawer">
+        <div class="dtp-tv-drawer-head">
+          <span>⚽ Today's Fixtures</span>
+          <button type="button" class="dtp-tv-close dtp-drawer-close">✕ Close</button>
+        </div>
+        <div class="dtp-tv-fixture-list"></div>
+      </div>
       <div class="dtp-tv-player-wrap">
         <div class="dtp-tv-player-bar">
           <span class="dtp-tv-now-playing">Live Fixture</span>
-          <button type="button" class="dtp-tv-close">✕ Close</button>
+          <button type="button" class="dtp-tv-close dtp-player-close">✕ Close</button>
         </div>
         <div class="dtp-tv-aspect"></div>
       </div>
@@ -391,7 +440,9 @@
 
     const toggleBtn = section.querySelector(".dtp-tv-toggle");
     const grid = section.querySelector(".dtp-tv-grid");
-    const closeBtn = section.querySelector(".dtp-tv-close");
+    const drawer = section.querySelector(".dtp-tv-drawer");
+    const drawerClose = section.querySelector(".dtp-drawer-close");
+    const playerClose = section.querySelector(".dtp-player-close");
 
     renderCards(grid, DEFAULT_FIXTURES);
 
@@ -400,10 +451,17 @@
       grid.style.display = collapsed ? "grid" : "none";
       toggleBtn.dataset.collapsed = collapsed ? "0" : "1";
       toggleBtn.textContent = collapsed ? "Hide" : "Show Channels";
-      if (!collapsed) unmountPlayer(section);
+      if (!collapsed) {
+        unmountPlayer(section);
+        drawer.style.display = "none";
+      }
     });
 
-    closeBtn.addEventListener("click", () => unmountPlayer(section));
+    drawerClose.addEventListener("click", () => {
+      drawer.style.display = "none";
+    });
+
+    playerClose.addEventListener("click", () => unmountPlayer(section));
 
     grid.addEventListener("click", (e) => {
       const ytBtn = e.target.closest("button[data-yt]");
@@ -413,7 +471,7 @@
       }
       const scoresBtn = e.target.closest('button[data-action="scores"]');
       if (scoresBtn) {
-        jumpToMatchCenter(section);
+        toggleFixturesDrawer(section);
       }
     });
 

@@ -1,7 +1,62 @@
 {
-  "updated_at": "2026-12-01T20:22:11Z",
+  "updated_at": "2026-12-01T22:56:27Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "0d2ac87d-02e8-43c0-8370-419414aed975",
+      "dedupe_key": "5f2bcfc41504f6bb4b77527e",
+      "title": "Software Engineer in Test",
+      "summary": "Veeva Systems — Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the fastest-growing SaaS companies in history…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/software-engineer-in-test-5f2bcfc4.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-software-engineer-in-test-veeva-systems-1138373",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "09404ccb-42cc-40a4-b5ff-0bdc386c9f30",
+      "dedupe_key": "9d695a839f458583f6af0c76",
+      "title": "Underwriting Consultant",
+      "summary": "Protective Life — The work we do has an impact on millions of lives, and you can be a part of it. We help protect our customers against lifeâs uncertainties. Regardless of where you work within the company, youâll…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/underwriting-consultant-9d695a83.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-underwriting-consultant-protective-life-1138372",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "c6d1c550-8fe1-4149-b607-02cb3a8941da",
+      "dedupe_key": "4e2739740e400ff32080d40e",
+      "title": "Senior Underwriting Consultant",
+      "summary": "Protective Life — The work we do has an impact on millions of lives, and you can be a part of it. We help protect our customers against lifeâs uncertainties. Regardless of where you work within the company, youâll…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-underwriting-consultant-4e273974.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-underwriting-consultant-protective-life-1138371",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "61948bba-df31-4ff5-a330-4175741fd03a",
+      "dedupe_key": "3b47a826369b8cc41415e71b",
+      "title": "Senior BI Specialist (Sigma Computing) - R01574344",
+      "summary": "Brillio — About Brillio: Brillio is one of the fastest growing digital technology service providers and a partner of choice for many Fortune 1000 companies seeking to turn disruption into a competitive advantage through…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-bi-specialist-sigma-computing-r01574344-3b47a826.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-bi-specialist-sigma-computing-r01574344-brillio-1138370",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "45f79b8f-325d-4772-be6d-5120c2697095",
+      "dedupe_key": "fc78399c0fcb5431f2fceb73",
+      "title": "Manager, Customer Success - Innovation Practice",
+      "summary": "NielsenIQ — Headquarters: Chicago, IL, United States Company Description This is a remote role for US based candidates At NIQ, we deliver the most complete and clear understanding of consumer buying behavior that…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/manager-customer-success-innovation-practice-fc78399c.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/nielseniq-manager-customer-success-innovation-practice",
+      "date_posted": "2026-12-01"
+    },
     {
       "id": "756af42b-b031-4487-90a5-26b4f41dbb8d",
       "dedupe_key": "4cad8f95d2a020210d7191c7",
@@ -168,28 +223,6 @@
       "date_posted": "2026-12-01"
     },
     {
-      "id": "27d27ce6-7456-4cac-8e4d-33967ba0526a",
-      "dedupe_key": "822eedafe082ea224d9ec105",
-      "title": "GTM Lead - Outbound & Prospecting",
-      "summary": "ElevenLabs — About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the first human-like AI voice model. Today, we serve millions…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/gtm-lead-outbound-prospecting-822eedaf.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-gtm-lead-outbound-prospecting-elevenlabs-1138360",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "0b9d192a-28c3-4bce-b06d-6c0a4e07cd27",
-      "dedupe_key": "c934cdc1d87eb5713391e8ff",
-      "title": "Vice President, Technology and Product (Remote)",
-      "summary": "M3USA — Company Description About M3: A Japanese global leader in the provision of ground-breaking and innovative technological and research solutions to the healthcare industry. The M3 Group operates in the US, Asia…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/vice-president-technology-and-product-remote-c934cdc1.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-vice-president-technology-and-product-remote-m3usa-1138359",
-      "date_posted": "2026-12-01"
-    },
-    {
       "id": "1ec827f1-c5e1-4df2-a078-2ccfafe3a60c",
       "dedupe_key": "f8920ea7f20ce72f7ad11244",
       "title": "Architectural Design Coordinator - EV Construction",
@@ -220,6 +253,28 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/regional-director-of-clinical-operations-west-coast-remote-d9aa5a9a.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-regional-director-of-clinical-operations-west-coast-remote-m3usa-1138356",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "27d27ce6-7456-4cac-8e4d-33967ba0526a",
+      "dedupe_key": "822eedafe082ea224d9ec105",
+      "title": "GTM Lead - Outbound & Prospecting",
+      "summary": "ElevenLabs — About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the first human-like AI voice model. Today, we serve millions…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/gtm-lead-outbound-prospecting-822eedaf.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-gtm-lead-outbound-prospecting-elevenlabs-1138360",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "0b9d192a-28c3-4bce-b06d-6c0a4e07cd27",
+      "dedupe_key": "c934cdc1d87eb5713391e8ff",
+      "title": "Vice President, Technology and Product (Remote)",
+      "summary": "M3USA — Company Description About M3: A Japanese global leader in the provision of ground-breaking and innovative technological and research solutions to the healthcare industry. The M3 Group operates in the US, Asia…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/vice-president-technology-and-product-remote-c934cdc1.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-vice-president-technology-and-product-remote-m3usa-1138359",
       "date_posted": "2026-12-01"
     },
     {
@@ -276,61 +331,6 @@
       "hub_url": "https://dtp-global.github.io/jobs/cost-manager-quantity-surveyor-data-center-construction-1d4a4bc1.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-cost-manager-quantity-surveyor-data-center-construction-turner-townsend-1138354",
       "date_posted": "2026-12-01"
-    },
-    {
-      "id": "e9151da1-1eee-4e86-8f60-961fa2e55cde",
-      "dedupe_key": "ef04331c22698c90a4144622",
-      "title": "Principal AI Architect â OleOle",
-      "summary": "Travoom — Company Description Company Description OleOle is building a global social network and messaging platform for football fans. Our mission is to create a single global community where supporters can follow their…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/principal-ai-architect-oleole-ef04331c.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-principal-ai-architect-oleole-travoom-1138353",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "22febd41-aaa9-4390-8e0f-94e1de7e2b9a",
-      "dedupe_key": "b0974c4c34a8850cef628e71",
-      "title": "Conversation Designer",
-      "summary": "Netomi — Headquarters: Remote About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, United, and others to…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/conversation-designer-b0974c4c.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/netomi-conversation-designer",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "b478eaf8-07ae-4828-a25e-53b4162593e6",
-      "dedupe_key": "71d6101a3f00a005d4725c08",
-      "title": "Leadership Recruiter, R&D",
-      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/leadership-recruiter-r-d-71d6101a.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-leadership-recruiter-rd-trm-labs-1138347",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "2d5f0a92-499f-424a-9507-7de9693d03f3",
-      "dedupe_key": "458932fc2474f9782017f421",
-      "title": "Solutions Engineering Manager, Central",
-      "summary": "Glean — Headquarters: Remote - US About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work AI…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/solutions-engineering-manager-central-458932fc.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/glean-solutions-engineering-manager-central",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "086b813f-32d9-495f-8777-2d632a1bc348",
-      "dedupe_key": "4475092db21484935c79fc57",
-      "title": "Customer Success Architect, Australia",
-      "summary": "GitLab — Headquarters: Remote, Australia GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-architect-australia-4475092d.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-architect-australia",
-      "date_posted": "2026-11-30"
     }
   ]
 }

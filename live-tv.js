@@ -3,41 +3,24 @@
   const SUPABASE_ANON_KEY = "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp";
   const BOT_DEEP_LINK = "https://t.me/Pulsefeednewsng_bot?start=livetv";
 
-  const DEFAULT_STREAMS = [
+  // Default fixture-first items: use /addstream <YOUTUBE_ID> | <League> | <Team A vs Team B>
+  // whenever a live match stream ID is active so users play directly inside DTP Global.
+  const DEFAULT_FIXTURES = [
     {
-      id: "fifa-plus",
-      title: "FIFA+ Live Matches & Full Replays",
-      competition: "Global Football • Free",
-      stream_type: "external",
-      external_url: "https://www.plus.fifa.com/",
-      broadcaster_name: "FIFA+ Official",
+      id: "fixture-match-center",
+      title: "Live Match Scores, Kickoff Times & Goal Alerts",
+      competition: "Today's Football Fixtures • Direct",
+      stream_type: "scroll_scores",
+      broadcaster_name: "DTP Match Center",
       is_live: true
     },
     {
-      id: "supersport-ng",
-      title: "Premier League, UCL & La Liga Live",
-      competition: "SuperSport • Nigeria / Africa",
+      id: "fixture-caf-official",
+      title: "Official African Football Streams & Match Feeds",
+      competition: "CAF Official • Match Feed",
       stream_type: "external",
-      external_url: "https://supersport.com/football",
-      broadcaster_name: "SuperSport / DStv",
-      is_live: true
-    },
-    {
-      id: "caf-tv",
-      title: "CAF TV — African Club & International Football",
-      competition: "CAF Official • YouTube",
-      stream_type: "external",
-      external_url: "https://www.youtube.com/@CAFTV/streams",
+      external_url: "https://www.youtube.com/@CAFTV/live",
       broadcaster_name: "CAF TV Live",
-      is_live: true
-    },
-    {
-      id: "sportytv-highlights",
-      title: "SportyTV — Extended Match Highlights & Live",
-      competition: "Football Highlights • YouTube",
-      stream_type: "external",
-      external_url: "https://www.youtube.com/@SportyTV/streams",
-      broadcaster_name: "SportyTV Official",
       is_live: true
     }
   ];
@@ -50,9 +33,9 @@
       .replace(/"/g, "&quot;");
   }
 
-  function safeHttps(url, fallback) {
+  function safeHttps(url) {
     const clean = String(url || "").trim();
-    return /^https:\/\//i.test(clean) ? clean : fallback;
+    return /^https:\/\//i.test(clean) ? clean : "";
   }
 
   function injectStyles() {
@@ -251,11 +234,11 @@
           }
         }
       );
-      if (!res.ok) return DEFAULT_STREAMS;
+      if (!res.ok) return DEFAULT_FIXTURES;
       const rows = await res.json();
-      return Array.isArray(rows) && rows.length ? rows : DEFAULT_STREAMS;
+      return Array.isArray(rows) && rows.length ? rows : DEFAULT_FIXTURES;
     } catch {
-      return DEFAULT_STREAMS;
+      return DEFAULT_FIXTURES;
     } finally {
       clearTimeout(timer);
     }
@@ -285,24 +268,50 @@
     wrap.style.display = "none";
   }
 
+  function jumpToMatchCenter() {
+    const target =
+      document.querySelector('[class*="match"], [id*="match"], [class*="score"], [id*="score"]') ||
+      document.body;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function renderCards(grid, streams) {
     grid.innerHTML = streams
       .map((s) => {
         const isYt = s.stream_type === "youtube" && s.youtube_id;
-        const safeUrl = safeHttps(s.external_url, "https://www.plus.fifa.com/");
-        const broadcaster = esc(s.broadcaster_name || "Official");
+        const safeUrl = safeHttps(s.external_url);
+
+        if (isYt) {
+          return `
+            <div class="dtp-tv-card">
+              <div>
+                <div class="dtp-tv-comp">${esc(s.competition || "Live Fixture")}</div>
+                <div class="dtp-tv-match">${esc(s.title)}</div>
+              </div>
+              <button type="button" class="dtp-tv-btn embed" data-yt="${esc(s.youtube_id)}" data-title="${esc(s.title)}">⚡ Watch Fixture Live</button>
+            </div>
+          `;
+        }
+
+        if (safeUrl) {
+          return `
+            <div class="dtp-tv-card">
+              <div>
+                <div class="dtp-tv-comp">${esc(s.competition || "Live Fixture")}</div>
+                <div class="dtp-tv-match">${esc(s.title)}</div>
+              </div>
+              <a class="dtp-tv-btn" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">⚽ Open Match Feed ↗</a>
+            </div>
+          `;
+        }
 
         return `
           <div class="dtp-tv-card">
             <div>
-              <div class="dtp-tv-comp">${esc(s.competition || "Live Football")}</div>
+              <div class="dtp-tv-comp">${esc(s.competition || "Today's Fixtures")}</div>
               <div class="dtp-tv-match">${esc(s.title)}</div>
             </div>
-            ${
-              isYt
-                ? `<button type="button" class="dtp-tv-btn embed" data-yt="${esc(s.youtube_id)}" data-title="${esc(s.title)}">⚡ One-Click Play (${broadcaster})</button>`
-                : `<a class="dtp-tv-btn" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">📺 Watch on ${broadcaster} ↗</a>`
-            }
+            <button type="button" class="dtp-tv-btn" data-action="scores">⚽ View Today's Fixtures</button>
           </div>
         `;
       })
@@ -316,8 +325,9 @@
       bar.style.display = "none";
       return;
     }
-    const linkHtml = sponsorRow.sponsor_url
-      ? `<a href="${esc(safeHttps(sponsorRow.sponsor_url, "https://dtp-global.github.io/"))}" target="_blank" rel="noopener noreferrer">Check Out ↗</a>`
+    const safeSponsorUrl = safeHttps(sponsorRow.sponsor_url);
+    const linkHtml = safeSponsorUrl
+      ? `<a href="${esc(safeSponsorUrl)}" target="_blank" rel="noopener noreferrer">Check Out ↗</a>`
       : "";
     bar.innerHTML = `<span>⭐ <b>Featured:</b> ${esc(sponsorRow.sponsor_text)}</span>${linkHtml}`;
     bar.style.display = "flex";
@@ -345,7 +355,7 @@
       <div class="dtp-tv-sponsor"></div>
       <div class="dtp-tv-player-wrap">
         <div class="dtp-tv-player-bar">
-          <span class="dtp-tv-now-playing">Live Stream</span>
+          <span class="dtp-tv-now-playing">Live Fixture</span>
           <button type="button" class="dtp-tv-close">✕ Close</button>
         </div>
         <div class="dtp-tv-aspect"></div>
@@ -364,7 +374,7 @@
     const grid = section.querySelector(".dtp-tv-grid");
     const closeBtn = section.querySelector(".dtp-tv-close");
 
-    renderCards(grid, DEFAULT_STREAMS);
+    renderCards(grid, DEFAULT_FIXTURES);
 
     toggleBtn.addEventListener("click", () => {
       const collapsed = toggleBtn.dataset.collapsed === "1";
@@ -377,9 +387,15 @@
     closeBtn.addEventListener("click", () => unmountPlayer(section));
 
     grid.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-yt]");
-      if (!btn) return;
-      mountPlayer(section, btn.dataset.yt, btn.dataset.title);
+      const ytBtn = e.target.closest("button[data-yt]");
+      if (ytBtn) {
+        mountPlayer(section, ytBtn.dataset.yt, ytBtn.dataset.title);
+        return;
+      }
+      const scoresBtn = e.target.closest('button[data-action="scores"]');
+      if (scoresBtn) {
+        jumpToMatchCenter();
+      }
     });
 
     const liveStreams = await fetchStreams();

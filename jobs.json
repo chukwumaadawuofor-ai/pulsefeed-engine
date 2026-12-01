@@ -1,7 +1,51 @@
 {
-  "updated_at": "2026-12-01T05:21:41Z",
+  "updated_at": "2026-12-01T08:45:58Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "f231ff56-4d87-4df4-bdd1-9f634a879876",
+      "dedupe_key": "c5c0790d02e5f8cc39d7598a",
+      "title": "Adjunct Instructor - Multiple Disciplines",
+      "summary": "University of the People — Headquarters: Nigeria URL: INTRODUCTION: University of the People (UoPeople) is the first non-profit, tuition-free, American, accredited, 100% online university. Today, UoPeople has over…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/adjunct-instructor-multiple-disciplines-c5c0790d.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/university-of-the-people-adjunct-instructor-multiple-disciplines",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "6fd764d5-28f6-41fa-af7c-b6e4381bed4f",
+      "dedupe_key": "f2d23a3c8c08d8088c9ea570",
+      "title": "Assistant Editor",
+      "summary": "Changing Lives Productions LLC — Headquarters: India URL: ABOUT CHANGING LIVES PRODUCTIONS: Changing Lives Productions is the in-house video production company of Dhar Mann Studios, the #1 creator of scripted positive…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/assistant-editor-f2d23a3c.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/changing-lives-productions-llc-assistant-editor",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "26680f38-f4c1-4f1d-85a6-f2653fcd6904",
+      "dedupe_key": "a7b6bab92bdc82912df2eb70",
+      "title": "Part-Time Data Entry Specialist",
+      "summary": "APADCode — Headquarters: Bangalore, Karnataka, India URL: About APADCode APADCode is a technology and business solutions company providing software development, data management, and operational support services to…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/part-time-data-entry-specialist-a7b6bab9.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/apadcode-part-time-data-entry-specialist",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "7e370a72-f5e9-40d7-a3ab-e53541cf0ca7",
+      "dedupe_key": "676d36d88ad532aa659b6446",
+      "title": "Technical Account Manager",
+      "summary": "BeyondTrust — Headquarters: Remote Canada | Remote United States BeyondTrust is a place where you can bring your purpose to life through the work that you do, creating a safer world through our cyber security SaaS…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-676d36d8.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/beyondtrust-technical-account-manager",
+      "date_posted": "2026-12-01"
+    },
     {
       "id": "27d27ce6-7456-4cac-8e4d-33967ba0526a",
       "dedupe_key": "822eedafe082ea224d9ec105",
@@ -91,6 +135,17 @@
       "date_posted": "2026-12-01"
     },
     {
+      "id": "e8d8c9dd-0a04-4b40-8a4e-da5f1afe2b07",
+      "dedupe_key": "81e74628c6839e317483a214",
+      "title": "Senior Brand & Digital Consultant",
+      "summary": "Cielo — Company Description Are you ready to accelerate your career? Join Cielo as a Brand & Digital Consultant! A career at Cielo will give you the opportunity to work with the industryâs smartest people and to take…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-brand-digital-consultant-81e74628.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-brand-digital-consultant-cielo-1138352",
+      "date_posted": "2026-12-01"
+    },
+    {
       "id": "03d9127a-2f99-4a79-8ec4-95b052c4d852",
       "dedupe_key": "1d4a4bc1e31d726412749994",
       "title": "Cost Manager / Quantity Surveyor - Data Center Construction",
@@ -110,17 +165,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/principal-ai-architect-oleole-ef04331c.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-principal-ai-architect-oleole-travoom-1138353",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "e8d8c9dd-0a04-4b40-8a4e-da5f1afe2b07",
-      "dedupe_key": "81e74628c6839e317483a214",
-      "title": "Senior Brand & Digital Consultant",
-      "summary": "Cielo — Company Description Are you ready to accelerate your career? Join Cielo as a Brand & Digital Consultant! A career at Cielo will give you the opportunity to work with the industryâs smartest people and to take…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-brand-digital-consultant-81e74628.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-brand-digital-consultant-cielo-1138352",
       "date_posted": "2026-12-01"
     },
     {
@@ -286,50 +330,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/business-system-analyst-3c6e934a.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/proarch-business-system-analyst",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "954a9c20-1843-4679-abe2-5eab3ac85b9a",
-      "dedupe_key": "8c870efd9052396dfa4c481f",
-      "title": "Solutions Engineer, Canada",
-      "summary": "Glean — Headquarters: Remote - Canada About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/solutions-engineer-canada-8c870efd.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/glean-solutions-engineer-canada",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "e7da1ea1-ac85-4189-a8f6-c6f9b18d03b7",
-      "dedupe_key": "7b0b7b9a4421f8200560be8c",
-      "title": "Account Development Rep, Emerging Brands",
-      "summary": "NielsenIQ — Company Description R26_0027973 Eligibility: This is a U.S.-based role. Candidates must be located in the United States at the time of application to be considered. Job Description About this job Olay…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/account-development-rep-emerging-brands-7b0b7b9a.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-development-rep-emerging-brands-nielseniq-1138341",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "33fcc848-9ab0-4bc7-9412-964a9733f5a3",
-      "dedupe_key": "d37ca6b6ca44c22b1b38edce",
-      "title": "Principal Backend Architect â Rust & Distributed Systems",
-      "summary": "Travoom — Company Description Principal Backend Architect â Rust & Distributed Systems 1. What we are building OleOle is building a global football SuperApp that brings together social networking, microblogging…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/principal-backend-architect-rust-distributed-systems-d37ca6b6.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-principal-backend-architect-rust-distributed-systems-travoom-1138338",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "b7426d7f-bb1c-46f7-bc97-ec3eac0f966f",
-      "dedupe_key": "089f32f0148164fcc4b9946d",
-      "title": "Field Service Engineers Midlands",
-      "summary": "Tomra — Company Description TOMRA is a global leader in recycling and circular economy solutions. Founded in 1972, we design and deliver technology that helps keep valuable materials in circulation and reduces waste…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/field-service-engineers-midlands-089f32f0.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-field-service-engineers-midlands-tomra-1138344",
       "date_posted": "2026-11-30"
     }
   ]

@@ -4,7 +4,15 @@
     <title>DTP Global — Breaking News, Trending &amp; Football</title>
     <link>https://dtp-global.github.io/</link>
     <description>Real-time global and regional breaking news, football updates, remote jobs, and creator tools.</description>
-    <lastBuildDate>Tue, 01 Dec 2026 19:16:26 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 19:19:55 +0000</lastBuildDate>
+    <item>
+      <title>[GLOBAL] Wrapped 2026: the annual app recaps are back again</title>
+      <link>https://dtp-global.github.io/posts/wrapped-2026-the-annual-app-recaps-are-back-again-6d6d4930.html</link>
+      <guid isPermaLink="false">6d6d4930-8b5c-4822-b660-cc4a1b3f25e5</guid>
+      <category>trending</category>
+      <description>It’s that time of year again: a flood of apps and services are releasing year-end roundups, highlighting how much data they’ve been tracking about your activity on their platforms throughout 2026. Though Spotify blew up the trend with its annual Wrapped recap, many other apps have joined in with shareable yearly summa…</description>
+      <enclosure url="https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/apple-music-replay.png?quality=90&amp;strip=all&amp;crop=0,0,100,100" type="image/jpeg" />
+    </item>
     <item>
       <title>[GLOBAL] Oscar-winning actor Michael Caine dead at 93</title>
       <link>https://dtp-global.github.io/posts/oscar-winning-actor-michael-caine-dead-at-93-94aa6e71.html</link>
@@ -236,14 +244,6 @@
       <category>trending</category>
       <description>Even after the judge called him out, the lawyer continued using AI to answer questions for the rest of the hearing.</description>
       <enclosure url="https://techcrunch.com/wp-content/uploads/2023/01/GettyImages-1384240404.jpg?resize=1200,798" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[GLOBAL] Ukraine vs England LIVE!</title>
-      <link>https://dtp-global.github.io/posts/ukraine-vs-england-live-8e9adfa1.html</link>
-      <guid isPermaLink="false">8e9adfa1-39ca-4a9f-9c1c-2f4d58cf502b</guid>
-      <category>football</category>
-      <description>Ukraine vs England LIVE!</description>
-      <enclosure url="https://e0.365dm.com/26/12/1920x1080/skysports-freya-godfrey-england_7421552.jpg?20261201161322" type="image/jpeg" />
     </item>
   </channel>
 </rss>

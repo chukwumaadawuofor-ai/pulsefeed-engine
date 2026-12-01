@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-01T11:29:18Z",
+  "updated_at": "2026-12-01T14:24:47Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "44122159-b170-4e84-82a0-46a17faf68c2",
+      "dedupe_key": "2b9d7dca839fadf219d872a1",
+      "title": "Senior Data Engineer, Credit Reporting",
+      "summary": "Sezzle — Headquarters: Turkey URL: The salary range for this role is $4,500 - $6,000 per month (Gross in USD) About Sezzle: With a mission to financially empower the next generation, Sezzle is revolutionizing the…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-data-engineer-credit-reporting-2b9d7dca.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/sezzle-senior-data-engineer-credit-reporting",
+      "date_posted": "2026-12-01"
+    },
     {
       "id": "23e04858-9630-4abb-88ec-2b08f647ce47",
       "dedupe_key": "156fb9b76f9e1a19a733794d",
@@ -319,17 +330,6 @@
       "location_or_type": "UK Only",
       "hub_url": "https://dtp-global.github.io/jobs/field-service-engineer-glasgow-ccf476f3.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-field-service-engineer-glasgow-tomra-1138346",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "464b3af7-b978-44e4-acfa-a2d075852aff",
-      "dedupe_key": "2b6b36a5fad36e0d08d58f86",
-      "title": "Data Platform Architect",
-      "summary": "ProArch — Headquarters: India URL: ESSENTIAL JOB FUNCTIONS: • Lead the definition and evolution of the enterprise data platform strategy by developing, maintaining, and continuously evolving architecture standards…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/data-platform-architect-2b6b36a5.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/proarch-data-platform-architect",
       "date_posted": "2026-11-30"
     }
   ]

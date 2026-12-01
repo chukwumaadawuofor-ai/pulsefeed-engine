@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
 CHANNEL_ID = os.environ["TELEGRAM_CHANNEL_ID"].strip()
 CHANNEL_URL = os.environ.get("TELEGRAM_CHANNEL_URL", "https://t.me/PulseFeedNG").strip()
-BOT_USERNAME = os.environ.get("TELEGRAM_BOT_USERNAME", "PulseFeedNGBot").strip().lstrip("@")
+BOT_USERNAME = os.environ.get("TELEGRAM_BOT_USERNAME", "PulseFeedNG_bot").strip().lstrip("@")
 ADMIN_CHAT_ID = int(os.environ.get("TELEGRAM_ADMIN_ID", "0").strip() or 0)
 
 SUPABASE_URL = os.environ["SUPABASE_URL"].strip().rstrip("/")
@@ -24,7 +24,17 @@ SB_HEADERS = {
 
 def tg_call(method: str, payload: dict) -> dict:
     res = requests.post(f"{TG_API}/{method}", json=payload, timeout=20)
-    res.raise_for_status()
+    if not res.ok:
+        print(f"Telegram API error on {method}: status={res.status_code} body={res.text}")
+        if method == "sendMessage" and ("reply_markup" in payload or "parse_mode" in payload):
+            fallback = {
+                "chat_id": payload["chat_id"],
+                "text": payload.get("text", "Welcome to DTP Global & PulseFeedNG!"),
+            }
+            retry = requests.post(f"{TG_API}/{method}", json=fallback, timeout=20)
+            if retry.ok:
+                return retry.json()
+        res.raise_for_status()
     return res.json()
 
 
@@ -75,16 +85,18 @@ def sb_upsert_subscriber(user: dict, source_tag: str, referred_by: int | None):
 
 
 def build_welcome_markup(chat_id: int) -> dict:
-    ref_link = f"https://t.me/{BOT_USERNAME}?start=ref_{chat_id}"
+    clean_bot = BOT_USERNAME or "PulseFeedNG_bot"
+    ref_link = f"https://t.me/{clean_bot}?start=ref_{chat_id}"
     share_text = "Watch live football updates, scorebox alerts & remote jobs on DTP Global:"
     share_url = (
         f"https://t.me/share/url?url={requests.utils.quote(ref_link)}"
         f"&text={requests.utils.quote(share_text)}"
     )
+    clean_channel_url = CHANNEL_URL if CHANNEL_URL.startswith("https://") else "https://t.me/PulseFeedNG"
 
     return {
         "inline_keyboard": [
-            [{"text": "📢 Join Official Telegram Channel", "url": CHANNEL_URL}],
+            [{"text": "📢 Join Official Telegram Channel", "url": clean_channel_url}],
             [
                 {"text": "📺 Live TV & Scores", "url": f"{SITE_URL}?install=1"},
                 {"text": "💼 Remote Jobs", "url": f"{JOBS_URL}?install=1"},
@@ -107,7 +119,8 @@ def handle_start(message: dict, payload_arg: str):
 
     sb_upsert_subscriber(user, source_tag, referred_by)
 
-    personal_ref = f"https://t.me/{BOT_USERNAME}?start=ref_{chat_id}"
+    clean_bot = BOT_USERNAME or "PulseFeedNG_bot"
+    personal_ref = f"https://t.me/{clean_bot}?start=ref_{chat_id}"
     text = (
         f"Welcome, <b>{first_name}</b>! 👋\n\n"
         f"You're connected to <b>DTP Global &amp; PulseFeedNG</b>:\n"
@@ -225,7 +238,6 @@ def handle_admin_command(chat_id: int, text: str):
         tg_call("sendMessage", {"chat_id": chat_id, "text": "🧹 Active live streams turned off."})
 
     elif text.startswith("/setsponsor"):
-        # Format: /setsponsor Sponsor Headline | https://link.com
         raw = text.replace("/setsponsor", "", 1).strip()
         parts = [p.strip() for p in raw.split("|")]
         if len(parts) < 2 or not parts[0]:
@@ -240,7 +252,6 @@ def handle_admin_command(chat_id: int, text: str):
             return
 
         sponsor_text, sponsor_url = parts[0], parts[1]
-        # Attach sponsor to active rows or insert a dedicated sponsor row
         res = requests.patch(
             f"{SUPABASE_URL}/rest/v1/live_streams?is_live=eq.true",
             headers={**SB_HEADERS, "Prefer": "return=representation"},
@@ -325,7 +336,8 @@ def process_updates():
         elif text.startswith(("/stats", "/addstream", "/clearstreams", "/setsponsor", "/clearsponsor", "/poll")):
             handle_admin_command(chat_id, text)
         elif text.startswith("/invite"):
-            ref_link = f"https://t.me/{BOT_USERNAME}?start=ref_{chat_id}"
+            clean_bot = BOT_USERNAME or "PulseFeedNG_bot"
+            ref_link = f"https://t.me/{clean_bot}?start=ref_{chat_id}"
             tg_call(
                 "sendMessage",
                 {

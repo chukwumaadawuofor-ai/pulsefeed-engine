@@ -3,24 +3,25 @@
   const SUPABASE_ANON_KEY = "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp";
   const BOT_DEEP_LINK = "https://t.me/Pulsefeednewsng_bot?start=livetv";
 
-  // Default fixture-first items: use /addstream <YOUTUBE_ID> | <League> | <Team A vs Team B>
-  // whenever a live match stream ID is active so users play directly inside DTP Global.
+  // Default fixture-first items:
+  // 1) Jumps straight to today's live football fixtures & scores on the page
+  // 2) Opens your Telegram Goal & Match Alerts bot for live match updates
+  // Use /addstream <YOUTUBE_ID> | <League> | <Team A vs Team B> whenever a real live video ID is active.
   const DEFAULT_FIXTURES = [
     {
-      id: "fixture-match-center",
-      title: "Live Match Scores, Kickoff Times & Goal Alerts",
-      competition: "Today's Football Fixtures • Direct",
+      id: "fixture-scores-now",
+      title: "Today's Football Fixtures, Kickoffs & Live Scores",
+      competition: "Live Match Center • On Page",
       stream_type: "scroll_scores",
-      broadcaster_name: "DTP Match Center",
       is_live: true
     },
     {
-      id: "fixture-caf-official",
-      title: "Official African Football Streams & Match Feeds",
-      competition: "CAF Official • Match Feed",
+      id: "fixture-alerts-bot",
+      title: "Get Live Goal & Match Kickoff Alerts on Telegram",
+      competition: "PulseFeedNG • Instant Alerts",
       stream_type: "external",
-      external_url: "https://www.youtube.com/@CAFTV/live",
-      broadcaster_name: "CAF TV Live",
+      external_url: BOT_DEEP_LINK,
+      broadcaster_name: "Alerts Bot",
       is_live: true
     }
   ];
@@ -216,6 +217,10 @@
         border-color: #3fb950;
         color: #ffffff;
       }
+      .dtp-tv-flash {
+        outline: 2px solid #3fb950 !important;
+        transition: outline 0.25s ease;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -268,11 +273,24 @@
     wrap.style.display = "none";
   }
 
-  function jumpToMatchCenter() {
-    const target =
-      document.querySelector('[class*="match"], [id*="match"], [class*="score"], [id*="score"]') ||
-      document.body;
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  function jumpToMatchCenter(tvSection) {
+    const allBlocks = Array.from(document.querySelectorAll("section, div, article"));
+    const matchBox = allBlocks.find(
+      (el) =>
+        el !== tvSection &&
+        !tvSection.contains(el) &&
+        /MATCH CENTER/i.test(el.textContent || "") &&
+        el.offsetHeight > 60 &&
+        el.offsetHeight < 900
+    );
+
+    if (matchBox) {
+      matchBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      matchBox.classList.add("dtp-tv-flash");
+      setTimeout(() => matchBox.classList.remove("dtp-tv-flash"), 1400);
+    } else {
+      window.scrollTo({ top: document.body.scrollHeight * 0.45, behavior: "smooth" });
+    }
   }
 
   function renderCards(grid, streams) {
@@ -294,13 +312,14 @@
         }
 
         if (safeUrl) {
+          const label = esc(s.broadcaster_name || "Open Fixture");
           return `
             <div class="dtp-tv-card">
               <div>
-                <div class="dtp-tv-comp">${esc(s.competition || "Live Fixture")}</div>
+                <div class="dtp-tv-comp">${esc(s.competition || "Football Update")}</div>
                 <div class="dtp-tv-match">${esc(s.title)}</div>
               </div>
-              <a class="dtp-tv-btn" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">⚽ Open Match Feed ↗</a>
+              <a class="dtp-tv-btn" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">⚽ ${label} ↗</a>
             </div>
           `;
         }
@@ -308,10 +327,10 @@
         return `
           <div class="dtp-tv-card">
             <div>
-              <div class="dtp-tv-comp">${esc(s.competition || "Today's Fixtures")}</div>
+              <div class="dtp-tv-comp">${esc(s.competition || "Live Match Center")}</div>
               <div class="dtp-tv-match">${esc(s.title)}</div>
             </div>
-            <button type="button" class="dtp-tv-btn" data-action="scores">⚽ View Today's Fixtures</button>
+            <button type="button" class="dtp-tv-btn" data-action="scores">⚽ Jump to Live Fixtures</button>
           </div>
         `;
       })
@@ -394,7 +413,7 @@
       }
       const scoresBtn = e.target.closest('button[data-action="scores"]');
       if (scoresBtn) {
-        jumpToMatchCenter();
+        jumpToMatchCenter(section);
       }
     });
 

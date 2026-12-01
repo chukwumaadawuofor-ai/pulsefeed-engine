@@ -148,6 +148,17 @@
         font-size: 0.84rem;
         color: #f3f6fa;
         line-height: 1.35;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      button.dtp-tv-fixture-item {
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      button.dtp-tv-fixture-item:hover {
+        border-color: #3fb950;
+        background: #192431;
       }
       .dtp-tv-player-wrap {
         display: none;
@@ -316,6 +327,38 @@
     return lines;
   }
 
+  function focusMatchingScore(fixtureText) {
+    const scoreBox = document.querySelector(".live-scores-box") || document.getElementById("liveScoresStrip");
+    if (!scoreBox) return;
+
+    scoreBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    const words = String(fixtureText || "")
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 4);
+
+    const chips = Array.from(document.querySelectorAll(".match-chip"));
+    chips.forEach((c) => {
+      c.style.outline = "";
+      c.style.outlineOffset = "";
+    });
+
+    const matchChip = chips.find((chip) => {
+      const t = (chip.innerText || "").toLowerCase();
+      return words.some((w) => t.includes(w));
+    });
+
+    if (matchChip) {
+      matchChip.style.outline = "2px solid #3fb950";
+      matchChip.style.outlineOffset = "2px";
+      setTimeout(() => {
+        matchChip.style.outline = "";
+        matchChip.style.outlineOffset = "";
+      }, 2500);
+    }
+  }
+
   function toggleFixturesDrawer(tvSection) {
     const playerWrap = tvSection.querySelector(".dtp-tv-player-wrap");
     if (playerWrap) unmountPlayer(tvSection);
@@ -326,13 +369,20 @@
 
     if (fixtures.length) {
       listEl.innerHTML = fixtures
-        .map((f) => `<div class="dtp-tv-fixture-item">⚽ ${esc(f)}</div>`)
+        .map(
+          (f) =>
+            `<button type="button" class="dtp-tv-fixture-item" data-fixture="${esc(f)}">⚽ ${esc(f)} →</button>`
+        )
         .join("");
     } else {
       listEl.innerHTML = `<div class="dtp-tv-fixture-item">⚽ Scroll down to <b>MATCH CENTER • TODAY</b> for live kickoff times &amp; scores, or tap <b>🤖 Alerts</b> for instant goal updates.</div>`;
     }
 
-    drawer.style.display = drawer.style.display === "block" ? "none" : "block";
+    const nextDisplay = drawer.style.display === "block" ? "none" : "block";
+    drawer.style.display = nextDisplay;
+    if (nextDisplay === "block") {
+      drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   function renderCards(grid, streams) {
@@ -455,6 +505,13 @@
         unmountPlayer(section);
         drawer.style.display = "none";
       }
+    });
+
+    drawer.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-fixture]");
+      if (!item) return;
+      drawer.style.display = "none";
+      focusMatchingScore(item.dataset.fixture);
     });
 
     drawerClose.addEventListener("click", () => {

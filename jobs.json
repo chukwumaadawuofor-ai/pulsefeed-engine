@@ -1,7 +1,73 @@
 {
-  "updated_at": "2026-12-01T17:05:49Z",
+  "updated_at": "2026-12-01T20:22:11Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "756af42b-b031-4487-90a5-26b4f41dbb8d",
+      "dedupe_key": "4cad8f95d2a020210d7191c7",
+      "title": "Community Specialist (Support & Social Media) - Remote",
+      "summary": "Meowtel — Headquarters: Dover, DE URL: Submissions close on Monday, December 14 at 9pm PT Community Specialist (Support & Social Media) Full-Time Contract | Remote, Latin America About Us We are Meowtel.com, the #1…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/community-specialist-support-social-media-remote-4cad8f95.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/meowtel-community-specialist-support-social-media-remote",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "36903fcc-3f90-4594-8710-29b0f477f8e9",
+      "dedupe_key": "2b4cc73ba08edac815f8a11e",
+      "title": "Senior Accountant (R14389)",
+      "summary": "Oportun — Who We Are Oportun (Nasdaq: OPRT) is a mission-driven financial services company that puts its members' financial goals within reach. With intelligent borrowing, savings, and budgeting capabilities, Oportun…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Asia",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-accountant-r14389-2b4cc73b.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-accountant-r14389-oportun-1138369",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "c0368a53-3d03-4452-b893-1cc5c7f1fd1f",
+      "dedupe_key": "3c93ce472c214cac367cf734",
+      "title": "Manager, SMB Regional Sales",
+      "summary": "GitLab — GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "EMEA",
+      "hub_url": "https://dtp-global.github.io/jobs/manager-smb-regional-sales-3c93ce47.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-smb-regional-sales-gitlab-1138368",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "aa4b0dec-76d8-424f-84c0-441ac014e9a1",
+      "dedupe_key": "12bb20414d82fcbd6150cc31",
+      "title": "Intermediate Backend Engineer",
+      "summary": "GitLab — GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Canada Only",
+      "hub_url": "https://dtp-global.github.io/jobs/intermediate-backend-engineer-12bb2041.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-intermediate-backend-engineer-gitlab-1138367",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "cf08f436-d423-49cc-80a3-863a735036e2",
+      "dedupe_key": "31318286998e426e74506a4e",
+      "title": "Senior District Manager",
+      "summary": "Snowflake — At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-district-manager-31318286.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-district-manager-snowflake-1138366",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "2f985ee7-91f9-4240-8831-aaef62628239",
+      "dedupe_key": "1c2e7b0e8cf28d7a9a17d645",
+      "title": "Pipeline - Account Executive, Commercial, Northwest France (Lille)",
+      "summary": "Everpure — Everpure (NYSE: P) has evolved from storage pioneer to data platform, closing fiscal 2026 with $3.7 billion in revenue, its first billion-dollar quarter, and accelerating growth into FY27. Our strategic…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/pipeline-account-executive-commercial-northwest-france-lille-1c2e7b0e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-pipeline-account-executive-commercial-northwest-france-lille-everpure-1138362",
+      "date_posted": "2026-12-01"
+    },
     {
       "id": "c8695ebb-e210-4139-8868-9d4a0a3efe2d",
       "dedupe_key": "d5370fdcaeb47b0a77f07f86",
@@ -33,17 +99,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/international-audio-video-remote-mandarin-cantonese-interpreter-6d4246ff.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-international-audio-video-remote-mandarin-cantonese-interpreter-lsaweb-1138363",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "2f985ee7-91f9-4240-8831-aaef62628239",
-      "dedupe_key": "1c2e7b0e8cf28d7a9a17d645",
-      "title": "Pipeline - Account Executive, Commercial, Northwest France (Lille)",
-      "summary": "Everpure — Everpure (NYSE: P) has evolved from storage pioneer to data platform, closing fiscal 2026 with $3.7 billion in revenue, its first billion-dollar quarter, and accelerating growth into FY27. Our strategic…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/pipeline-account-executive-commercial-northwest-france-lille-1c2e7b0e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-pipeline-account-executive-commercial-northwest-france-lille-everpure-1138362",
       "date_posted": "2026-12-01"
     },
     {
@@ -113,17 +168,6 @@
       "date_posted": "2026-12-01"
     },
     {
-      "id": "1ec827f1-c5e1-4df2-a078-2ccfafe3a60c",
-      "dedupe_key": "f8920ea7f20ce72f7ad11244",
-      "title": "Architectural Design Coordinator - EV Construction",
-      "summary": "Turner & Townsend — Company Description Turner & Townsend is a global professional services company with over 22,000 people in more than 60 countries. Working with our clients across real estate, infrastructure, energy…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/architectural-design-coordinator-ev-construction-f8920ea7.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-architectural-design-coordinator-ev-construction-turner-townsend-1138357",
-      "date_posted": "2026-12-01"
-    },
-    {
       "id": "27d27ce6-7456-4cac-8e4d-33967ba0526a",
       "dedupe_key": "822eedafe082ea224d9ec105",
       "title": "GTM Lead - Outbound & Prospecting",
@@ -143,6 +187,17 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/vice-president-technology-and-product-remote-c934cdc1.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-vice-president-technology-and-product-remote-m3usa-1138359",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "1ec827f1-c5e1-4df2-a078-2ccfafe3a60c",
+      "dedupe_key": "f8920ea7f20ce72f7ad11244",
+      "title": "Architectural Design Coordinator - EV Construction",
+      "summary": "Turner & Townsend — Company Description Turner & Townsend is a global professional services company with over 22,000 people in more than 60 countries. Working with our clients across real estate, infrastructure, energy…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/architectural-design-coordinator-ev-construction-f8920ea7.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-architectural-design-coordinator-ev-construction-turner-townsend-1138357",
       "date_posted": "2026-12-01"
     },
     {
@@ -275,61 +330,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/customer-success-architect-australia-4475092d.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-architect-australia",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "98ee9fa2-cacc-4c92-83dd-6aeb3b0b4100",
-      "dedupe_key": "6ca5210f56b7609a8871d4c9",
-      "title": "Solutions Architect",
-      "summary": "Glean — Headquarters: Remote - US About Glean: Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale Work AI…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/solutions-architect-6ca5210f.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/glean-solutions-architect",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "4d950701-0e42-47f6-b8b6-7c412f0e6bab",
-      "dedupe_key": "84fc7eb010dfccb3e02c1532",
-      "title": "Customer Success Architect",
-      "summary": "GitLab — Headquarters: Remote, United States GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-architect-84fc7eb0.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-architect",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "2684dde0-81e7-4ac2-a1f9-609ec1c29c90",
-      "dedupe_key": "57925fe937eea854e7210404",
-      "title": "Director, Sales Engineering - SLED",
-      "summary": "Zscaler — Headquarters: Remote - USA Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/director-sales-engineering-sled-57925fe9.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/zscaler-director-sales-engineering-sled",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "c40c6767-0178-414e-91a1-03d0d45d3ea5",
-      "dedupe_key": "864dcb9366d7c068bdc4e9d4",
-      "title": "Executive Advisory Programs Manager",
-      "summary": "Stripe — Headquarters: South San Francisco HQ, New York, Remote US Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/executive-advisory-programs-manager-864dcb93.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/stripe-executive-advisory-programs-manager",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "1cb9f118-0f00-497f-ba2a-b7daffa011d4",
-      "dedupe_key": "21de1ed87b07c19fc393161d",
-      "title": "Sr. Customer Success Manager - East",
-      "summary": "Smartsheet — Headquarters: -REMOTE, USA- For over 20 years, Smartsheet has empowered teams to manage work seamlessly and scale solutions smarter. Now, in our most ambitious chapter yet, we are uniting human teams with…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/sr-customer-success-manager-east-21de1ed8.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/smartsheet-sr-customer-success-manager-east",
       "date_posted": "2026-11-30"
     }
   ]

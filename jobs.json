@@ -1,7 +1,95 @@
 {
-  "updated_at": "2026-12-01T02:11:37Z",
+  "updated_at": "2026-12-01T05:21:41Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "27d27ce6-7456-4cac-8e4d-33967ba0526a",
+      "dedupe_key": "822eedafe082ea224d9ec105",
+      "title": "GTM Lead - Outbound & Prospecting",
+      "summary": "ElevenLabs — About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the first human-like AI voice model. Today, we serve millions…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/gtm-lead-outbound-prospecting-822eedaf.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-gtm-lead-outbound-prospecting-elevenlabs-1138360",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "0b9d192a-28c3-4bce-b06d-6c0a4e07cd27",
+      "dedupe_key": "c934cdc1d87eb5713391e8ff",
+      "title": "Vice President, Technology and Product (Remote)",
+      "summary": "M3USA — Company Description About M3: A Japanese global leader in the provision of ground-breaking and innovative technological and research solutions to the healthcare industry. The M3 Group operates in the US, Asia…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/vice-president-technology-and-product-remote-c934cdc1.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-vice-president-technology-and-product-remote-m3usa-1138359",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "d41fb661-380d-41a7-a9ed-c8d579f9dcf9",
+      "dedupe_key": "4010a90ff8e5b1fe2006075a",
+      "title": "Cyber Security Manager (Governance, Risk and Compliance)",
+      "summary": "Fortune Brands — Company Description Fortune Brands Innovations (NYSE: FBIN) is an industry-leading home, security and digital products company with a portfolio of trusted brands, including Moen, House of Rohl…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/cyber-security-manager-governance-risk-and-compliance-4010a90f.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-cyber-security-manager-governance-risk-and-compliance-fortune-brands-1138358",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "1ec827f1-c5e1-4df2-a078-2ccfafe3a60c",
+      "dedupe_key": "f8920ea7f20ce72f7ad11244",
+      "title": "Architectural Design Coordinator - EV Construction",
+      "summary": "Turner & Townsend — Company Description Turner & Townsend is a global professional services company with over 22,000 people in more than 60 countries. Working with our clients across real estate, infrastructure, energy…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/architectural-design-coordinator-ev-construction-f8920ea7.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-architectural-design-coordinator-ev-construction-turner-townsend-1138357",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "061f5e5b-cf1d-4e53-b2d7-7c9b8f180569",
+      "dedupe_key": "d9aa5a9adf7465e9bc1e7f5f",
+      "title": "Regional Director of Clinical Operations (West Coast) - Remote",
+      "summary": "M3USA — Company Description M3 Wake Research, an M3USA Company, is an integrated network of premier investigational sites meeting the clinical research needs of global biopharmaceutical, biotechnology, medical device…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/regional-director-of-clinical-operations-west-coast-remote-d9aa5a9a.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-regional-director-of-clinical-operations-west-coast-remote-m3usa-1138356",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "41311a08-8a95-450e-aaec-8b5ff5e8e28f",
+      "dedupe_key": "162869fecaf0e6882c8beb61",
+      "title": "Endoluminal Market Access Manager UK",
+      "summary": "Intuitive — Company Description At Intuitive, we are united behind our mission: we believe that minimally invasive care is life-enhancing care. Through ingenuity and intelligent technology, we expand the potential of…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://dtp-global.github.io/jobs/endoluminal-market-access-manager-uk-162869fe.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-endoluminal-market-access-manager-uk-intuitive-1138355",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "44b89bd5-db3a-4b80-8f6c-05873970bf4f",
+      "dedupe_key": "ebaa333232268532c99aca8c",
+      "title": "Senior Project Manager, Market Research (Remote)",
+      "summary": "M3USA — Company Description M3 USA is at the forefront of healthcare innovation, offering digital solutions across healthcare, life sciences, pharmaceuticals, and more. Since our inception in 2000, weâve seen…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-project-manager-market-research-remote-ebaa3332.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-project-manager-market-research-remote-m3usa-1138351",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "da8e5671-26b2-404f-a9f5-fe2e7f686b59",
+      "dedupe_key": "153ce5551954cda7d826a21c",
+      "title": "Temp-to-Hire Customer Service Representative – Remote (NM, TX, OK, or LA)",
+      "summary": "UNITY BPO — Headquarters: New Mexico, United States URL: Description Candidate Must Reside in New Mexico, Texas, Oklahoma, or Louisiana. Temp-to-Hire Remote (Applicant MUST reside in NM, TX, OK, or LA) Pay $13 per hour…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/temp-to-hire-customer-service-representative-remote-nm-tx-ok-or-l-153ce555.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/unity-bpo-temp-to-hire-customer-service-representative-remote-nm-tx-ok-or-la",
+      "date_posted": "2026-12-01"
+    },
     {
       "id": "03d9127a-2f99-4a79-8ec4-95b052c4d852",
       "dedupe_key": "1d4a4bc1e31d726412749994",
@@ -33,28 +121,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/senior-brand-digital-consultant-81e74628.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-brand-digital-consultant-cielo-1138352",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "44b89bd5-db3a-4b80-8f6c-05873970bf4f",
-      "dedupe_key": "ebaa333232268532c99aca8c",
-      "title": "Senior Project Manager, Market Research (Remote)",
-      "summary": "M3USA — Company Description M3 USA is at the forefront of healthcare innovation, offering digital solutions across healthcare, life sciences, pharmaceuticals, and more. Since our inception in 2000, weâve seen…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-project-manager-market-research-remote-ebaa3332.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-project-manager-market-research-remote-m3usa-1138351",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "da8e5671-26b2-404f-a9f5-fe2e7f686b59",
-      "dedupe_key": "153ce5551954cda7d826a21c",
-      "title": "Temp-to-Hire Customer Service Representative – Remote (NM, TX, OK, or LA)",
-      "summary": "UNITY BPO — Headquarters: New Mexico, United States URL: Description Candidate Must Reside in New Mexico, Texas, Oklahoma, or Louisiana. Temp-to-Hire Remote (Applicant MUST reside in NM, TX, OK, or LA) Pay $13 per hour…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/temp-to-hire-customer-service-representative-remote-nm-tx-ok-or-l-153ce555.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/unity-bpo-temp-to-hire-customer-service-representative-remote-nm-tx-ok-or-la",
       "date_posted": "2026-12-01"
     },
     {
@@ -264,72 +330,6 @@
       "location_or_type": "UK Only",
       "hub_url": "https://dtp-global.github.io/jobs/field-service-engineers-midlands-089f32f0.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-field-service-engineers-midlands-tomra-1138344",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "119eecc1-c635-405f-9be3-a645bbecc7a2",
-      "dedupe_key": "cfd1b2f7e149a1d70694975a",
-      "title": "Fieldglass/Beeline/VNDLY Technology Consultant",
-      "summary": "Allegis Global Solutions — Company Description Quantum Work Advisory, a dynamic and innovative subsidiary of Allegis Group, specializes in workforce technology and workforce transformation advisory services. Supported…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/fieldglass-beeline-vndly-technology-consultant-cfd1b2f7.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-fieldglass-beeline-vndly-technology-consultant-allegis-global-solutions-1138343",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "f6c80c09-df71-4c8f-82e3-b64e8a9aca84",
-      "dedupe_key": "02aa3b5d31f26d98619c6ada",
-      "title": "Field Service Engineer",
-      "summary": "Intuitive — Company Description At Intuitive, we are united behind our mission: we believe that minimally invasive care is life-enhancing care. Through ingenuity and intelligent technology, we expand the potential of…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/field-service-engineer-02aa3b5d.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-field-service-engineer-intuitive-1138340",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "2eeac2f0-e54a-48b0-a1d7-23395f1586e9",
-      "dedupe_key": "422888c4f02d0c4d9796544b",
-      "title": "Data Analyst - Platform Migration",
-      "summary": "Veremark — Company Description Veremark is a remote-first HR tech scale-up on a mission to help the world trust faster. We started with background and reference checking, pioneering an entirely new approach through…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/data-analyst-platform-migration-422888c4.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-data-analyst-platform-migration-veremark-1138339",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "d88b6eb6-1788-4458-b8da-e614c1ec6ca0",
-      "dedupe_key": "a69ca02b011726c946154f19",
-      "title": "Specialty Representative, Gastroenterology - Mobile, AL",
-      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/specialty-representative-gastroenterology-mobile-al-a69ca02b.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-specialty-representative-gastroenterology-mobile-al-abbvie-1138337",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "4c0faf3e-a050-4a81-96e7-6d8593d025a6",
-      "dedupe_key": "86f12ecd035df2c8dbaceb24",
-      "title": "Field Service Engineer - Derby",
-      "summary": "Tomra — Company Description TOMRA is a global leader in recycling and circular economy solutions. Founded in 1972, we design and deliver technology that helps keep valuable materials in circulation and reduces waste…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/field-service-engineer-derby-86f12ecd.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-field-service-engineer-derby-tomra-1138345",
-      "date_posted": "2026-11-30"
-    },
-    {
-      "id": "e66fe961-3495-4287-966e-353f84423036",
-      "dedupe_key": "c47ba2644b38ec52f6058948",
-      "title": "Regional Payroll Director, Americas",
-      "summary": "NielsenIQ — Company Description Reports to: VP, Head of Global Payroll Geographic Scope: North America, Central America, and Latin America Operational Scope: 32 countries and approximately 8,000 employees Location…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/regional-payroll-director-americas-c47ba264.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-regional-payroll-director-americas-nielseniq-1138342",
       "date_posted": "2026-11-30"
     }
   ]

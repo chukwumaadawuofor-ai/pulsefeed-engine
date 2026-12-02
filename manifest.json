@@ -1,23 +1,29 @@
 {
-  "name": "DTP Global Jobs & Market",
-  "short_name": "DTP Global Jobs",
-  "description": "Live remote job drops, community offers, and Gumroad digital tools.",
-  "start_url": "./jobs.html",
+  "name": "DTP Global — Live Scores & News",
+  "short_name": "DTP Global",
+  "description": "Instant goal alerts, live football, breaking news & jobs on your home screen.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0d1117",
   "theme_color": "#0d1117",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230d1117'/%3E%3Ccircle cx='256' cy='256' r='176' fill='%233fb950'/%3E%3Ctext x='256' y='305' font-family='sans-serif' font-size='200' font-weight='bold' text-anchor='middle' fill='%230d1117'%3ED%3C/text%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icon-512.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230d1117'/%3E%3Ccircle cx='256' cy='256' r='148' fill='%233fb950'/%3E%3Ctext x='256' y='300' font-family='sans-serif' font-size='176' font-weight='bold' text-anchor='middle' fill='%230d1117'%3ED%3C/text%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ]

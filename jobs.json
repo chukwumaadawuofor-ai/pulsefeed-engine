@@ -1,7 +1,62 @@
 {
-  "updated_at": "2026-12-01T22:56:27Z",
+  "updated_at": "2026-12-02T02:33:42Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "ce947825-b647-48a7-86ad-b6ffa6f8185c",
+      "dedupe_key": "89c07f5558892f0ef80e28fb",
+      "title": "Staff Product Engineer, Client Marketing - US (Remote)",
+      "summary": "Luxury Presence — Luxury Presence is building the AI growth platform for real estate. Backed by Bessemer Venture Partners and other top investors, we're a Series C company that has hit $100M in annual recurring revenue…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/staff-product-engineer-client-marketing-us-remote-89c07f55.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-product-engineer-client-marketing-us-remote-luxury-presence-1138379",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "9a4593bc-301c-4c01-94da-f528b739b4de",
+      "dedupe_key": "efa9c37c1433af8dc81abb76",
+      "title": "Pipeline MSL, Immunology - French Speaking",
+      "summary": "AbbVie — Company Description About AbbVie AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://dtp-global.github.io/jobs/pipeline-msl-immunology-french-speaking-efa9c37c.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-pipeline-msl-immunology-french-speaking-abbvie-1138378",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "093d19a9-7363-43a0-965c-3267c804a66b",
+      "dedupe_key": "82074aa11be09c2448f2bb15",
+      "title": "Public Sector Partnerships - Australia",
+      "summary": "ElevenLabs — About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the first human-like AI voice model. Today, we serve millions…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Oceania",
+      "hub_url": "https://dtp-global.github.io/jobs/public-sector-partnerships-australia-82074aa1.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-public-sector-partnerships-australia-elevenlabs-1138376",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "33f57ca3-e011-4f37-ab13-3f294376574e",
+      "dedupe_key": "907c8ef84a0a7c935e48ffb3",
+      "title": "Senior Customer Success Manager",
+      "summary": "Ping Identity — About Ping Identity: At Ping Identity, we believe in making digital experiences both secure and seamless for all users, without compromise. We call this digital freedom. And it's not just something we…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-907c8ef8.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-customer-success-manager-ping-identity-1138375",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "7cbf20d2-2502-434d-b87b-367542f2228c",
+      "dedupe_key": "2a6977d97589e923a87ed30a",
+      "title": "Platform Operations Engineer",
+      "summary": "Anovia — Headquarters: India Anovia (formerly Innovatia Technical Services) is an industry-leading technology outsourcing support provider with expertise in the telecommunications industry. Operating for over 20 years…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/platform-operations-engineer-2a6977d9.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/anovia-platform-operations-engineer",
+      "date_posted": "2026-12-02"
+    },
     {
       "id": "0d2ac87d-02e8-43c0-8370-419414aed975",
       "dedupe_key": "5f2bcfc41504f6bb4b77527e",
@@ -25,17 +80,6 @@
       "date_posted": "2026-12-01"
     },
     {
-      "id": "c6d1c550-8fe1-4149-b607-02cb3a8941da",
-      "dedupe_key": "4e2739740e400ff32080d40e",
-      "title": "Senior Underwriting Consultant",
-      "summary": "Protective Life — The work we do has an impact on millions of lives, and you can be a part of it. We help protect our customers against lifeâs uncertainties. Regardless of where you work within the company, youâll…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-underwriting-consultant-4e273974.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-underwriting-consultant-protective-life-1138371",
-      "date_posted": "2026-12-01"
-    },
-    {
       "id": "61948bba-df31-4ff5-a330-4175741fd03a",
       "dedupe_key": "3b47a826369b8cc41415e71b",
       "title": "Senior BI Specialist (Sigma Computing) - R01574344",
@@ -44,6 +88,17 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/senior-bi-specialist-sigma-computing-r01574344-3b47a826.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-bi-specialist-sigma-computing-r01574344-brillio-1138370",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "c6d1c550-8fe1-4149-b607-02cb3a8941da",
+      "dedupe_key": "4e2739740e400ff32080d40e",
+      "title": "Senior Underwriting Consultant",
+      "summary": "Protective Life — The work we do has an impact on millions of lives, and you can be a part of it. We help protect our customers against lifeâs uncertainties. Regardless of where you work within the company, youâll…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-underwriting-consultant-4e273974.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-underwriting-consultant-protective-life-1138371",
       "date_posted": "2026-12-01"
     },
     {
@@ -275,61 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/vice-president-technology-and-product-remote-c934cdc1.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-vice-president-technology-and-product-remote-m3usa-1138359",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "41311a08-8a95-450e-aaec-8b5ff5e8e28f",
-      "dedupe_key": "162869fecaf0e6882c8beb61",
-      "title": "Endoluminal Market Access Manager UK",
-      "summary": "Intuitive — Company Description At Intuitive, we are united behind our mission: we believe that minimally invasive care is life-enhancing care. Through ingenuity and intelligent technology, we expand the potential of…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/endoluminal-market-access-manager-uk-162869fe.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-endoluminal-market-access-manager-uk-intuitive-1138355",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "44b89bd5-db3a-4b80-8f6c-05873970bf4f",
-      "dedupe_key": "ebaa333232268532c99aca8c",
-      "title": "Senior Project Manager, Market Research (Remote)",
-      "summary": "M3USA — Company Description M3 USA is at the forefront of healthcare innovation, offering digital solutions across healthcare, life sciences, pharmaceuticals, and more. Since our inception in 2000, weâve seen…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-project-manager-market-research-remote-ebaa3332.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-project-manager-market-research-remote-m3usa-1138351",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "da8e5671-26b2-404f-a9f5-fe2e7f686b59",
-      "dedupe_key": "153ce5551954cda7d826a21c",
-      "title": "Temp-to-Hire Customer Service Representative – Remote (NM, TX, OK, or LA)",
-      "summary": "UNITY BPO — Headquarters: New Mexico, United States URL: Description Candidate Must Reside in New Mexico, Texas, Oklahoma, or Louisiana. Temp-to-Hire Remote (Applicant MUST reside in NM, TX, OK, or LA) Pay $13 per hour…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/temp-to-hire-customer-service-representative-remote-nm-tx-ok-or-l-153ce555.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/unity-bpo-temp-to-hire-customer-service-representative-remote-nm-tx-ok-or-la",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "e8d8c9dd-0a04-4b40-8a4e-da5f1afe2b07",
-      "dedupe_key": "81e74628c6839e317483a214",
-      "title": "Senior Brand & Digital Consultant",
-      "summary": "Cielo — Company Description Are you ready to accelerate your career? Join Cielo as a Brand & Digital Consultant! A career at Cielo will give you the opportunity to work with the industryâs smartest people and to take…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-brand-digital-consultant-81e74628.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-brand-digital-consultant-cielo-1138352",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "03d9127a-2f99-4a79-8ec4-95b052c4d852",
-      "dedupe_key": "1d4a4bc1e31d726412749994",
-      "title": "Cost Manager / Quantity Surveyor - Data Center Construction",
-      "summary": "Turner & Townsend — Company Description Turner & Townsend is a global professional services company with over 22,000 people in more than 60 countries. Working with our clients across real estate, infrastructure, energy…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/cost-manager-quantity-surveyor-data-center-construction-1d4a4bc1.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-cost-manager-quantity-surveyor-data-center-construction-turner-townsend-1138354",
       "date_posted": "2026-12-01"
     }
   ]

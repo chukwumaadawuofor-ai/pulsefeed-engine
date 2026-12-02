@@ -5,29 +5,38 @@
 
   const EURO_KEYWORDS = [
     "premier league",
+    "epl",
     "champions league",
+    "ucl",
     "europa league",
+    "uel",
     "conference league",
     "la liga",
+    "laliga",
     "serie a",
     "bundesliga",
     "ligue 1",
     "uefa",
     "fa cup",
     "carabao cup",
-    "efl",
   ];
 
   const BLOCKED_WORDS = [
+    "lumbini",
+    "cricket",
+    "t10",
+    "t20",
+    "ipl",
+    "bbl",
+    "psl",
+    "wicket",
+    "kabaddi",
     "afc",
     "viettel",
     "persib",
     "karanjia",
     "ranchi",
     "ratu",
-    "cricket",
-    "t10",
-    "ipl",
     "clicnscores",
     "live score",
     "[live score]",
@@ -49,23 +58,28 @@
       "display:none",
       "align-items:center",
       "justify-content:center",
-      "background:rgba(0,0,0,0.85)",
+      "background:rgba(4,7,13,0.88)",
+      "backdrop-filter:blur(4px)",
       "padding:14px",
     ].join(";");
 
     modal.innerHTML = `
-      <div style="width:100%;max-width:560px;background:#10151d;color:#f8fafc;border:1px solid rgba(255,255,255,0.14);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.65);">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.1);">
+      <div style="width:100%;max-width:560px;background:#0d131f;color:#f8fafc;border:1px solid rgba(148,163,184,0.22);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.75);">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;background:#131c2e;border-bottom:1px solid rgba(148,163,184,0.16);">
           <div style="min-width:0;">
-            <div id="dtpWatchTitle" style="font-size:14px;font-weight:700;line-height:1.35;word-break:break-word;">European Live Fixture</div>
-            <div id="dtpWatchSub" style="font-size:12px;color:#94a3b8;margin-top:3px;">DTP Global • European Leagues</div>
+            <div style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#f87171;">
+              <span style="width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+              <span>DTP Network • Live Broadcast</span>
+            </div>
+            <div id="dtpWatchTitle" style="font-size:14px;font-weight:700;line-height:1.35;margin-top:4px;word-break:break-word;">European Live Fixture</div>
+            <div id="dtpWatchSub" style="font-size:12px;color:#94a3b8;margin-top:2px;">European Leagues</div>
           </div>
-          <button id="dtpWatchClose" type="button" aria-label="Close" style="flex-shrink:0;background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;">✕</button>
+          <button id="dtpWatchClose" type="button" aria-label="Close" style="flex-shrink:0;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,0.22);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;">✕</button>
         </div>
         <div id="dtpWatchStage" style="position:relative;width:100%;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;"></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#0b0f15;font-size:12px;color:#cbd5e1;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#090d16;border-top:1px solid rgba(148,163,184,0.12);font-size:12px;color:#cbd5e1;">
           <span id="dtpWatchNote">European football stream</span>
-          <a id="dtpWatchExternal" href="#" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-weight:700;text-decoration:none;white-space:nowrap;">Watch on YouTube ↗</a>
+          <a id="dtpWatchExternal" href="#" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Watch on YouTube ↗</a>
         </div>
       </div>
     `;
@@ -139,7 +153,7 @@
       stageEl.innerHTML = `
         <div style="padding:18px;text-align:center;color:#e2e8f0;font-size:13px;">
           <p style="margin:0 0 12px;">Open stream directly on YouTube.</p>
-          <a href="${ytWatchUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 15px;background:#22c55e;color:#052e16;border-radius:8px;font-weight:700;text-decoration:none;">Watch on YouTube ↗</a>
+          <a href="${ytWatchUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 15px;background:#2563eb;color:#ffffff;border-radius:8px;font-weight:700;text-decoration:none;">Watch on YouTube ↗</a>
         </div>
       `;
     }
@@ -194,11 +208,12 @@
     hub.style.cssText = [
       "margin:12px 0",
       "padding:14px",
-      "border-radius:16px",
-      "background:#0f1722",
-      "border:1px solid rgba(34,197,94,0.35)",
-      "border-left:4px solid #22c55e",
+      "border-radius:12px",
+      "background:#0d131f",
+      "border:1px solid rgba(148,163,184,0.18)",
+      "border-left:4px solid #ef4444",
       "color:#f8fafc",
+      "box-shadow:0 10px 26px rgba(0,0,0,0.45)",
     ].join(";");
 
     const visibleStreams = streamsList.slice(0, MAX_DISPLAY);
@@ -209,14 +224,17 @@
         const comp = escapeHtml((stream.competition || "EUROPEAN LEAGUES").toUpperCase());
         const ytId = escapeHtml(getYouTubeId(stream));
         return `
-          <div style="margin-top:10px;padding:12px;border-radius:12px;background:#16202e;border:1px solid rgba(255,255,255,0.08);">
-            <div style="font-size:11px;font-weight:700;letter-spacing:0.04em;color:#94a3b8;text-transform:uppercase;">${comp}</div>
-            <div style="margin-top:4px;font-size:14px;font-weight:700;line-height:1.35;color:#f8fafc;">${title}</div>
+          <div style="margin-top:10px;padding:12px;border-radius:10px;background:#141e30;border:1px solid rgba(148,163,184,0.14);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#93c5fd;text-transform:uppercase;">${comp}</span>
+              <span style="font-size:10px;font-weight:800;letter-spacing:0.06em;padding:2px 7px;border-radius:999px;background:rgba(239,68,68,0.16);color:#f87171;">LIVE</span>
+            </div>
+            <div style="margin-top:6px;font-size:14px;font-weight:700;line-height:1.35;color:#f8fafc;">${title}</div>
             <button
               type="button"
               data-dtp-watch-idx="${idx}"
               data-youtube-id="${ytId}"
-              style="margin-top:10px;width:100%;padding:10px 14px;border:none;border-radius:10px;background:#22c55e;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;"
+              style="margin-top:10px;width:100%;padding:10px 14px;border:none;border-radius:10px;background:#16a34a;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;"
             >
               <span>⚡ Watch Fixture Live</span>
             </button>
@@ -228,18 +246,18 @@
     hub.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
-          <span style="font-size:15px;font-weight:800;line-height:1.25;">European Football TV</span>
+          <span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+          <span style="font-size:14px;font-weight:800;letter-spacing:0.02em;text-transform:uppercase;line-height:1.25;">European Football TV</span>
         </div>
         <button
           id="dtpHideTvHubBtn"
           type="button"
-          style="padding:5px 11px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:#1e293b;color:#e2e8f0;font-size:12px;font-weight:600;cursor:pointer;"
+          style="padding:5px 11px;border-radius:8px;border:1px solid rgba(148,163,184,0.2);background:#1a2438;color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;"
         >Hide</button>
       </div>
       ${
         cardsHtml ||
-        `<div style="margin-top:10px;padding:12px;border-radius:12px;background:#16202e;font-size:13px;color:#cbd5e1;">
+        `<div style="margin-top:10px;padding:12px;border-radius:10px;background:#141e30;border:1px solid rgba(148,163,184,0.12);font-size:13px;color:#cbd5e1;">
           No European live streams on YouTube right now — check Match Center below for today's fixtures.
         </div>`
       }

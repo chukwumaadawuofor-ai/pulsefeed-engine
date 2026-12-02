@@ -1,7 +1,29 @@
 {
-  "updated_at": "2026-12-02T11:30:39Z",
+  "updated_at": "2026-12-02T14:33:39Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "b1cec4f5-030e-4a60-a030-f95445688bf3",
+      "dedupe_key": "ba4955a42bbcea30b9a5e23d",
+      "title": "Account Executive, Sales Specialist (Cloud) - DACH",
+      "summary": "Rubrik Job Board — About the Team & Role Rubrik's Product Line Sales organisation drives focused growth across Rubrik's specialised workloads. The Cloud Product Line Sales team owns the cloud data protection and cyber…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/account-executive-sales-specialist-cloud-dach-ba4955a4.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-executive-sales-specialist-cloud-dach-rubrik-job-board-1138389",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "c15dd13e-4761-478a-bb73-eac5b93e99b8",
+      "dedupe_key": "b4329bcabe43f5e502132a9d",
+      "title": "Sr. Retail Support Specialist",
+      "summary": "Custom Data Processing — Headquarters: Romeoville, Illinois, United States URL: Senior Retail Support Specialist Employment Full-time, Exempt Location Remote Department Portfolio Management & Delivery Reports To [AD1]…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/sr-retail-support-specialist-b4329bca.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/custom-data-processing-sr-retail-support-specialist",
+      "date_posted": "2026-12-02"
+    },
     {
       "id": "8b4ec541-6173-44c2-8488-ce08793f7968",
       "dedupe_key": "35a00c096f995c80d7c53bf9",
@@ -308,28 +330,6 @@
       "location_or_type": "Europe",
       "hub_url": "https://dtp-global.github.io/jobs/mid-market-account-manager-german-speaking-156fb9b7.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-mid-market-account-manager-german-speaking-vonage-1138361",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "7e370a72-f5e9-40d7-a3ab-e53541cf0ca7",
-      "dedupe_key": "676d36d88ad532aa659b6446",
-      "title": "Technical Account Manager",
-      "summary": "BeyondTrust — Headquarters: Remote Canada | Remote United States BeyondTrust is a place where you can bring your purpose to life through the work that you do, creating a safer world through our cyber security SaaS…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-676d36d8.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/beyondtrust-technical-account-manager",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "f231ff56-4d87-4df4-bdd1-9f634a879876",
-      "dedupe_key": "c5c0790d02e5f8cc39d7598a",
-      "title": "Adjunct Instructor - Multiple Disciplines",
-      "summary": "University of the People — Headquarters: Nigeria URL: INTRODUCTION: University of the People (UoPeople) is the first non-profit, tuition-free, American, accredited, 100% online university. Today, UoPeople has over…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/adjunct-instructor-multiple-disciplines-c5c0790d.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/university-of-the-people-adjunct-instructor-multiple-disciplines",
       "date_posted": "2026-12-01"
     }
   ]

@@ -3,6 +3,36 @@
   const SUPABASE_KEY = "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp";
   const MAX_DISPLAY = 2;
 
+  const EURO_KEYWORDS = [
+    "premier league",
+    "champions league",
+    "europa league",
+    "conference league",
+    "la liga",
+    "serie a",
+    "bundesliga",
+    "ligue 1",
+    "uefa",
+    "fa cup",
+    "carabao cup",
+    "efl",
+  ];
+
+  const BLOCKED_WORDS = [
+    "afc",
+    "viettel",
+    "persib",
+    "karanjia",
+    "ranchi",
+    "ratu",
+    "cricket",
+    "t10",
+    "ipl",
+    "clicnscores",
+    "live score",
+    "[live score]",
+  ];
+
   let streamsList = [];
   let isHiddenByUser = false;
 
@@ -27,14 +57,14 @@
       <div style="width:100%;max-width:560px;background:#10151d;color:#f8fafc;border:1px solid rgba(255,255,255,0.14);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.65);">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.1);">
           <div style="min-width:0;">
-            <div id="dtpWatchTitle" style="font-size:14px;font-weight:700;line-height:1.35;word-break:break-word;">Live Fixture</div>
-            <div id="dtpWatchSub" style="font-size:12px;color:#94a3b8;margin-top:3px;">DTP Global Live TV</div>
+            <div id="dtpWatchTitle" style="font-size:14px;font-weight:700;line-height:1.35;word-break:break-word;">European Live Fixture</div>
+            <div id="dtpWatchSub" style="font-size:12px;color:#94a3b8;margin-top:3px;">DTP Global • European Leagues</div>
           </div>
           <button id="dtpWatchClose" type="button" aria-label="Close" style="flex-shrink:0;background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;">✕</button>
         </div>
         <div id="dtpWatchStage" style="position:relative;width:100%;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;"></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#0b0f15;font-size:12px;color:#cbd5e1;">
-          <span id="dtpWatchNote">Live stream</span>
+          <span id="dtpWatchNote">European football stream</span>
           <a id="dtpWatchExternal" href="#" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-weight:700;text-decoration:none;white-space:nowrap;">Watch on YouTube ↗</a>
         </div>
       </div>
@@ -67,6 +97,12 @@
     return "";
   }
 
+  function isEuropeanStream(stream) {
+    const text = `${stream?.title || ""} ${stream?.competition || ""}`.toLowerCase();
+    if (BLOCKED_WORDS.some((w) => text.includes(w))) return false;
+    return EURO_KEYWORDS.some((kw) => text.includes(kw));
+  }
+
   function openPlayer(stream) {
     const modal = ensurePlayerModal();
     const titleEl = modal.querySelector("#dtpWatchTitle");
@@ -75,8 +111,8 @@
     const noteEl = modal.querySelector("#dtpWatchNote");
     const extEl = modal.querySelector("#dtpWatchExternal");
 
-    const title = (stream?.title || "Live Football Stream").trim();
-    const competition = (stream?.competition || "Live Broadcast").trim();
+    const title = (stream?.title || "European Football Live").trim();
+    const competition = (stream?.competition || "European Leagues").trim();
     const ytId = getYouTubeId(stream);
     const ytWatchUrl = ytId
       ? `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`
@@ -87,11 +123,12 @@
     extEl.href = ytWatchUrl;
 
     if (ytId) {
-      noteEl.textContent = "Playing live stream";
+      noteEl.textContent = "If blank or blocked in embed, tap Watch on YouTube ↗";
       stageEl.innerHTML = `
         <iframe
           src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&playsinline=1&rel=0"
           title="${title.replace(/"/g, "&quot;")}"
+          referrerpolicy="strict-origin-when-cross-origin"
           style="width:100%;height:100%;border:0;"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
@@ -168,8 +205,8 @@
 
     const cardsHtml = visibleStreams
       .map((stream, idx) => {
-        const title = escapeHtml(stream.title || "Live Football Stream");
-        const comp = escapeHtml((stream.competition || "LIVE STREAM").toUpperCase());
+        const title = escapeHtml(stream.title || "European Football Live");
+        const comp = escapeHtml((stream.competition || "EUROPEAN LEAGUES").toUpperCase());
         const ytId = escapeHtml(getYouTubeId(stream));
         return `
           <div style="margin-top:10px;padding:12px;border-radius:12px;background:#16202e;border:1px solid rgba(255,255,255,0.08);">
@@ -192,7 +229,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
-          <span style="font-size:15px;font-weight:800;line-height:1.25;">Live Football TV &amp; Watch Hub</span>
+          <span style="font-size:15px;font-weight:800;line-height:1.25;">European Football TV</span>
         </div>
         <button
           id="dtpHideTvHubBtn"
@@ -203,7 +240,7 @@
       ${
         cardsHtml ||
         `<div style="margin-top:10px;padding:12px;border-radius:12px;background:#16202e;font-size:13px;color:#cbd5e1;">
-          Loading live football streams...
+          No European live streams on YouTube right now — check Match Center below for today's fixtures.
         </div>`
       }
     `;
@@ -223,7 +260,7 @@
         const idx = Number(btn.getAttribute("data-dtp-watch-idx"));
         openPlayer(
           visibleStreams[idx] || {
-            title: "Live Football Stream",
+            title: "European Football Live",
             youtube_id: btn.getAttribute("data-youtube-id"),
           }
         );
@@ -245,7 +282,7 @@
       if (res.ok) {
         const rows = await res.json();
         if (Array.isArray(rows)) {
-          streamsList = rows.filter((r) => Boolean(getYouTubeId(r)));
+          streamsList = rows.filter((r) => Boolean(getYouTubeId(r)) && isEuropeanStream(r));
         }
       }
     } catch (_) {}

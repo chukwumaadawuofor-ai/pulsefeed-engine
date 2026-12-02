@@ -1,6 +1,7 @@
 (() => {
   const SUPABASE_URL = "https://pzaavnfswisvosgdfbgl.supabase.co";
   const SUPABASE_KEY = "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp";
+  const MAX_DISPLAY = 2;
 
   let streamsList = [];
   let isHiddenByUser = false;
@@ -77,18 +78,16 @@
     const title = (stream?.title || "Live Football Stream").trim();
     const competition = (stream?.competition || "Live Broadcast").trim();
     const ytId = getYouTubeId(stream);
-    const watchUrl =
-      (stream?.external_url && stream.external_url.trim()) ||
-      (ytId
-        ? `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`
-        : `https://www.youtube.com/results?search_query=${encodeURIComponent(title + " live")}`);
+    const ytWatchUrl = ytId
+      ? `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`
+      : `https://www.youtube.com/results?search_query=${encodeURIComponent(title + " live")}`;
 
     titleEl.textContent = title;
     subEl.textContent = competition;
-    extEl.href = watchUrl;
+    extEl.href = ytWatchUrl;
 
     if (ytId) {
-      noteEl.textContent = "If stream says unavailable in embed, tap link on right.";
+      noteEl.textContent = "Playing live stream";
       stageEl.innerHTML = `
         <iframe
           src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&playsinline=1&rel=0"
@@ -99,11 +98,11 @@
         ></iframe>
       `;
     } else {
-      noteEl.textContent = "External stream link";
+      noteEl.textContent = "Open on YouTube";
       stageEl.innerHTML = `
         <div style="padding:18px;text-align:center;color:#e2e8f0;font-size:13px;">
           <p style="margin:0 0 12px;">Open stream directly on YouTube.</p>
-          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 15px;background:#22c55e;color:#052e16;border-radius:8px;font-weight:700;text-decoration:none;">Watch on YouTube ↗</a>
+          <a href="${ytWatchUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 15px;background:#22c55e;color:#052e16;border-radius:8px;font-weight:700;text-decoration:none;">Watch on YouTube ↗</a>
         </div>
       `;
     }
@@ -165,12 +164,13 @@
       "color:#f8fafc",
     ].join(";");
 
-    const cardsHtml = streamsList
+    const visibleStreams = streamsList.slice(0, MAX_DISPLAY);
+
+    const cardsHtml = visibleStreams
       .map((stream, idx) => {
         const title = escapeHtml(stream.title || "Live Football Stream");
         const comp = escapeHtml((stream.competition || "LIVE STREAM").toUpperCase());
         const ytId = escapeHtml(getYouTubeId(stream));
-        const streamId = escapeHtml(stream.id || `stream-${idx}`);
         return `
           <div style="margin-top:10px;padding:12px;border-radius:12px;background:#16202e;border:1px solid rgba(255,255,255,0.08);">
             <div style="font-size:11px;font-weight:700;letter-spacing:0.04em;color:#94a3b8;text-transform:uppercase;">${comp}</div>
@@ -178,7 +178,6 @@
             <button
               type="button"
               data-dtp-watch-idx="${idx}"
-              data-stream-id="${streamId}"
               data-youtube-id="${ytId}"
               style="margin-top:10px;width:100%;padding:10px 14px;border:none;border-radius:10px;background:#22c55e;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;"
             >
@@ -222,7 +221,12 @@
         e.preventDefault();
         e.stopPropagation();
         const idx = Number(btn.getAttribute("data-dtp-watch-idx"));
-        openPlayer(streamsList[idx] || { title: "Live Football Stream", youtube_id: btn.getAttribute("data-youtube-id") });
+        openPlayer(
+          visibleStreams[idx] || {
+            title: "Live Football Stream",
+            youtube_id: btn.getAttribute("data-youtube-id"),
+          }
+        );
       };
     });
   }
@@ -239,14 +243,12 @@
         }
       );
       if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) {
-          streamsList = data;
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          streamsList = rows.filter((r) => Boolean(getYouTubeId(r)));
         }
       }
-    } catch (_) {
-      // Keep existing list on temporary network failure
-    }
+    } catch (_) {}
     renderTvHub();
   }
 

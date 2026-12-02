@@ -1,7 +1,7 @@
 (() => {
   const SUPABASE_URL = "https://pzaavnfswisvosgdfbgl.supabase.co";
   const SUPABASE_KEY = "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp";
-  const MAX_DISPLAY = 3;
+  const MAX_DISPLAY = 2;
 
   const MAJOR_KEYWORDS = [
     "chelsea",
@@ -150,14 +150,14 @@
 
     modal.innerHTML = `
       <div id="dtpWatchBox" style="width:100%;max-width:560px;background:#0d131f;color:#f8fafc;border:1px solid rgba(148,163,184,0.22);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.75);">
-        <div id="dtpWatchHeader" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 14px;background:#131c2e;border-bottom:1px solid rgba(148,163,184,0.16);">
+        <div id="dtpWatchHeader" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 14px;background:#131c2e;border-bottom:1px solid rgba(148,163,184,0.16);">
           <div style="min-width:0;">
             <div style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#f87171;">
               <span style="width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
               <span>DTP Network • Rotate for Fullscreen</span>
             </div>
-            <div id="dtpWatchTitle" style="font-size:14px;font-weight:700;line-height:1.35;margin-top:4px;word-break:break-word;">Major Football Live</div>
-            <div id="dtpWatchSub" style="font-size:12px;color:#94a3b8;margin-top:2px;">European Leagues</div>
+            <div id="dtpWatchTitle" style="font-size:14px;font-weight:700;line-height:1.35;margin-top:3px;word-break:break-word;">Major Football Live</div>
+            <div id="dtpWatchSub" style="font-size:11px;color:#94a3b8;margin-top:2px;">European Leagues</div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
             <button id="dtpWatchFullBtn" type="button" style="background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">Full</button>
@@ -165,7 +165,7 @@
           </div>
         </div>
         <div id="dtpWatchStage" style="position:relative;width:100%;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;"></div>
-        <div id="dtpWatchFooter" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#090d16;border-top:1px solid rgba(148,163,184,0.12);font-size:12px;color:#cbd5e1;">
+        <div id="dtpWatchFooter" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:#090d16;border-top:1px solid rgba(148,163,184,0.12);font-size:11px;color:#cbd5e1;">
           <span id="dtpWatchNote">Rotate phone for full screen</span>
           <a id="dtpWatchExternal" href="#" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Watch on YouTube ↗</a>
         </div>
@@ -270,23 +270,31 @@
     applyOrientationLayout();
   }
 
-  function findInsertionAnchor() {
-    const explicit =
-      document.getElementById("live-tv-hub") ||
-      document.getElementById("dtpLiveTvHub") ||
-      document.querySelector("[data-live-tv-hub]");
-    if (explicit) return { parent: explicit.parentNode, before: explicit, replace: explicit };
+  function findMatchCenterCard() {
+    const candidates = Array.from(document.querySelectorAll("section, div, article, aside"));
+    for (const el of candidates) {
+      if (el.id === "dtpLiveTvHub" || el.id === "dtpWatchLiveModal") continue;
+      const text = (el.innerText || el.textContent || "").toUpperCase();
+      if (text.includes("MATCH CENTER") && text.length < 700) {
+        return el;
+      }
+    }
+    return null;
+  }
 
-    const allEls = Array.from(document.querySelectorAll("section, div, article"));
-    const matchCenter = allEls.find((el) =>
-      (el.textContent || "").toUpperCase().includes("MATCH CENTER")
-    );
-    if (matchCenter && matchCenter.parentElement) {
-      return { parent: matchCenter.parentElement, before: matchCenter, replace: null };
+  function placeHubUnderMatchCenter(hub) {
+    const matchCenterCard = findMatchCenterCard();
+    if (matchCenterCard && matchCenterCard.parentElement) {
+      if (matchCenterCard.nextSibling !== hub) {
+        matchCenterCard.parentElement.insertBefore(hub, matchCenterCard.nextSibling);
+      }
+      return;
     }
 
     const mainFeed = document.querySelector("main") || document.body;
-    return { parent: mainFeed, before: mainFeed.firstChild, replace: null };
+    if (mainFeed && hub.parentElement !== mainFeed) {
+      mainFeed.appendChild(hub);
+    }
   }
 
   function escapeHtml(str) {
@@ -300,74 +308,67 @@
   function renderTvHub() {
     if (isHiddenByUser) return;
 
-    const anchor = findInsertionAnchor();
-    if (!anchor || !anchor.parent) return;
-
-    if (anchor.replace) {
-      anchor.replace.remove();
-    }
-
     let hub = document.getElementById("dtpLiveTvHub");
     if (!hub) {
       hub = document.createElement("section");
       hub.id = "dtpLiveTvHub";
-      anchor.parent.insertBefore(hub, anchor.before || null);
     }
 
+    placeHubUnderMatchCenter(hub);
+
     hub.style.cssText = [
-      "margin:12px 0",
-      "padding:14px",
-      "border-radius:12px",
+      "margin:10px 0",
+      "padding:12px",
+      "border-radius:14px",
       "background:#0d131f",
-      "border:1px solid rgba(148,163,184,0.18)",
-      "border-left:4px solid #ef4444",
+      "border:1px solid rgba(148,163,184,0.16)",
       "color:#f8fafc",
-      "box-shadow:0 10px 26px rgba(0,0,0,0.45)",
+      "box-shadow:0 8px 20px rgba(0,0,0,0.35)",
     ].join(";");
 
     const visibleStreams = streamsList.slice(0, MAX_DISPLAY);
 
-    const cardsHtml = visibleStreams
+    const rowsHtml = visibleStreams
       .map((stream, idx) => {
         const title = escapeHtml(stream.title || "Major Football Live");
         const comp = escapeHtml((stream.competition || "EUROPEAN LEAGUES").toUpperCase());
         const ytId = escapeHtml(getYouTubeId(stream));
         return `
-          <div style="margin-top:10px;padding:12px;border-radius:10px;background:#141e30;border:1px solid rgba(148,163,184,0.14);">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <span style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#93c5fd;text-transform:uppercase;">${comp}</span>
-              <span style="font-size:10px;font-weight:800;letter-spacing:0.06em;padding:2px 7px;border-radius:999px;background:rgba(239,68,68,0.16);color:#f87171;">LIVE</span>
+          <div style="margin-top:8px;padding:10px 12px;border-radius:11px;background:#131c2e;border:1px solid rgba(148,163,184,0.12);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:10px;font-weight:800;letter-spacing:0.05em;color:#93c5fd;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px;">${comp}</span>
+                <span style="font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px;background:rgba(239,68,68,0.16);color:#f87171;">LIVE</span>
+              </div>
+              <div style="margin-top:3px;font-size:13px;font-weight:700;line-height:1.3;color:#f8fafc;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${title}</div>
             </div>
-            <div style="margin-top:6px;font-size:14px;font-weight:700;line-height:1.35;color:#f8fafc;">${title}</div>
             <button
               type="button"
               data-dtp-watch-idx="${idx}"
               data-youtube-id="${ytId}"
-              style="margin-top:10px;width:100%;padding:10px 14px;border:none;border-radius:10px;background:#16a34a;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;"
-            >
-              <span>⚡ Watch Fixture Live</span>
-            </button>
+              style="flex-shrink:0;padding:8px 12px;border:none;border-radius:9px;background:#16a34a;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;"
+            >⚡ Watch</button>
           </div>
         `;
       })
       .join("");
 
     hub.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
-          <span style="font-size:14px;font-weight:800;letter-spacing:0.02em;text-transform:uppercase;line-height:1.25;">European Football TV</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;gap:7px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+          <span style="font-size:12px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:#f1f5f9;">European Football TV</span>
         </div>
         <button
           id="dtpHideTvHubBtn"
           type="button"
-          style="padding:5px 11px;border-radius:8px;border:1px solid rgba(148,163,184,0.2);background:#1a2438;color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;"
+          style="padding:4px 10px;border-radius:7px;border:1px solid rgba(148,163,184,0.2);background:#1a2438;color:#cbd5e1;font-size:11px;font-weight:700;cursor:pointer;"
         >Hide</button>
       </div>
       ${
-        cardsHtml ||
-        `<div style="margin-top:10px;padding:12px;border-radius:10px;background:#141e30;border:1px solid rgba(148,163,184,0.12);font-size:13px;color:#cbd5e1;">
-          No major club live streams on YouTube right now — check Match Center below for today's fixtures.
+        rowsHtml ||
+        `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#131c2e;border:1px solid rgba(148,163,184,0.1);font-size:12px;color:#94a3b8;">
+          No major club live streams on YouTube right now.
         </div>`
       }
     `;
@@ -428,8 +429,11 @@
   }
 
   const observer = new MutationObserver(() => {
-    if (!isHiddenByUser && !document.getElementById("dtpLiveTvHub")) {
+    const hub = document.getElementById("dtpLiveTvHub");
+    if (!isHiddenByUser && !hub) {
       renderTvHub();
+    } else if (!isHiddenByUser && hub) {
+      placeHubUnderMatchCenter(hub);
     }
   });
 

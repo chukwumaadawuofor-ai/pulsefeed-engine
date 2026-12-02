@@ -1,0 +1,120 @@
+import os
+import requests
+
+YOUTUBE_API_KEY = os.environ["YOUTUBE_API_KEY"]
+SUPABASE_URL = os.environ["SUPABASE_URL"].rstrip("/")
+SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
+
+QUERIES = [
+    "football live stream",
+    "premier league live",
+    "champions league live",
+]
+
+
+def search_live_video_ids(query: str, max_results: int = 5) -> list[str]:
+    resp = requests.get(
+        "https://www.googleapis.com/youtube/v3/search",
+        params={
+            "key": YOUTUBE_API_KEY,
+            "part": "snippet",
+            "q": query,
+            "type": "video",
+            "eventType": "live",
+            "maxResults": max_results,
+        },
+        timeout=15,
+    )
+    resp.raise_for_status()
+    items = resp.json().get("items", [])
+    return [item["id"]["videoId"] for item in items if item.get("id", {}).get("videoId")]
+
+
+def get_embeddable_live_videos(video_ids: list[str]) -> list[dict]:
+    if not video_ids:
+        return []
+    resp = requests.get(
+        "https://www.googleapis.com/youtube/v3/videos",
+        params={
+            "key": YOUTUBE_API_KEY,
+            "part": "snippet,status,liveStreamingDetails",
+            "id": ",".join(dict.fromkeys(video_ids)),
+        },
+        timeout=15,
+    )
+    resp.raise_for_status()
+    results = []
+    for item in resp.json().get("items", []):
+        snippet = item.get("snippet", {})
+        status = item.get("status", {})
+        if snippet.get("liveBroadcastContent") == "live" and status.get("embeddable") is True:
+            results.append(
+                {
+                    "id": f"yt-{item['id']}",
+                    "title": snippet.get("title", "Live Football Stream")[:120],
+                    "competition": snippet.get("channelTitle", "YouTube Live")[:80],
+                    "stream_type": "youtube",
+                    "youtube_id": item["id"],
+                    "is_live": True,
+                    "sort_order": 10,
+                }
+            )
+    return results
+
+
+def deactivate_stale_yt_streams(active_ids: set[str]) -> None:
+    headers = {
+        "apikey": SUPABASE_SERVICE_KEY,
+        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal",
+    }
+    resp = requests.get(
+        f"{SUPABASE_URL}/rest/v1/live_streams?id=like.yt-*&is_live=eq.true&select=id",
+        headers=headers,
+        timeout=15,
+    )
+    resp.raise_for_status()
+    existing_ids = {row["id"] for row in resp.json() if row.get("id")}
+    stale_ids = sorted(existing_ids - active_ids)
+    for stale_id in stale_ids:
+        patch_resp = requests.patch(
+            f"{SUPABASE_URL}/rest/v1/live_streams?id=eq.{stale_id}",
+            headers=headers,
+            json={"is_live": False},
+            timeout=15,
+        )
+        patch_resp.raise_for_status()
+
+
+def upsert_live_streams(rows: list[dict]) -> None:
+    if not rows:
+        return
+    resp = requests.post(
+        f"{SUPABASE_URL}/rest/v1/live_streams?on_conflict=id",
+        headers={
+            "apikey": SUPABASE_SERVICE_KEY,
+            "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal",
+        },
+        json=rows,
+        timeout=15,
+    )
+    resp.raise_for_status()
+
+
+def main() -> None:
+    collected_ids: list[str] = []
+    for q in QUERIES:
+        collected_ids.extend(search_live_video_ids(q, max_results=5))
+
+    live_rows = get_embeddable_live_videos(collected_ids)[:8]
+    active_ids = {row["id"] for row in live_rows}
+    deactivate_stale_yt_streams(active_ids)
+    upsert_live_streams(live_rows)
+    print(f"Synced {len(live_rows)} embeddable live YouTube streams.")
+
+
+if __name__ == "__main__":
+    main()

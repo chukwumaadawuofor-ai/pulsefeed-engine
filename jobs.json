@@ -1,7 +1,95 @@
 {
-  "updated_at": "2026-12-02T20:15:53Z",
+  "updated_at": "2026-12-02T23:02:59Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "5fc7799b-c224-4505-9c79-cc9afd14f99c",
+      "dedupe_key": "0e55a516159040765f93bef6",
+      "title": "VP, Product Management",
+      "summary": "6sense — Our Mission: 6sense's mission is to multiply what matters: growth, retention, and efficiency. We envision a future where companies, teams and people reach their full potential. Our People: People are the heart…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/vp-product-management-0e55a516.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-vp-product-management-6sense-1138424",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "aa219198-1778-41ac-a342-19e2be33e798",
+      "dedupe_key": "a849c0fc8bc729b1f5924596",
+      "title": "Software Engineer, Financial Operations Engineering",
+      "summary": "Warner Music Group — At Warner Music Group, weâre a global collective of music makers and music lovers, tech innovators and inspired entrepreneurs, game-changing creatives and passionate team members. Here, we turn…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Canada Only",
+      "hub_url": "https://dtp-global.github.io/jobs/software-engineer-financial-operations-engineering-a849c0fc.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-software-engineer-financial-operations-engineering-warner-music-group-1138423",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "fba43260-d775-4431-a64a-7df97f276118",
+      "dedupe_key": "d282a4f4b5fbc87a28049e66",
+      "title": "Enterprise Account Executive - Seattle",
+      "summary": "Saviynt — Saviynt's AI-powered identity platform manages and governs human and non-human access to all of an organization's applications, data, and business processes. Customers trust Saviynt to safeguard their digital…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/enterprise-account-executive-seattle-d282a4f4.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-enterprise-account-executive-seattle-saviynt-1138422",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "de51012d-5a2d-457e-a26b-aa3cd3739057",
+      "dedupe_key": "9b0455988aeb350d000ffb37",
+      "title": "Engineering Manager, Financial Operations Engineering",
+      "summary": "Warner Music Group — At Warner Music Group, weâre a global collective of music makers and music lovers, tech innovators and inspired entrepreneurs, game-changing creatives and passionate team members. Here, we turn…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Canada Only",
+      "hub_url": "https://dtp-global.github.io/jobs/engineering-manager-financial-operations-engineering-9b045598.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-engineering-manager-financial-operations-engineering-warner-music-group-1138421",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "898430c7-8930-4cae-902b-d8ce18ebe345",
+      "dedupe_key": "53b3f16921bc9e4d7f9bbdff",
+      "title": "Engagement Manager, Medicaid Analytics",
+      "summary": "Arcadia — Arcadia is the most trusted healthcare platform powering outcomes. We transform complex healthcare data into trusted intelligence, helping providers, payers, and life sciences organizations act with clarity…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-medicaid-analytics-53b3f169.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-medicaid-analytics-arcadia-1138420",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "6a2377da-4fab-4001-9c3e-6e40e0620154",
+      "dedupe_key": "418496efe0157f37856bab88",
+      "title": "Strategic Account Executive - Los Angeles",
+      "summary": "Saviynt — Saviynt's AI-powered identity platform manages and governs human and non-human access to all of an organization's applications, data, and business processes. Customers trust Saviynt to safeguard their digital…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/strategic-account-executive-los-angeles-418496ef.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-strategic-account-executive-los-angeles-saviynt-1138419",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "66b541d5-0043-4b04-8871-fec265cfc7e7",
+      "dedupe_key": "c8b1590521b9f0eee7c77ee0",
+      "title": "Customer Support Specialist (Bilingual/Spanish)",
+      "summary": "Super Dispatch — Super Dispatch is looking to bring on a Customer Support Specialist (Bilingual/Spanish) , who will play a pivotal role in supporting our diverse customer base, including carriers, drivers, shippers, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-support-specialist-bilingual-spanish-c8b15905.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-customer-support-specialist-bilingual-spanish-super-dispatch-1138416",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "635c293a-8229-4df2-be04-5b4df0cdfa74",
+      "dedupe_key": "0dd882644419b5a01f4bc6f4",
+      "title": "Microsoft Business Applications Support Engineer",
+      "summary": "TTEC Digital — Headquarters: Austin, TX At TTEC Digital, we coach clients to ensure their employees feel valued, and fully supported, because an amazing customer experience is an employee first process. Our vision is…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/microsoft-business-applications-support-engineer-0dd88264.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/ttec-digital-microsoft-business-applications-support-engineer",
+      "date_posted": "2026-12-02"
+    },
     {
       "id": "f5e284ce-5c29-4696-8229-301ff7294e68",
       "dedupe_key": "870eb1f4c31410ab6e4a566c",
@@ -14,17 +102,6 @@
       "date_posted": "2026-12-02"
     },
     {
-      "id": "4fe6416b-f32f-43c1-89a6-a50a1948d3d6",
-      "dedupe_key": "092473494429c5ca2aadc36e",
-      "title": "Manager, Customer Success & Retention",
-      "summary": "Localize — Localize is seeking an experienced, hands-on Manager, Customer Success & Retention to lead our Customer Success team and take ownership of the post-sale customer journey, from onboarding and implementation…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/manager-customer-success-retention-09247349.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-customer-success-retention-localize-1138413",
-      "date_posted": "2026-12-02"
-    },
-    {
       "id": "4cef9236-7291-41b6-97b3-abf340305f19",
       "dedupe_key": "527eaa507595c10f2ee3686e",
       "title": "L2 NOC Network Engineer",
@@ -33,6 +110,28 @@
       "location_or_type": "Asia",
       "hub_url": "https://dtp-global.github.io/jobs/l2-noc-network-engineer-527eaa50.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-l2-noc-network-engineer-anovia-1138412",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "71c57f5d-830c-4167-a502-e5bc3a516f07",
+      "dedupe_key": "93e5d2feba0722b6b48bfc67",
+      "title": "Consultant - Master Data Management",
+      "summary": "Veeva Systems — Headquarters: New Jersey - Princeton Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/consultant-master-data-management-93e5d2fe.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/veeva-systems-consultant-master-data-management",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "4fe6416b-f32f-43c1-89a6-a50a1948d3d6",
+      "dedupe_key": "092473494429c5ca2aadc36e",
+      "title": "Manager, Customer Success & Retention",
+      "summary": "Localize — Localize is seeking an experienced, hands-on Manager, Customer Success & Retention to lead our Customer Success team and take ownership of the post-sale customer journey, from onboarding and implementation…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/manager-customer-success-retention-09247349.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-customer-success-retention-localize-1138413",
       "date_posted": "2026-12-02"
     },
     {
@@ -55,17 +154,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/senior-auditor-certification-audit-forestry-4877a575.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-auditor-certification-audit-forestry-sgs-1138410",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "71c57f5d-830c-4167-a502-e5bc3a516f07",
-      "dedupe_key": "93e5d2feba0722b6b48bfc67",
-      "title": "Consultant - Master Data Management",
-      "summary": "Veeva Systems — Headquarters: New Jersey - Princeton Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/consultant-master-data-management-93e5d2fe.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/veeva-systems-consultant-master-data-management",
       "date_posted": "2026-12-02"
     },
     {
@@ -243,94 +331,6 @@
       "hub_url": "https://dtp-global.github.io/jobs/public-sector-partnerships-australia-82074aa1.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-public-sector-partnerships-australia-elevenlabs-1138376",
       "date_posted": "2026-12-02"
-    },
-    {
-      "id": "33f57ca3-e011-4f37-ab13-3f294376574e",
-      "dedupe_key": "907c8ef84a0a7c935e48ffb3",
-      "title": "Senior Customer Success Manager",
-      "summary": "Ping Identity — About Ping Identity: At Ping Identity, we believe in making digital experiences both secure and seamless for all users, without compromise. We call this digital freedom. And it's not just something we…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-907c8ef8.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-customer-success-manager-ping-identity-1138375",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "61948bba-df31-4ff5-a330-4175741fd03a",
-      "dedupe_key": "3b47a826369b8cc41415e71b",
-      "title": "Senior BI Specialist (Sigma Computing) - R01574344",
-      "summary": "Brillio — About Brillio: Brillio is one of the fastest growing digital technology service providers and a partner of choice for many Fortune 1000 companies seeking to turn disruption into a competitive advantage through…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-bi-specialist-sigma-computing-r01574344-3b47a826.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-bi-specialist-sigma-computing-r01574344-brillio-1138370",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "0d2ac87d-02e8-43c0-8370-419414aed975",
-      "dedupe_key": "5f2bcfc41504f6bb4b77527e",
-      "title": "Software Engineer in Test",
-      "summary": "Veeva Systems — Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the fastest-growing SaaS companies in history…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/software-engineer-in-test-5f2bcfc4.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-software-engineer-in-test-veeva-systems-1138373",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "45f79b8f-325d-4772-be6d-5120c2697095",
-      "dedupe_key": "fc78399c0fcb5431f2fceb73",
-      "title": "Manager, Customer Success - Innovation Practice",
-      "summary": "NielsenIQ — Headquarters: Chicago, IL, United States Company Description This is a remote role for US based candidates At NIQ, we deliver the most complete and clear understanding of consumer buying behavior that…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/manager-customer-success-innovation-practice-fc78399c.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/nielseniq-manager-customer-success-innovation-practice",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "09404ccb-42cc-40a4-b5ff-0bdc386c9f30",
-      "dedupe_key": "9d695a839f458583f6af0c76",
-      "title": "Underwriting Consultant",
-      "summary": "Protective Life — The work we do has an impact on millions of lives, and you can be a part of it. We help protect our customers against lifeâs uncertainties. Regardless of where you work within the company, youâll…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/underwriting-consultant-9d695a83.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-underwriting-consultant-protective-life-1138372",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "c6d1c550-8fe1-4149-b607-02cb3a8941da",
-      "dedupe_key": "4e2739740e400ff32080d40e",
-      "title": "Senior Underwriting Consultant",
-      "summary": "Protective Life — The work we do has an impact on millions of lives, and you can be a part of it. We help protect our customers against lifeâs uncertainties. Regardless of where you work within the company, youâll…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-underwriting-consultant-4e273974.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-underwriting-consultant-protective-life-1138371",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "756af42b-b031-4487-90a5-26b4f41dbb8d",
-      "dedupe_key": "4cad8f95d2a020210d7191c7",
-      "title": "Community Specialist (Support & Social Media) - Remote",
-      "summary": "Meowtel — Headquarters: Dover, DE URL: Submissions close on Monday, December 14 at 9pm PT Community Specialist (Support & Social Media) Full-Time Contract | Remote, Latin America About Us We are Meowtel.com, the #1…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/community-specialist-support-social-media-remote-4cad8f95.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/meowtel-community-specialist-support-social-media-remote",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "36903fcc-3f90-4594-8710-29b0f477f8e9",
-      "dedupe_key": "2b4cc73ba08edac815f8a11e",
-      "title": "Senior Accountant (R14389)",
-      "summary": "Oportun — Who We Are Oportun (Nasdaq: OPRT) is a mission-driven financial services company that puts its members' financial goals within reach. With intelligent borrowing, savings, and budgeting capabilities, Oportun…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Asia",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-accountant-r14389-2b4cc73b.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-accountant-r14389-oportun-1138369",
-      "date_posted": "2026-12-01"
     }
   ]
 }

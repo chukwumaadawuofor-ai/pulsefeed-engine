@@ -9,30 +9,70 @@ if SUPABASE_URL.endswith("/rest/v1"):
 
 SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
 
-MAX_STREAMS = 2
+MAX_STREAMS = 3
 
-EUROPEAN_QUERIES = [
-    "english premier league live football",
-    "uefa champions league live football",
-    "la liga serie a bundesliga live football",
+MAJOR_QUERIES = [
+    "arsenal chelsea liverpool manchester united live football",
+    "manchester city real madrid barcelona champions league live",
+    "premier league uefa champions league big match live",
 ]
 
-EUROPEAN_KEYWORDS = (
+MAJOR_CLUBS_AND_COMPETITIONS = (
+    # Top English Clubs (Most watched in Nigeria)
+    "chelsea",
+    "manchester united",
+    "man united",
+    "man utd",
+    "liverpool",
+    "arsenal",
+    "manchester city",
+    "man city",
+    "tottenham",
+    "spurs",
+    "newcastle",
+    "aston villa",
+    # Top European Giants
+    "real madrid",
+    "barcelona",
+    "atletico madrid",
+    "bayern munich",
+    "bayern",
+    "borussia dortmund",
+    "dortmund",
+    "paris saint-germain",
+    "paris saint germain",
+    "psg",
+    "inter milan",
+    "ac milan",
+    "juventus",
+    "napoli",
+    # Major Competitions
     "premier league",
-    "epl",
     "champions league",
-    "ucl",
     "europa league",
-    "uel",
-    "conference league",
     "la liga",
-    "laliga",
     "serie a",
     "bundesliga",
-    "ligue 1",
-    "uefa",
     "fa cup",
     "carabao cup",
+)
+
+TOP_PRIORITY_CLUBS = (
+    "chelsea",
+    "manchester united",
+    "man united",
+    "man utd",
+    "liverpool",
+    "arsenal",
+    "manchester city",
+    "man city",
+    "real madrid",
+    "barcelona",
+    "bayern",
+    "psg",
+    "inter",
+    "ac milan",
+    "juventus",
 )
 
 EXCLUDED_TERMS = (
@@ -75,10 +115,14 @@ EXCLUDED_TERMS = (
     "ranchi",
     "ratu",
     "tournament",
+    "u18",
+    "u19",
+    "u21",
+    "women",
 )
 
 
-def search_live_video_ids(query: str, max_results: int = 6) -> list[str]:
+def search_live_video_ids(query: str, max_results: int = 8) -> list[str]:
     resp = requests.get(
         "https://www.googleapis.com/youtube/v3/search",
         params={
@@ -119,18 +163,28 @@ def get_embeddable_live_videos(video_ids: list[str]) -> list[dict]:
     for item in resp.json().get("items", []):
         snippet = item.get("snippet", {})
         status = item.get("status", {})
-        title = snippet.get("title", "European Football Live").strip()
+        title = snippet.get("title", "Major Football Live").strip()
         channel = snippet.get("channelTitle", "European Football").strip()
         combined_lower = f"{title} {channel}".lower()
 
         if any(term in combined_lower for term in EXCLUDED_TERMS):
             continue
 
-        if not any(kw in combined_lower for kw in EUROPEAN_KEYWORDS):
+        if not any(kw in combined_lower for kw in MAJOR_CLUBS_AND_COMPETITIONS):
             continue
 
         if snippet.get("liveBroadcastContent") == "live" and status.get("embeddable") is True:
+            has_top_club = any(club in combined_lower for club in TOP_PRIORITY_CLUBS)
             is_fixture = " vs " in title.lower() or " v " in title.lower()
+            if has_top_club and is_fixture:
+                priority = 1
+            elif has_top_club:
+                priority = 2
+            elif is_fixture:
+                priority = 3
+            else:
+                priority = 5
+
             results.append(
                 {
                     "id": f"yt-{item['id']}",
@@ -139,7 +193,7 @@ def get_embeddable_live_videos(video_ids: list[str]) -> list[dict]:
                     "stream_type": "youtube",
                     "youtube_id": item["id"],
                     "is_live": True,
-                    "sort_order": 1 if is_fixture else 5,
+                    "sort_order": priority,
                 }
             )
     results.sort(key=lambda r: r["sort_order"])
@@ -198,14 +252,14 @@ def upsert_live_streams(rows: list[dict]) -> None:
 
 def main() -> None:
     collected_ids: list[str] = []
-    for q in EUROPEAN_QUERIES:
-        collected_ids.extend(search_live_video_ids(q, max_results=6))
+    for q in MAJOR_QUERIES:
+        collected_ids.extend(search_live_video_ids(q, max_results=8))
 
     live_rows = get_embeddable_live_videos(collected_ids)[:MAX_STREAMS]
     active_ids = {row["id"] for row in live_rows}
     deactivate_stale_yt_streams(active_ids)
     upsert_live_streams(live_rows)
-    print(f"Synced {len(live_rows)} European live YouTube streams.")
+    print(f"Synced {len(live_rows)} major European live football streams.")
 
 
 if __name__ == "__main__":

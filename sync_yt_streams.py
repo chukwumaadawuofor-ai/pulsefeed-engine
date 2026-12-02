@@ -25,7 +25,8 @@ def search_live_video_ids(query: str, max_results: int = 5) -> list[str]:
         },
         timeout=15,
     )
-    resp.raise_for_status()
+    if not resp.ok:
+        raise RuntimeError(f"YouTube search {resp.status_code}: {resp.text}")
     items = resp.json().get("items", [])
     return [item["id"]["videoId"] for item in items if item.get("id", {}).get("videoId")]
 
@@ -42,7 +43,8 @@ def get_embeddable_live_videos(video_ids: list[str]) -> list[dict]:
         },
         timeout=15,
     )
-    resp.raise_for_status()
+    if not resp.ok:
+        raise RuntimeError(f"YouTube videos {resp.status_code}: {resp.text}")
     results = []
     for item in resp.json().get("items", []):
         snippet = item.get("snippet", {})
@@ -63,11 +65,6 @@ def get_embeddable_live_videos(video_ids: list[str]) -> list[dict]:
 
 
 def deactivate_stale_yt_streams(active_ids: set[str]) -> None:
-    headers = {
-        "apikey": SUPABASE_SERVICE_KEY,
-        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
-        "Content-Type": "application/json",
-        def deactivate_stale_yt_streams(active_ids: set[str]) -> None:
     headers = {
         "apikey": SUPABASE_SERVICE_KEY,
         "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
@@ -93,27 +90,24 @@ def deactivate_stale_yt_streams(active_ids: set[str]) -> None:
         if not patch_resp.ok:
             raise RuntimeError(f"Supabase PATCH {patch_resp.status_code}: {patch_resp.text}")
 
-            json={"is_live": False},
-            timeout=15,
-        )
-        patch_resp.raise_for_status()
-
 
 def upsert_live_streams(rows: list[dict]) -> None:
     if not rows:
         return
+    headers = {
+        "apikey": SUPABASE_SERVICE_KEY,
+        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates,return=minimal",
+    }
     resp = requests.post(
         f"{SUPABASE_URL}/rest/v1/live_streams?on_conflict=id",
-        headers={
-            "apikey": SUPABASE_SERVICE_KEY,
-            "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
-            "Content-Type": "application/json",
-            "Prefer": "resolution=merge-duplicates,return=minimal",
-        },
+        headers=headers,
         json=rows,
         timeout=15,
     )
-    resp.raise_for_status()
+    if not resp.ok:
+        raise RuntimeError(f"Supabase UPSERT {resp.status_code}: {resp.text}")
 
 
 def main() -> None:

@@ -1,7 +1,73 @@
 {
-  "updated_at": "2026-12-02T17:16:59Z",
+  "updated_at": "2026-12-02T20:15:53Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "f5e284ce-5c29-4696-8229-301ff7294e68",
+      "dedupe_key": "870eb1f4c31410ab6e4a566c",
+      "title": "Support Engineer",
+      "summary": "EULER — Support Engineer Location: Remote (EMEA timezone) / Remote (PST timezone) About Us Partnerships are the future of go-to-market. They drive 30-50% of company revenue, yet most partner teams are stuck with…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Worldwide",
+      "hub_url": "https://dtp-global.github.io/jobs/support-engineer-870eb1f4.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-support-engineer-euler-1138415",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "4fe6416b-f32f-43c1-89a6-a50a1948d3d6",
+      "dedupe_key": "092473494429c5ca2aadc36e",
+      "title": "Manager, Customer Success & Retention",
+      "summary": "Localize — Localize is seeking an experienced, hands-on Manager, Customer Success & Retention to lead our Customer Success team and take ownership of the post-sale customer journey, from onboarding and implementation…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/manager-customer-success-retention-09247349.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-customer-success-retention-localize-1138413",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "4cef9236-7291-41b6-97b3-abf340305f19",
+      "dedupe_key": "527eaa507595c10f2ee3686e",
+      "title": "L2 NOC Network Engineer",
+      "summary": "Anovia — Anovia (formerly Innovatia Technical Services) is an industry-leading technology outsourcing support provider with expertise in the telecommunications industry. Operating for over 20 years, we specialize in…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Asia",
+      "hub_url": "https://dtp-global.github.io/jobs/l2-noc-network-engineer-527eaa50.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-l2-noc-network-engineer-anovia-1138412",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "dc3fd000-b88d-4511-8aa6-14b90b63d758",
+      "dedupe_key": "d35cd461c80545c3be7d9b9e",
+      "title": "Staff Product Designer, Design Systems",
+      "summary": "Luxury Presence — Luxury Presence is building the AI growth platform for real estate. Backed by Bessemer Venture Partners and other top investors, we're a Series C company that has hit $100M in annual recurring revenue…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/staff-product-designer-design-systems-d35cd461.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-product-designer-design-systems-luxury-presence-1138411",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "ad8d9117-7d85-4de0-9d48-6c7aed675175",
+      "dedupe_key": "4877a575d3fd148e48f884d1",
+      "title": "Senior Auditor, Certification Audit Forestry",
+      "summary": "SGS — Company Description SGS is the worldâs leading inspection, verification, testing and certification company. SGS is recognized as the global benchmark for quality and integrity. With more than 96,000 employees…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-auditor-certification-audit-forestry-4877a575.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-auditor-certification-audit-forestry-sgs-1138410",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "71c57f5d-830c-4167-a502-e5bc3a516f07",
+      "dedupe_key": "93e5d2feba0722b6b48bfc67",
+      "title": "Consultant - Master Data Management",
+      "summary": "Veeva Systems — Headquarters: New Jersey - Princeton Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/consultant-master-data-management-93e5d2fe.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/veeva-systems-consultant-master-data-management",
+      "date_posted": "2026-12-02"
+    },
     {
       "id": "e8db2a9b-d089-4c6f-baac-4abd379a5389",
       "dedupe_key": "a273ab3f33c9b5534106d2f7",
@@ -264,72 +330,6 @@
       "location_or_type": "Asia",
       "hub_url": "https://dtp-global.github.io/jobs/senior-accountant-r14389-2b4cc73b.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-accountant-r14389-oportun-1138369",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "c0368a53-3d03-4452-b893-1cc5c7f1fd1f",
-      "dedupe_key": "3c93ce472c214cac367cf734",
-      "title": "Manager, SMB Regional Sales",
-      "summary": "GitLab — GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "EMEA",
-      "hub_url": "https://dtp-global.github.io/jobs/manager-smb-regional-sales-3c93ce47.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-smb-regional-sales-gitlab-1138368",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "aa4b0dec-76d8-424f-84c0-441ac014e9a1",
-      "dedupe_key": "12bb20414d82fcbd6150cc31",
-      "title": "Intermediate Backend Engineer",
-      "summary": "GitLab — GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Canada Only",
-      "hub_url": "https://dtp-global.github.io/jobs/intermediate-backend-engineer-12bb2041.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-intermediate-backend-engineer-gitlab-1138367",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "cf08f436-d423-49cc-80a3-863a735036e2",
-      "dedupe_key": "31318286998e426e74506a4e",
-      "title": "Senior District Manager",
-      "summary": "Snowflake — At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-district-manager-31318286.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-district-manager-snowflake-1138366",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "2f985ee7-91f9-4240-8831-aaef62628239",
-      "dedupe_key": "1c2e7b0e8cf28d7a9a17d645",
-      "title": "Pipeline - Account Executive, Commercial, Northwest France (Lille)",
-      "summary": "Everpure — Everpure (NYSE: P) has evolved from storage pioneer to data platform, closing fiscal 2026 with $3.7 billion in revenue, its first billion-dollar quarter, and accelerating growth into FY27. Our strategic…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/pipeline-account-executive-commercial-northwest-france-lille-1c2e7b0e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-pipeline-account-executive-commercial-northwest-france-lille-everpure-1138362",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "c8695ebb-e210-4139-8868-9d4a0a3efe2d",
-      "dedupe_key": "d5370fdcaeb47b0a77f07f86",
-      "title": "Japanese Multimedia Content Reviewer (Apps/Gaming)",
-      "summary": "Welo Data — As a trusted global transformation partner, Welocalize accelerates the global business journey by enabling brands and companies to reach, engage, and grow international audiences. Welocalize delivers…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/japanese-multimedia-content-reviewer-apps-gaming-d5370fdc.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-japanese-multimedia-content-reviewer-apps-gaming-welo-data-1138365",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "1d31fc24-f22d-4f9d-9f67-b6335193370a",
-      "dedupe_key": "60568ebe56647f7f9bb3cef1",
-      "title": "Staff Accountant",
-      "summary": "Voltus — About Voltus Voltus is the leading DER technology platform and virtual power plant operator, connecting distributed energy resources to electricity markets to deliver less expensive, more reliable, and more…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/staff-accountant-60568ebe.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-accountant-voltus-1138364",
       "date_posted": "2026-12-01"
     }
   ]

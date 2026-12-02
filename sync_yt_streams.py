@@ -10,13 +10,26 @@ if SUPABASE_URL.endswith("/rest/v1"):
 SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
 
 QUERIES = [
-    "football live stream",
+    "football live match",
     "premier league live",
     "champions league live",
 ]
 
+EXCLUDED_TERMS = (
+    "watch along",
+    "watchalong",
+    "reaction",
+    "podcast",
+    "ea fc",
+    "fc 25",
+    "fc 26",
+    "fifa",
+    "efootball",
+    "pes",
+)
 
-def search_live_video_ids(query: str, max_results: int = 5) -> list[str]:
+
+def search_live_video_ids(query: str, max_results: int = 8) -> list[str]:
     resp = requests.get(
         "https://www.googleapis.com/youtube/v3/search",
         params={
@@ -25,6 +38,10 @@ def search_live_video_ids(query: str, max_results: int = 5) -> list[str]:
             "q": query,
             "type": "video",
             "eventType": "live",
+            "videoCategoryId": "17",
+            "videoEmbeddable": "true",
+            "relevanceLanguage": "en",
+            "order": "viewCount",
             "maxResults": max_results,
         },
         timeout=15,
@@ -53,18 +70,26 @@ def get_embeddable_live_videos(video_ids: list[str]) -> list[dict]:
     for item in resp.json().get("items", []):
         snippet = item.get("snippet", {})
         status = item.get("status", {})
+        title = snippet.get("title", "Live Football Stream").strip()
+        title_lower = title.lower()
+
+        if any(term in title_lower for term in EXCLUDED_TERMS):
+            continue
+
         if snippet.get("liveBroadcastContent") == "live" and status.get("embeddable") is True:
+            is_fixture = " vs " in title_lower or " v " in title_lower
             results.append(
                 {
                     "id": f"yt-{item['id']}",
-                    "title": snippet.get("title", "Live Football Stream")[:120],
+                    "title": title[:120],
                     "competition": snippet.get("channelTitle", "YouTube Live")[:80],
                     "stream_type": "youtube",
                     "youtube_id": item["id"],
                     "is_live": True,
-                    "sort_order": 10,
+                    "sort_order": 5 if is_fixture else 10,
                 }
             )
+    results.sort(key=lambda r: r["sort_order"])
     return results
 
 
@@ -121,7 +146,7 @@ def upsert_live_streams(rows: list[dict]) -> None:
 def main() -> None:
     collected_ids: list[str] = []
     for q in QUERIES:
-        collected_ids.extend(search_live_video_ids(q, max_results=5))
+        collected_ids.extend(search_live_video_ids(q, max_results=8))
 
     live_rows = get_embeddable_live_videos(collected_ids)[:8]
     active_ids = {row["id"] for row in live_rows}

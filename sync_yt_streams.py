@@ -74,7 +74,9 @@ def deactivate_stale_yt_streams(active_ids: set[str]) -> None:
         headers=headers,
         timeout=15,
     )
-    resp.raise_for_status()
+    if not resp.ok:
+    raise RuntimeError(f"Supabase GET {resp.status_code}: {resp.text}")
+
     existing_ids = {row["id"] for row in resp.json() if row.get("id")}
     stale_ids = sorted(existing_ids - active_ids)
     for stale_id in stale_ids:

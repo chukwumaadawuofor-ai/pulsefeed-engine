@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-02T02:33:42Z",
+  "updated_at": "2026-12-02T05:26:13Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "1e7fea80-fc46-47bd-a7f7-b7a84b559953",
+      "dedupe_key": "cfab5ea79d07cd78a4e6cbfa",
+      "title": "Compliance Engineer",
+      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/compliance-engineer-cfab5ea7.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-compliance-engineer-trm-labs-1138380",
+      "date_posted": "2026-12-02"
+    },
     {
       "id": "ce947825-b647-48a7-86ad-b6ffa6f8185c",
       "dedupe_key": "89c07f5558892f0ef80e28fb",
@@ -58,6 +69,17 @@
       "date_posted": "2026-12-02"
     },
     {
+      "id": "61948bba-df31-4ff5-a330-4175741fd03a",
+      "dedupe_key": "3b47a826369b8cc41415e71b",
+      "title": "Senior BI Specialist (Sigma Computing) - R01574344",
+      "summary": "Brillio — About Brillio: Brillio is one of the fastest growing digital technology service providers and a partner of choice for many Fortune 1000 companies seeking to turn disruption into a competitive advantage through…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-bi-specialist-sigma-computing-r01574344-3b47a826.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-bi-specialist-sigma-computing-r01574344-brillio-1138370",
+      "date_posted": "2026-12-01"
+    },
+    {
       "id": "0d2ac87d-02e8-43c0-8370-419414aed975",
       "dedupe_key": "5f2bcfc41504f6bb4b77527e",
       "title": "Software Engineer in Test",
@@ -66,6 +88,17 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/software-engineer-in-test-5f2bcfc4.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-software-engineer-in-test-veeva-systems-1138373",
+      "date_posted": "2026-12-01"
+    },
+    {
+      "id": "45f79b8f-325d-4772-be6d-5120c2697095",
+      "dedupe_key": "fc78399c0fcb5431f2fceb73",
+      "title": "Manager, Customer Success - Innovation Practice",
+      "summary": "NielsenIQ — Headquarters: Chicago, IL, United States Company Description This is a remote role for US based candidates At NIQ, we deliver the most complete and clear understanding of consumer buying behavior that…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/manager-customer-success-innovation-practice-fc78399c.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/nielseniq-manager-customer-success-innovation-practice",
       "date_posted": "2026-12-01"
     },
     {
@@ -80,17 +113,6 @@
       "date_posted": "2026-12-01"
     },
     {
-      "id": "61948bba-df31-4ff5-a330-4175741fd03a",
-      "dedupe_key": "3b47a826369b8cc41415e71b",
-      "title": "Senior BI Specialist (Sigma Computing) - R01574344",
-      "summary": "Brillio — About Brillio: Brillio is one of the fastest growing digital technology service providers and a partner of choice for many Fortune 1000 companies seeking to turn disruption into a competitive advantage through…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-bi-specialist-sigma-computing-r01574344-3b47a826.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-bi-specialist-sigma-computing-r01574344-brillio-1138370",
-      "date_posted": "2026-12-01"
-    },
-    {
       "id": "c6d1c550-8fe1-4149-b607-02cb3a8941da",
       "dedupe_key": "4e2739740e400ff32080d40e",
       "title": "Senior Underwriting Consultant",
@@ -99,17 +121,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/senior-underwriting-consultant-4e273974.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-underwriting-consultant-protective-life-1138371",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "45f79b8f-325d-4772-be6d-5120c2697095",
-      "dedupe_key": "fc78399c0fcb5431f2fceb73",
-      "title": "Manager, Customer Success - Innovation Practice",
-      "summary": "NielsenIQ — Headquarters: Chicago, IL, United States Company Description This is a remote role for US based candidates At NIQ, we deliver the most complete and clear understanding of consumer buying behavior that…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/manager-customer-success-innovation-practice-fc78399c.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/nielseniq-manager-customer-success-innovation-practice",
       "date_posted": "2026-12-01"
     },
     {
@@ -319,17 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/gtm-lead-outbound-prospecting-822eedaf.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-gtm-lead-outbound-prospecting-elevenlabs-1138360",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "0b9d192a-28c3-4bce-b06d-6c0a4e07cd27",
-      "dedupe_key": "c934cdc1d87eb5713391e8ff",
-      "title": "Vice President, Technology and Product (Remote)",
-      "summary": "M3USA — Company Description About M3: A Japanese global leader in the provision of ground-breaking and innovative technological and research solutions to the healthcare industry. The M3 Group operates in the US, Asia…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/vice-president-technology-and-product-remote-c934cdc1.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-vice-president-technology-and-product-remote-m3usa-1138359",
       "date_posted": "2026-12-01"
     }
   ]

@@ -9,11 +9,28 @@ if SUPABASE_URL.endswith("/rest/v1"):
 
 SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
 
-QUERIES = [
-    "football live match",
+MAX_STREAMS = 2
+
+EUROPEAN_QUERIES = [
     "premier league live",
     "champions league live",
+    "la liga serie a bundesliga live",
 ]
+
+EUROPEAN_KEYWORDS = (
+    "premier league",
+    "champions league",
+    "europa league",
+    "conference league",
+    "la liga",
+    "serie a",
+    "bundesliga",
+    "ligue 1",
+    "uefa",
+    "fa cup",
+    "carabao cup",
+    "efl",
+)
 
 EXCLUDED_TERMS = (
     "watch along",
@@ -26,10 +43,27 @@ EXCLUDED_TERMS = (
     "fifa",
     "efootball",
     "pes",
+    "cricket",
+    "t10",
+    "ipl",
+    "kabaddi",
+    "clicnscores",
+    "standings",
+    "score updates",
+    "real-time updates",
+    "live score",
+    "[live score]",
+    "afc",
+    "viettel",
+    "persib",
+    "karanjia",
+    "ranchi",
+    "ratu",
+    "tournament",
 )
 
 
-def search_live_video_ids(query: str, max_results: int = 8) -> list[str]:
+def search_live_video_ids(query: str, max_results: int = 6) -> list[str]:
     resp = requests.get(
         "https://www.googleapis.com/youtube/v3/search",
         params={
@@ -70,23 +104,25 @@ def get_embeddable_live_videos(video_ids: list[str]) -> list[dict]:
     for item in resp.json().get("items", []):
         snippet = item.get("snippet", {})
         status = item.get("status", {})
-        title = snippet.get("title", "Live Football Stream").strip()
+        title = snippet.get("title", "European Football Live").strip()
         title_lower = title.lower()
 
         if any(term in title_lower for term in EXCLUDED_TERMS):
             continue
 
         if snippet.get("liveBroadcastContent") == "live" and status.get("embeddable") is True:
+            is_euro = any(kw in title_lower for kw in EUROPEAN_KEYWORDS)
             is_fixture = " vs " in title_lower or " v " in title_lower
+            score = (0 if is_euro else 5) + (0 if is_fixture else 2)
             results.append(
                 {
                     "id": f"yt-{item['id']}",
                     "title": title[:120],
-                    "competition": snippet.get("channelTitle", "YouTube Live")[:80],
+                    "competition": snippet.get("channelTitle", "European Football")[:80],
                     "stream_type": "youtube",
                     "youtube_id": item["id"],
                     "is_live": True,
-                    "sort_order": 5 if is_fixture else 10,
+                    "sort_order": score,
                 }
             )
     results.sort(key=lambda r: r["sort_order"])
@@ -145,14 +181,14 @@ def upsert_live_streams(rows: list[dict]) -> None:
 
 def main() -> None:
     collected_ids: list[str] = []
-    for q in QUERIES:
-        collected_ids.extend(search_live_video_ids(q, max_results=8))
+    for q in EUROPEAN_QUERIES:
+        collected_ids.extend(search_live_video_ids(q, max_results=6))
 
-    live_rows = get_embeddable_live_videos(collected_ids)[:8]
+    live_rows = get_embeddable_live_videos(collected_ids)[:MAX_STREAMS]
     active_ids = {row["id"] for row in live_rows}
     deactivate_stale_yt_streams(active_ids)
     upsert_live_streams(live_rows)
-    print(f"Synced {len(live_rows)} embeddable live YouTube streams.")
+    print(f"Synced {len(live_rows)} European live YouTube streams.")
 
 
 if __name__ == "__main__":

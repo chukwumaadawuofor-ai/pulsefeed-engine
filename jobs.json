@@ -1,7 +1,29 @@
 {
-  "updated_at": "2026-12-02T05:26:13Z",
+  "updated_at": "2026-12-02T08:47:34Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "d65938c6-d73f-451e-a4dc-6faeb31bd48e",
+      "dedupe_key": "520544644ce23d879c34b94e",
+      "title": "Staff Data Scientist - Core Revenue Retention",
+      "summary": "HighLevel — About HighLevel: HighLevel is an AI-powered business operating system that gives agencies, entrepreneurs and SMBs the infrastructure to build, automate and scale. Today, HighLevel supports SMBs across 150+…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/staff-data-scientist-core-revenue-retention-52054464.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-data-scientist-core-revenue-retention-highlevel-1138381",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "a115ffb7-8d96-45ef-8620-f6e1d762c3df",
+      "dedupe_key": "327b57ee96f2b61c272fb2b0",
+      "title": "Customer Success Account Manager - Digital",
+      "summary": "Samsara — Headquarters: Remote - US Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-account-manager-digital-327b57ee.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-customer-success-account-manager-digital",
+      "date_posted": "2026-12-02"
+    },
     {
       "id": "1e7fea80-fc46-47bd-a7f7-b7a84b559953",
       "dedupe_key": "cfab5ea79d07cd78a4e6cbfa",
@@ -308,28 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/cyber-security-manager-governance-risk-and-compliance-4010a90f.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-cyber-security-manager-governance-risk-and-compliance-fortune-brands-1138358",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "061f5e5b-cf1d-4e53-b2d7-7c9b8f180569",
-      "dedupe_key": "d9aa5a9adf7465e9bc1e7f5f",
-      "title": "Regional Director of Clinical Operations (West Coast) - Remote",
-      "summary": "M3USA — Company Description M3 Wake Research, an M3USA Company, is an integrated network of premier investigational sites meeting the clinical research needs of global biopharmaceutical, biotechnology, medical device…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/regional-director-of-clinical-operations-west-coast-remote-d9aa5a9a.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-regional-director-of-clinical-operations-west-coast-remote-m3usa-1138356",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "27d27ce6-7456-4cac-8e4d-33967ba0526a",
-      "dedupe_key": "822eedafe082ea224d9ec105",
-      "title": "GTM Lead - Outbound & Prospecting",
-      "summary": "ElevenLabs — About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the first human-like AI voice model. Today, we serve millions…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/gtm-lead-outbound-prospecting-822eedaf.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-gtm-lead-outbound-prospecting-elevenlabs-1138360",
       "date_posted": "2026-12-01"
     }
   ]

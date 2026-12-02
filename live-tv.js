@@ -2,9 +2,10 @@
   const SUPABASE_URL = "https://pzaavnfswisvosgdfbgl.supabase.co";
   const SUPABASE_KEY = "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp";
 
-  let cachedStreams = [];
+  let streamsList = [];
+  let isHiddenByUser = false;
 
-  function getOrCreateModal() {
+  function ensurePlayerModal() {
     let modal = document.getElementById("dtpWatchLiveModal");
     if (modal) return modal;
 
@@ -39,16 +40,14 @@
     `;
 
     document.body.appendChild(modal);
-
-    modal.querySelector("#dtpWatchClose").addEventListener("click", closeModal);
+    modal.querySelector("#dtpWatchClose").addEventListener("click", closePlayer);
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
+      if (e.target === modal) closePlayer();
     });
-
     return modal;
   }
 
-  function closeModal() {
+  function closePlayer() {
     const modal = document.getElementById("dtpWatchLiveModal");
     if (!modal) return;
     const stage = modal.querySelector("#dtpWatchStage");
@@ -56,7 +55,7 @@
     modal.style.display = "none";
   }
 
-  function resolveYouTubeId(stream) {
+  function getYouTubeId(stream) {
     if (!stream) return "";
     if (typeof stream.youtube_id === "string" && stream.youtube_id.trim()) {
       return stream.youtube_id.trim();
@@ -67,8 +66,8 @@
     return "";
   }
 
-  function launchPlayer(stream) {
-    const modal = getOrCreateModal();
+  function openPlayer(stream) {
+    const modal = ensurePlayerModal();
     const titleEl = modal.querySelector("#dtpWatchTitle");
     const subEl = modal.querySelector("#dtpWatchSub");
     const stageEl = modal.querySelector("#dtpWatchStage");
@@ -77,7 +76,7 @@
 
     const title = (stream?.title || "Live Football Stream").trim();
     const competition = (stream?.competition || "Live Broadcast").trim();
-    const ytId = resolveYouTubeId(stream);
+    const ytId = getYouTubeId(stream);
     const watchUrl =
       (stream?.external_url && stream.external_url.trim()) ||
       (ytId
@@ -89,7 +88,7 @@
     extEl.href = watchUrl;
 
     if (ytId) {
-      noteEl.textContent = "If video shows 'Unavailable' or 'Watch on YouTube', tap link on right.";
+      noteEl.textContent = "If stream says unavailable in embed, tap link on right.";
       stageEl.innerHTML = `
         <iframe
           src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&playsinline=1&rel=0"
@@ -100,11 +99,11 @@
         ></iframe>
       `;
     } else {
-      noteEl.textContent = "Opening external stream link";
+      noteEl.textContent = "External stream link";
       stageEl.innerHTML = `
         <div style="padding:18px;text-align:center;color:#e2e8f0;font-size:13px;">
-          <p style="margin:0 0 12px;">No direct embed ID found for this fixture.</p>
-          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 15px;background:#22c55e;color:#052e16;border-radius:8px;font-weight:700;text-decoration:none;">Open Live Stream ↗</a>
+          <p style="margin:0 0 12px;">Open stream directly on YouTube.</p>
+          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 15px;background:#22c55e;color:#052e16;border-radius:8px;font-weight:700;text-decoration:none;">Watch on YouTube ↗</a>
         </div>
       `;
     }
@@ -112,8 +111,123 @@
     modal.style.display = "flex";
   }
 
-  async function loadStreams() {
-    if (cachedStreams.length > 0) return cachedStreams;
+  function findInsertionAnchor() {
+    const explicit =
+      document.getElementById("live-tv-hub") ||
+      document.getElementById("dtpLiveTvHub") ||
+      document.querySelector("[data-live-tv-hub]");
+    if (explicit) return { parent: explicit.parentNode, before: explicit, replace: explicit };
+
+    const allEls = Array.from(document.querySelectorAll("section, div, article"));
+    const matchCenter = allEls.find((el) =>
+      (el.textContent || "").toUpperCase().includes("MATCH CENTER")
+    );
+    if (matchCenter && matchCenter.parentElement) {
+      return { parent: matchCenter.parentElement, before: matchCenter, replace: null };
+    }
+
+    const mainFeed = document.querySelector("main") || document.body;
+    return { parent: mainFeed, before: mainFeed.firstChild, replace: null };
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderTvHub() {
+    if (isHiddenByUser) return;
+
+    const anchor = findInsertionAnchor();
+    if (!anchor || !anchor.parent) return;
+
+    if (anchor.replace) {
+      anchor.replace.remove();
+    }
+
+    let hub = document.getElementById("dtpLiveTvHub");
+    if (!hub) {
+      hub = document.createElement("section");
+      hub.id = "dtpLiveTvHub";
+      anchor.parent.insertBefore(hub, anchor.before || null);
+    }
+
+    hub.style.cssText = [
+      "margin:12px 0",
+      "padding:14px",
+      "border-radius:16px",
+      "background:#0f1722",
+      "border:1px solid rgba(34,197,94,0.35)",
+      "border-left:4px solid #22c55e",
+      "color:#f8fafc",
+    ].join(";");
+
+    const cardsHtml = streamsList
+      .map((stream, idx) => {
+        const title = escapeHtml(stream.title || "Live Football Stream");
+        const comp = escapeHtml((stream.competition || "LIVE STREAM").toUpperCase());
+        const ytId = escapeHtml(getYouTubeId(stream));
+        const streamId = escapeHtml(stream.id || `stream-${idx}`);
+        return `
+          <div style="margin-top:10px;padding:12px;border-radius:12px;background:#16202e;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.04em;color:#94a3b8;text-transform:uppercase;">${comp}</div>
+            <div style="margin-top:4px;font-size:14px;font-weight:700;line-height:1.35;color:#f8fafc;">${title}</div>
+            <button
+              type="button"
+              data-dtp-watch-idx="${idx}"
+              data-stream-id="${streamId}"
+              data-youtube-id="${ytId}"
+              style="margin-top:10px;width:100%;padding:10px 14px;border:none;border-radius:10px;background:#22c55e;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;"
+            >
+              <span>⚡ Watch Fixture Live</span>
+            </button>
+          </div>
+        `;
+      })
+      .join("");
+
+    hub.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+          <span style="font-size:15px;font-weight:800;line-height:1.25;">Live Football TV &amp; Watch Hub</span>
+        </div>
+        <button
+          id="dtpHideTvHubBtn"
+          type="button"
+          style="padding:5px 11px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:#1e293b;color:#e2e8f0;font-size:12px;font-weight:600;cursor:pointer;"
+        >Hide</button>
+      </div>
+      ${
+        cardsHtml ||
+        `<div style="margin-top:10px;padding:12px;border-radius:12px;background:#16202e;font-size:13px;color:#cbd5e1;">
+          Loading live football streams...
+        </div>`
+      }
+    `;
+
+    const hideBtn = hub.querySelector("#dtpHideTvHubBtn");
+    if (hideBtn) {
+      hideBtn.onclick = () => {
+        isHiddenByUser = true;
+        hub.remove();
+      };
+    }
+
+    hub.querySelectorAll("[data-dtp-watch-idx]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = Number(btn.getAttribute("data-dtp-watch-idx"));
+        openPlayer(streamsList[idx] || { title: "Live Football Stream", youtube_id: btn.getAttribute("data-youtube-id") });
+      };
+    });
+  }
+
+  async function fetchLiveStreams() {
     try {
       const res = await fetch(
         `${SUPABASE_URL}/rest/v1/live_streams?is_live=eq.true&order=sort_order.asc`,
@@ -125,68 +239,35 @@
         }
       );
       if (res.ok) {
-        const rows = await res.json();
-        if (Array.isArray(rows)) cachedStreams = rows;
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          streamsList = data;
+        }
       }
-    } catch (_) {}
-    return cachedStreams;
+    } catch (_) {
+      // Keep existing list on temporary network failure
+    }
+    renderTvHub();
   }
 
-  document.addEventListener(
-    "click",
-    async (event) => {
-      const trigger = event.target.closest("button, a, [role='button']");
-      if (!trigger) return;
+  function init() {
+    renderTvHub();
+    fetchLiveStreams();
+  }
 
-      const text = (trigger.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
-      if (!text.includes("watch fixture live")) return;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 
-      event.preventDefault();
-      event.stopPropagation();
-      if (typeof event.stopImmediatePropagation === "function") {
-        event.stopImmediatePropagation();
-      }
+  const observer = new MutationObserver(() => {
+    if (!isHiddenByUser && !document.getElementById("dtpLiveTvHub")) {
+      renderTvHub();
+    }
+  });
 
-      const container = trigger.closest(
-        "[data-stream-id], [data-youtube-id], .live-stream-item, .stream-card, .tv-item, li, article, div"
-      );
-      const streamId =
-        trigger.getAttribute("data-stream-id") ||
-        container?.getAttribute("data-stream-id") ||
-        "";
-      const ytAttr =
-        trigger.getAttribute("data-youtube-id") ||
-        container?.getAttribute("data-youtube-id") ||
-        "";
-
-      const candidateTitle =
-        trigger.getAttribute("data-title") ||
-        container?.querySelector("h1, h2, h3, h4, .title, .stream-title, strong, b")?.textContent?.trim() ||
-        "";
-
-      const streams = await loadStreams();
-      const found = streams.find(
-        (s) =>
-          (streamId && String(s.id) === String(streamId)) ||
-          (ytAttr && resolveYouTubeId(s) === ytAttr) ||
-          (candidateTitle &&
-            typeof s.title === "string" &&
-            s.title.toLowerCase().includes(candidateTitle.toLowerCase().slice(0, 24)))
-      );
-
-      launchPlayer(
-        found || {
-          id: streamId,
-          title: candidateTitle || "Live Football Stream",
-          youtube_id: ytAttr,
-        }
-      );
-    },
-    true
-  );
-
-  window.DTPWatchLive = {
-    open: launchPlayer,
-    close: closeModal,
-  };
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
 })();

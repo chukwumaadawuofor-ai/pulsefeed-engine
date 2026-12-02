@@ -22,6 +22,9 @@
   ];
 
   const BLOCKED_WORDS = [
+    "adivasi",
+    "ngtc",
+    "nashik",
     "lumbini",
     "cricket",
     "t10",
@@ -69,7 +72,7 @@
           <div style="min-width:0;">
             <div style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#f87171;">
               <span style="width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
-              <span>DTP Network • Live Broadcast</span>
+              <span>DTP Network • Direct Match Stream</span>
             </div>
             <div id="dtpWatchTitle" style="font-size:14px;font-weight:700;line-height:1.35;margin-top:4px;word-break:break-word;">European Live Fixture</div>
             <div id="dtpWatchSub" style="font-size:12px;color:#94a3b8;margin-top:2px;">European Leagues</div>
@@ -78,7 +81,7 @@
         </div>
         <div id="dtpWatchStage" style="position:relative;width:100%;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;"></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#090d16;border-top:1px solid rgba(148,163,184,0.12);font-size:12px;color:#cbd5e1;">
-          <span id="dtpWatchNote">European football stream</span>
+          <span id="dtpWatchNote">Direct match player</span>
           <a id="dtpWatchExternal" href="#" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Watch on YouTube ↗</a>
         </div>
       </div>

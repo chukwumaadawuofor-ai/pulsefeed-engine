@@ -67,6 +67,11 @@ def deactivate_stale_yt_streams(active_ids: set[str]) -> None:
         "apikey": SUPABASE_SERVICE_KEY,
         "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
         "Content-Type": "application/json",
+        def deactivate_stale_yt_streams(active_ids: set[str]) -> None:
+    headers = {
+        "apikey": SUPABASE_SERVICE_KEY,
+        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
+        "Content-Type": "application/json",
         "Prefer": "return=minimal",
     }
     resp = requests.get(
@@ -75,14 +80,19 @@ def deactivate_stale_yt_streams(active_ids: set[str]) -> None:
         timeout=15,
     )
     if not resp.ok:
-    raise RuntimeError(f"Supabase GET {resp.status_code}: {resp.text}")
-
+        raise RuntimeError(f"Supabase GET {resp.status_code}: {resp.text}")
     existing_ids = {row["id"] for row in resp.json() if row.get("id")}
     stale_ids = sorted(existing_ids - active_ids)
     for stale_id in stale_ids:
         patch_resp = requests.patch(
             f"{SUPABASE_URL}/rest/v1/live_streams?id=eq.{stale_id}",
             headers=headers,
+            json={"is_live": False},
+            timeout=15,
+        )
+        if not patch_resp.ok:
+            raise RuntimeError(f"Supabase PATCH {patch_resp.status_code}: {patch_resp.text}")
+
             json={"is_live": False},
             timeout=15,
         )

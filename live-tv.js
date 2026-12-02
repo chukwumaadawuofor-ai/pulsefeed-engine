@@ -62,6 +62,13 @@
     "clicnscores",
     "live score",
     "[live score]",
+    "scores 24/7",
+    "stats & tables",
+    "stats",
+    "tables",
+    "table",
+    "group ",
+    "bekazzone",
     "u18",
     "u19",
     "u21",
@@ -108,13 +115,13 @@
         target.requestFullscreen().catch(() => {});
       }
     } else {
-      modal.style.padding = "14px";
-      modal.style.background = "rgba(4,7,13,0.88)";
+      modal.style.padding = "10px";
+      modal.style.background = "rgba(4,7,13,0.9)";
       box.style.width = "100%";
       box.style.height = "auto";
       box.style.maxWidth = "560px";
       box.style.borderRadius = "12px";
-      box.style.border = "1px solid rgba(148,163,184,0.22)";
+      box.style.border = "1px solid rgba(148,163,184,0.2)";
       box.style.display = "block";
       box.style.flexDirection = "";
       if (header) header.style.display = "flex";
@@ -143,31 +150,29 @@
       "display:none",
       "align-items:center",
       "justify-content:center",
-      "background:rgba(4,7,13,0.88)",
+      "background:rgba(4,7,13,0.9)",
       "backdrop-filter:blur(4px)",
-      "padding:14px",
+      "padding:10px",
     ].join(";");
 
     modal.innerHTML = `
-      <div id="dtpWatchBox" style="width:100%;max-width:560px;background:#0d131f;color:#f8fafc;border:1px solid rgba(148,163,184,0.22);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.75);">
-        <div id="dtpWatchHeader" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 14px;background:#131c2e;border-bottom:1px solid rgba(148,163,184,0.16);">
-          <div style="min-width:0;">
-            <div style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#f87171;">
-              <span style="width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
-              <span>DTP Network • Rotate for Fullscreen</span>
+      <div id="dtpWatchBox" style="width:100%;max-width:560px;background:#0d131f;color:#f8fafc;border:1px solid rgba(148,163,184,0.2);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.8);">
+        <div id="dtpWatchHeader" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#131c2e;border-bottom:1px solid rgba(148,163,184,0.14);">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;flex-shrink:0;"></span>
+              <span id="dtpWatchTitle" style="font-size:13px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Major Football Live</span>
             </div>
-            <div id="dtpWatchTitle" style="font-size:14px;font-weight:700;line-height:1.35;margin-top:3px;word-break:break-word;">Major Football Live</div>
-            <div id="dtpWatchSub" style="font-size:11px;color:#94a3b8;margin-top:2px;">European Leagues</div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <button id="dtpWatchFullBtn" type="button" style="background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">Full</button>
-            <button id="dtpWatchClose" type="button" aria-label="Close" style="background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,0.22);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;">✕</button>
+            <button id="dtpWatchFullBtn" type="button" style="background:#1d4ed8;color:#fff;border:none;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;">Full</button>
+            <button id="dtpWatchClose" type="button" aria-label="Close" style="background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,0.22);border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;">✕</button>
           </div>
         </div>
         <div id="dtpWatchStage" style="position:relative;width:100%;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;"></div>
-        <div id="dtpWatchFooter" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:#090d16;border-top:1px solid rgba(148,163,184,0.12);font-size:11px;color:#cbd5e1;">
-          <span id="dtpWatchNote">Rotate phone for full screen</span>
-          <a id="dtpWatchExternal" href="#" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Watch on YouTube ↗</a>
+        <div id="dtpWatchFooter" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#090d16;border-top:1px solid rgba(148,163,184,0.12);font-size:11px;color:#94a3b8;">
+          <span id="dtpWatchSub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Rotate for full screen</span>
+          <a id="dtpWatchExternal" href="#" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;">YouTube ↗</a>
         </div>
       </div>
     `;
@@ -229,7 +234,6 @@
     const titleEl = modal.querySelector("#dtpWatchTitle");
     const subEl = modal.querySelector("#dtpWatchSub");
     const stageEl = modal.querySelector("#dtpWatchStage");
-    const noteEl = modal.querySelector("#dtpWatchNote");
     const extEl = modal.querySelector("#dtpWatchExternal");
 
     const title = (stream?.title || "Major Football Live").trim();
@@ -240,11 +244,10 @@
       : `https://www.youtube.com/results?search_query=${encodeURIComponent(title + " live")}`;
 
     titleEl.textContent = title;
-    subEl.textContent = competition;
+    subEl.textContent = `${competition} • Rotate for full screen`;
     extEl.href = ytWatchUrl;
 
     if (ytId) {
-      noteEl.textContent = "Rotate phone for full screen or tap Watch on YouTube ↗";
       stageEl.innerHTML = `
         <iframe
           src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&playsinline=1&rel=0"
@@ -256,7 +259,6 @@
         ></iframe>
       `;
     } else {
-      noteEl.textContent = "Open on YouTube";
       stageEl.innerHTML = `
         <div style="padding:18px;text-align:center;color:#e2e8f0;font-size:13px;">
           <p style="margin:0 0 12px;">Open stream directly on YouTube.</p>

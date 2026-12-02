@@ -2,7 +2,11 @@ import os
 import requests
 
 YOUTUBE_API_KEY = os.environ["YOUTUBE_API_KEY"]
+
 SUPABASE_URL = os.environ["SUPABASE_URL"].rstrip("/")
+if SUPABASE_URL.endswith("/rest/v1"):
+    SUPABASE_URL = SUPABASE_URL[: -len("/rest/v1")]
+
 SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
 
 QUERIES = [
@@ -72,13 +76,17 @@ def deactivate_stale_yt_streams(active_ids: set[str]) -> None:
         "Prefer": "return=minimal",
     }
     resp = requests.get(
-        f"{SUPABASE_URL}/rest/v1/live_streams?id=like.yt-*&is_live=eq.true&select=id",
+        f"{SUPABASE_URL}/rest/v1/live_streams?is_live=eq.true&select=id",
         headers=headers,
         timeout=15,
     )
     if not resp.ok:
         raise RuntimeError(f"Supabase GET {resp.status_code}: {resp.text}")
-    existing_ids = {row["id"] for row in resp.json() if row.get("id")}
+    existing_ids = {
+        row["id"]
+        for row in resp.json()
+        if isinstance(row.get("id"), str) and row["id"].startswith("yt-")
+    }
     stale_ids = sorted(existing_ids - active_ids)
     for stale_id in stale_ids:
         patch_resp = requests.patch(

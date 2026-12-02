@@ -1,7 +1,51 @@
 {
-  "updated_at": "2026-12-02T08:47:34Z",
+  "updated_at": "2026-12-02T11:30:39Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "8b4ec541-6173-44c2-8488-ce08793f7968",
+      "dedupe_key": "35a00c096f995c80d7c53bf9",
+      "title": "Market Specialist",
+      "summary": "Quinto — To apply for this position, please complete our online application form: Quinto Capital is an international company focused on digital assets, financial markets, market research, and data-driven trading…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/market-specialist-35a00c09.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-market-specialist-quinto-1138383",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "7a193a5a-c3aa-48e7-bbca-800c81344200",
+      "dedupe_key": "2d98bee4e6aeaa2d16fc4b8c",
+      "title": "Senior Customer Success Manager",
+      "summary": "Abnormal — About the Role As a Senior Customer Success Manager, you will independently manage strategic customer relationships and ensure long-term value realization across a portfolio of mid-market and enterprise…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-2d98bee4.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-customer-success-manager-abnormal-1138382",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "7e4bd70c-de03-43c2-933c-0909f4fac4a8",
+      "dedupe_key": "1852d290e49ff9c71649fe40",
+      "title": "Data Engineer II, Credit Reporting",
+      "summary": "Sezzle — Headquarters: Turkey URL: The salary range for this role is $2,800 - $4,500 per month (Gross in USD) About Sezzle: With a mission to financially empower the next generation, Sezzle is revolutionizing the…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/data-engineer-ii-credit-reporting-1852d290.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/sezzle-data-engineer-ii-credit-reporting",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "466058d3-7342-4ad1-bfa9-ade8cc0f5a20",
+      "dedupe_key": "09c9ec9de9d48c72277d0975",
+      "title": "German Speaking Customer Agent For Booking.com - Work Remote In Greece",
+      "summary": "Mercier Consultancy Group — Headquarters: Berlin, Germany URL: Looking for a hassle-free hiring process? We've got you covered — from application to contract signing in just 48 hours! German Speaking Customer Agent For…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/german-speaking-customer-agent-for-booking-com-work-remote-in-gre-09c9ec9d.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/mercier-consultancy-group-german-speaking-customer-agent-for-booking-com-work-remote-in-greece",
+      "date_posted": "2026-12-02"
+    },
     {
       "id": "d65938c6-d73f-451e-a4dc-6faeb31bd48e",
       "dedupe_key": "520544644ce23d879c34b94e",
@@ -58,6 +102,17 @@
       "date_posted": "2026-12-02"
     },
     {
+      "id": "7cbf20d2-2502-434d-b87b-367542f2228c",
+      "dedupe_key": "2a6977d97589e923a87ed30a",
+      "title": "Platform Operations Engineer",
+      "summary": "Anovia — Headquarters: India Anovia (formerly Innovatia Technical Services) is an industry-leading technology outsourcing support provider with expertise in the telecommunications industry. Operating for over 20 years…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/platform-operations-engineer-2a6977d9.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/anovia-platform-operations-engineer",
+      "date_posted": "2026-12-02"
+    },
+    {
       "id": "093d19a9-7363-43a0-965c-3267c804a66b",
       "dedupe_key": "82074aa11be09c2448f2bb15",
       "title": "Public Sector Partnerships - Australia",
@@ -77,17 +132,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-907c8ef8.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-customer-success-manager-ping-identity-1138375",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "7cbf20d2-2502-434d-b87b-367542f2228c",
-      "dedupe_key": "2a6977d97589e923a87ed30a",
-      "title": "Platform Operations Engineer",
-      "summary": "Anovia — Headquarters: India Anovia (formerly Innovatia Technical Services) is an industry-leading technology outsourcing support provider with expertise in the telecommunications industry. Operating for over 20 years…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/platform-operations-engineer-2a6977d9.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/anovia-platform-operations-engineer",
       "date_posted": "2026-12-02"
     },
     {
@@ -286,50 +330,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/adjunct-instructor-multiple-disciplines-c5c0790d.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/university-of-the-people-adjunct-instructor-multiple-disciplines",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "6fd764d5-28f6-41fa-af7c-b6e4381bed4f",
-      "dedupe_key": "f2d23a3c8c08d8088c9ea570",
-      "title": "Assistant Editor",
-      "summary": "Changing Lives Productions LLC — Headquarters: India URL: ABOUT CHANGING LIVES PRODUCTIONS: Changing Lives Productions is the in-house video production company of Dhar Mann Studios, the #1 creator of scripted positive…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/assistant-editor-f2d23a3c.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/changing-lives-productions-llc-assistant-editor",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "26680f38-f4c1-4f1d-85a6-f2653fcd6904",
-      "dedupe_key": "a7b6bab92bdc82912df2eb70",
-      "title": "Part-Time Data Entry Specialist",
-      "summary": "APADCode — Headquarters: Bangalore, Karnataka, India URL: About APADCode APADCode is a technology and business solutions company providing software development, data management, and operational support services to…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/part-time-data-entry-specialist-a7b6bab9.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/apadcode-part-time-data-entry-specialist",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "1ec827f1-c5e1-4df2-a078-2ccfafe3a60c",
-      "dedupe_key": "f8920ea7f20ce72f7ad11244",
-      "title": "Architectural Design Coordinator - EV Construction",
-      "summary": "Turner & Townsend — Company Description Turner & Townsend is a global professional services company with over 22,000 people in more than 60 countries. Working with our clients across real estate, infrastructure, energy…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/architectural-design-coordinator-ev-construction-f8920ea7.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-architectural-design-coordinator-ev-construction-turner-townsend-1138357",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "d41fb661-380d-41a7-a9ed-c8d579f9dcf9",
-      "dedupe_key": "4010a90ff8e5b1fe2006075a",
-      "title": "Cyber Security Manager (Governance, Risk and Compliance)",
-      "summary": "Fortune Brands — Company Description Fortune Brands Innovations (NYSE: FBIN) is an industry-leading home, security and digital products company with a portfolio of trusted brands, including Moen, House of Rohl…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/cyber-security-manager-governance-risk-and-compliance-4010a90f.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-cyber-security-manager-governance-risk-and-compliance-fortune-brands-1138358",
       "date_posted": "2026-12-01"
     }
   ]

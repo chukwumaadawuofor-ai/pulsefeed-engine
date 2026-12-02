@@ -1400,6 +1400,8 @@
 
       if (isStandalone) return;
 
+      if (guideBox) guideBox.style.display = "none";
+
       const params = new URLSearchParams(window.location.search);
       const forceInstallView = params.get("install") === "1" || params.get("download") === "1";
 
@@ -1412,7 +1414,7 @@
       } else {
         setTimeout(() => {
           if (!isStandalone) showBanner();
-        }, 1200);
+        }, 1000);
       }
 
       window.addEventListener("beforeinstallprompt", (event) => {

@@ -1,7 +1,40 @@
 {
-  "updated_at": "2026-12-02T14:33:39Z",
+  "updated_at": "2026-12-02T17:16:59Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "e8db2a9b-d089-4c6f-baac-4abd379a5389",
+      "dedupe_key": "a273ab3f33c9b5534106d2f7",
+      "title": "Senior Recruiter, Product",
+      "summary": "GitLab — GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-recruiter-product-a273ab3f.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-recruiter-product-gitlab-1138409",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "229c7f00-233a-4945-977e-55215ec31c1b",
+      "dedupe_key": "159a0b2356a16e1a0fda2e70",
+      "title": "Manager of Solutions Architecture",
+      "summary": "Semgrep — About Semgrep Semgrep, the leader in code security for builders, empowers invention without friction. Teams catch, flag, and fix real issues before they ship, powered by security that learns as they build…",
+      "source_name": "RemoteOK",
+      "location_or_type": "San Francisco",
+      "hub_url": "https://dtp-global.github.io/jobs/manager-of-solutions-architecture-159a0b23.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-of-solutions-architecture-semgrep-1138408",
+      "date_posted": "2026-12-02"
+    },
+    {
+      "id": "7f6cbab7-5ca0-44c5-88d1-1d583323beb4",
+      "dedupe_key": "ab7f600c7673d417a8fd303b",
+      "title": "Staff Software Engineer, Ecosystem",
+      "summary": "Boulevard — Headquarters: United States URL: Who is Boulevard? Boulevard provides the first and only client experience platform for appointment-based, self-care businesses. We empower our customers to give their clients…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/staff-software-engineer-ecosystem-ab7f600c.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/boulevard-staff-software-engineer-ecosystem",
+      "date_posted": "2026-12-02"
+    },
     {
       "id": "b1cec4f5-030e-4a60-a030-f95445688bf3",
       "dedupe_key": "ba4955a42bbcea30b9a5e23d",
@@ -297,39 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/staff-accountant-60568ebe.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-accountant-voltus-1138364",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "3ab26245-d15c-4262-918a-c6ef73c2e5ce",
-      "dedupe_key": "6d4246ff6a52985bcf2dff9a",
-      "title": "International Audio/Video Remote Mandarin/Cantonese Interpreter",
-      "summary": "LSAWeb — Overview : As an audio/video interpreter for Mandarin and Cantoneseâ¯in LSAâs network of Independently Contracted Interpreters, you are responsible for handling audio and video calls on demand and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/international-audio-video-remote-mandarin-cantonese-interpreter-6d4246ff.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-international-audio-video-remote-mandarin-cantonese-interpreter-lsaweb-1138363",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "44122159-b170-4e84-82a0-46a17faf68c2",
-      "dedupe_key": "2b9d7dca839fadf219d872a1",
-      "title": "Senior Data Engineer, Credit Reporting",
-      "summary": "Sezzle — Headquarters: Turkey URL: The salary range for this role is $4,500 - $6,000 per month (Gross in USD) About Sezzle: With a mission to financially empower the next generation, Sezzle is revolutionizing the…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-data-engineer-credit-reporting-2b9d7dca.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/sezzle-senior-data-engineer-credit-reporting",
-      "date_posted": "2026-12-01"
-    },
-    {
-      "id": "23e04858-9630-4abb-88ec-2b08f647ce47",
-      "dedupe_key": "156fb9b76f9e1a19a733794d",
-      "title": "Mid-Market Account Manager (German Speaking)",
-      "summary": "Vonage — Join Vonage and help us innovate cloud communications for businesses worldwide! Vonage Communications APIs As an emerging leader in the $10B+ communications API market, we empower global brands to connect…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/mid-market-account-manager-german-speaking-156fb9b7.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-mid-market-account-manager-german-speaking-vonage-1138361",
       "date_posted": "2026-12-01"
     }
   ]

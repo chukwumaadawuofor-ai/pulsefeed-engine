@@ -1087,7 +1087,7 @@
       </div>
     </section>
 
-    <!-- Shareable Direct-Install App Card (?install=1) -->
+    <!-- Shareable One-Click Install App Card (?install=1) -->
     <section id="pwaInstallBanner" class="pwa-install-banner" aria-label="Install DTP Global App">
       <div class="pwa-install-top">
         <img
@@ -1383,7 +1383,7 @@
       return subscription;
     }
 
-    /* Shareable Direct-Install App Card (?install=1) */
+    /* One-Click Direct-Install App Card (?install=1) */
     (function initPwaInstallCard() {
       let deferredInstallEvent = null;
       const banner = document.getElementById("pwaInstallBanner");
@@ -1392,10 +1392,7 @@
       const dismissBtn = document.getElementById("pwaDismissBtn");
       const guideBox = document.getElementById("pwaManualGuide");
 
-      if (!banner) return;
-
-      const params = new URLSearchParams(window.location.search);
-      const forceInstallView = params.get("install") === "1" || params.get("download") === "1";
+      if (!banner || !installBtn) return;
 
       const isStandalone =
         window.matchMedia("(display-mode: standalone)").matches ||
@@ -1403,72 +1400,82 @@
 
       if (isStandalone) return;
 
-      function openInstallCard(autoExpandGuide = false) {
+      const params = new URLSearchParams(window.location.search);
+      const forceInstallView = params.get("install") === "1" || params.get("download") === "1";
+
+      function showBanner() {
         banner.style.display = "block";
-        if (autoExpandGuide && !deferredInstallEvent) {
-          guideBox.style.display = "block";
-        }
       }
 
       if (forceInstallView) {
-        openInstallCard(true);
+        showBanner();
       } else {
-        setTimeout(() => openInstallCard(false), 2000);
+        setTimeout(() => {
+          if (!isStandalone) showBanner();
+        }, 1200);
       }
 
       window.addEventListener("beforeinstallprompt", (event) => {
         event.preventDefault();
         deferredInstallEvent = event;
-        banner.style.display = "block";
-        guideBox.style.display = "none";
+        if (guideBox) guideBox.style.display = "none";
         installBtn.textContent = "⬇ Install App Now";
+        showBanner();
       });
 
       installBtn.addEventListener("click", async () => {
         if (deferredInstallEvent) {
-          deferredInstallEvent.prompt();
-          const choice = await deferredInstallEvent.userChoice;
+          const promptEvent = deferredInstallEvent;
           deferredInstallEvent = null;
+          promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
           if (choice && choice.outcome === "accepted") {
             banner.style.display = "none";
             showToast("DTP Global app installed");
           }
-        } else {
+          return;
+        }
+
+        if (guideBox) {
           guideBox.style.display = guideBox.style.display === "block" ? "none" : "block";
         }
       });
 
-      shareBtn.addEventListener("click", async () => {
-        const inviteUrl = `${SITE_BASE_URL}/?install=1`;
-        const shareData = {
-          title: "DTP Global — Live Football Scores & Breaking News",
-          text: "Install the DTP Global web app for live football scores, goal alerts, breaking news & remote jobs:",
-          url: inviteUrl
-        };
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const inviteUrl = `${SITE_BASE_URL}/?install=1`;
+          const shareData = {
+            title: "DTP Global — Live Football Scores & Breaking News",
+            text: "Install the DTP Global web app for live football scores, goal alerts, breaking news & remote jobs:",
+            url: inviteUrl
+          };
 
-        if (navigator.share) {
-          try {
-            await navigator.share(shareData);
-            return;
-          } catch (err) {
-            if (err && err.name === "AbortError") return;
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+            }
           }
-        }
 
-        try {
-          await navigator.clipboard.writeText(`${shareData.text}\n${inviteUrl}`);
-          const prev = shareBtn.textContent;
-          shareBtn.textContent = "✓ Link Copied!";
-          showToast("App install link copied to clipboard");
-          setTimeout(() => { shareBtn.textContent = prev; }, 1800);
-        } catch {
-          alert(inviteUrl);
-        }
-      });
+          try {
+            await navigator.clipboard.writeText(`${shareData.text}\n${inviteUrl}`);
+            const prev = shareBtn.textContent;
+            shareBtn.textContent = "✓ Link Copied!";
+            showToast("App install link copied to clipboard");
+            setTimeout(() => { shareBtn.textContent = prev; }, 1800);
+          } catch {
+            alert(inviteUrl);
+          }
+        });
+      }
 
-      dismissBtn.addEventListener("click", () => {
-        banner.style.display = "none";
-      });
+      if (dismissBtn) {
+        dismissBtn.addEventListener("click", () => {
+          banner.style.display = "none";
+        });
+      }
 
       window.addEventListener("appinstalled", () => {
         deferredInstallEvent = null;

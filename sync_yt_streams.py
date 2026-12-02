@@ -12,27 +12,47 @@ SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
 MAX_STREAMS = 2
 
 EUROPEAN_QUERIES = [
-    "premier league live",
-    "champions league live",
-    "la liga serie a bundesliga live",
+    "english premier league live football",
+    "uefa champions league live football",
+    "la liga serie a bundesliga live football",
 ]
 
 EUROPEAN_KEYWORDS = (
     "premier league",
+    "epl",
     "champions league",
+    "ucl",
     "europa league",
+    "uel",
     "conference league",
     "la liga",
+    "laliga",
     "serie a",
     "bundesliga",
     "ligue 1",
     "uefa",
     "fa cup",
     "carabao cup",
-    "efl",
 )
 
 EXCLUDED_TERMS = (
+    "acl",
+    "afc",
+    "adivasi",
+    "ngtc",
+    "nashik",
+    "lumbini",
+    "cricket",
+    "t10",
+    "t20",
+    "ipl",
+    "bbl",
+    "psl",
+    "wicket",
+    "batting",
+    "bowling",
+    "overs",
+    "kabaddi",
     "watch along",
     "watchalong",
     "reaction",
@@ -43,17 +63,12 @@ EXCLUDED_TERMS = (
     "fifa",
     "efootball",
     "pes",
-    "cricket",
-    "t10",
-    "ipl",
-    "kabaddi",
     "clicnscores",
     "standings",
     "score updates",
     "real-time updates",
     "live score",
     "[live score]",
-    "afc",
     "viettel",
     "persib",
     "karanjia",
@@ -105,24 +120,26 @@ def get_embeddable_live_videos(video_ids: list[str]) -> list[dict]:
         snippet = item.get("snippet", {})
         status = item.get("status", {})
         title = snippet.get("title", "European Football Live").strip()
-        title_lower = title.lower()
+        channel = snippet.get("channelTitle", "European Football").strip()
+        combined_lower = f"{title} {channel}".lower()
 
-        if any(term in title_lower for term in EXCLUDED_TERMS):
+        if any(term in combined_lower for term in EXCLUDED_TERMS):
+            continue
+
+        if not any(kw in combined_lower for kw in EUROPEAN_KEYWORDS):
             continue
 
         if snippet.get("liveBroadcastContent") == "live" and status.get("embeddable") is True:
-            is_euro = any(kw in title_lower for kw in EUROPEAN_KEYWORDS)
-            is_fixture = " vs " in title_lower or " v " in title_lower
-            score = (0 if is_euro else 5) + (0 if is_fixture else 2)
+            is_fixture = " vs " in title.lower() or " v " in title.lower()
             results.append(
                 {
                     "id": f"yt-{item['id']}",
                     "title": title[:120],
-                    "competition": snippet.get("channelTitle", "European Football")[:80],
+                    "competition": channel[:80],
                     "stream_type": "youtube",
                     "youtube_id": item["id"],
                     "is_live": True,
-                    "sort_order": score,
+                    "sort_order": 1 if is_fixture else 5,
                 }
             )
     results.sort(key=lambda r: r["sort_order"])

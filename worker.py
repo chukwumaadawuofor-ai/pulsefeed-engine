@@ -11,7 +11,7 @@ from datetime import datetime, timezone, timedelta
 from bookmaker_codes import resolve_bookmaker_codes
 
 # 1. Environment Secrets & Inputs (from GitHub Actions)
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+RAW_SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip()
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHANNEL_ID = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
@@ -26,6 +26,20 @@ X_ACCESS_SECRET = os.environ.get("X_ACCESS_SECRET", "").strip()
 SOCIAL_WEBHOOK_URL = os.environ.get("SOCIAL_WEBHOOK_URL", "").strip()
 BOOKMAKER_NAME = os.environ.get("BOOKMAKER_NAME", "DTP Global").strip() or "DTP Global"
 DAILY_BOOKING_CODE = os.environ.get("DAILY_BOOKING_CODE", "").strip()
+
+
+def normalize_supabase_url(raw_url: str) -> str:
+    u = (raw_url or "").strip().strip('"').strip("'").rstrip("/")
+    if not u:
+        return ""
+    if not u.startswith(("https://", "http://")):
+        u = "https://" + u
+    parsed = urllib.parse.urlparse(u)
+    clean_path = re.sub(r"/rest/v1.*$", "", parsed.path or "").rstrip("/")
+    return urllib.parse.urlunparse((parsed.scheme, parsed.netloc, clean_path, "", "", "")).rstrip("/")
+
+
+SUPABASE_URL = normalize_supabase_url(RAW_SUPABASE_URL)
 
 WAT_TZ = timezone(timedelta(hours=1))
 
@@ -66,7 +80,6 @@ FEEDS = [
     {"url": "https://feeds.bbci.co.uk/news/world/rss.xml", "source": "BBC World", "lane": "breaking", "region": "GLOBAL"},
 ]
 
-# Leagues tracked for daily football betting slips & EOD score verification
 SOCCER_LEAGUES = [
     ("eng.1", "Premier League"),
     ("esp.1", "La Liga"),
@@ -176,6 +189,11 @@ MEDIA_FETCH_HEADERS = {
 }
 
 
+def sb_rest_url(path_and_query: str) -> str:
+    clean_rel = path_and_query.lstrip("/")
+    return f"{SUPABASE_URL}/rest/v1/{clean_rel}"
+
+
 def is_usable_media_url(url: str) -> bool:
     u = (url or "").strip()
     if not u.startswith("https://"):
@@ -197,7 +215,6 @@ def clean_text(raw: str, max_len: int = 320) -> str:
 
 
 def plain_social_text(raw_html_or_text: str, max_len: int = 2000) -> str:
-    """Converts HTML-formatted captions into clean plain text for Facebook, LinkedIn, and X."""
     if not raw_html_or_text:
         return ""
     text = html.unescape(re.sub(r"<[^>]+>", "", str(raw_html_or_text)))
@@ -208,7 +225,6 @@ def plain_social_text(raw_html_or_text: str, max_len: int = 2000) -> str:
 
 
 def build_x_tweet_text(caption: str, link_url: str = "") -> str:
-    """Builds a tweet that fits within X's character limit and only appends a link if explicitly given."""
     clean_full = plain_social_text(caption, max_len=275)
     target_link = (link_url or "").strip()
     if not target_link or target_link in clean_full:
@@ -238,7 +254,6 @@ def detect_lane(title: str, summary: str, default_lane: str) -> str:
 
 
 def get_fallback_banner(lane: str, region: str, seed_text: str = "") -> str:
-    """Picks a deterministic yet varied fallback photo so adjacent posts never share the same image."""
     if lane in ("football", "betting"):
         pool = FALLBACK_BANNER_POOLS[lane]
     elif region in FALLBACK_BANNER_POOLS:
@@ -274,7 +289,6 @@ def build_post_slug(title: str, post_id: str) -> str:
 
 
 def get_post_live_url(post: dict) -> str:
-    """Returns the live root index.html deep-link URL with ?post=<id>."""
     post_id = str((post or {}).get("id") or "").strip()
     if not post_id:
         return SITE_URL
@@ -282,7 +296,6 @@ def get_post_live_url(post: dict) -> str:
 
 
 def get_post_share_url(post: dict) -> str:
-    """Returns the static per-article preview URL (/posts/<slug>-<id>.html) for social sharing."""
     post_id = str((post or {}).get("id") or "").strip()
     if not post_id:
         return SITE_URL
@@ -292,7 +305,6 @@ def get_post_share_url(post: dict) -> str:
 
 
 def export_static_post_page(post: dict, posts_dir: str = "posts") -> str:
-    """Writes posts/<slug>-<id>.html with static OG/Twitter tags and no instant redirect."""
     post_id = str((post or {}).get("id") or "").strip()
     if not post_id:
         return SITE_URL
@@ -362,7 +374,6 @@ def export_static_post_page(post: dict, posts_dir: str = "posts") -> str:
 
 
 def _download_photo_bytes(url: str) -> tuple[bytes | None, str, str]:
-    """Downloads image bytes from an HTTPS URL; returns (bytes, filename, mime_type)."""
     u = (url or "").strip()
     if not u.startswith("https://"):
         return None, "photo.jpg", "image/jpeg"
@@ -395,7 +406,6 @@ def _extract_tg_message_id(resp) -> int | None:
 
 
 def pin_telegram_message(message_id: int | None) -> bool:
-    """Pins a Telegram channel/group message so winning slips stay highlighted at the top."""
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHANNEL_ID or not message_id:
         return False
     base_tg = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
@@ -422,7 +432,6 @@ def pin_telegram_message(message_id: int | None) -> bool:
 def _send_tg_photo_with_upload(
     base_tg: str, caption: str, photo_url: str, parse_mode: str = ""
 ) -> tuple[bool, int | None]:
-    """Uploads downloaded image bytes via multipart/form-data, with URL fallback if needed."""
     img_bytes, filename, mime_type = _download_photo_bytes(photo_url)
     if img_bytes:
         data = {"chat_id": TELEGRAM_CHANNEL_ID, "caption": caption[:1020]}
@@ -486,7 +495,6 @@ def send_telegram_raw(caption: str, photo_url: str = "", parse_mode: str = "") -
 
 
 def post_to_facebook(caption: str, image_url: str = "", link_url: str = "") -> bool:
-    """Publishes an HD photo post to the connected Facebook Page."""
     if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
         return False
 
@@ -528,7 +536,6 @@ def post_to_facebook(caption: str, image_url: str = "", link_url: str = "") -> b
 
 
 def post_to_linkedin(caption: str, image_url: str = "") -> bool:
-    """Uploads an image asset to LinkedIn and publishes a post directly with that image attached."""
     if not LINKEDIN_ACCESS_TOKEN or not LINKEDIN_AUTHOR_URN:
         return False
 
@@ -630,7 +637,6 @@ def post_to_linkedin(caption: str, image_url: str = "") -> bool:
 
 
 def post_to_x(caption: str, image_url: str = "", link_url: str = "") -> bool:
-    """Uploads an image via X v2 media upload and posts a tweet with the image attached."""
     if not (X_API_KEY and X_API_SECRET and X_ACCESS_TOKEN and X_ACCESS_SECRET):
         return False
 
@@ -685,16 +691,12 @@ def post_to_x(caption: str, image_url: str = "", link_url: str = "") -> bool:
 
 
 def broadcast_to_social_targets(caption: str, image_url: str, link_url: str = "") -> tuple[bool, bool, bool]:
-    """Publishes an image-accompanied post to Facebook Page, LinkedIn, and X."""
     fb_ok = post_to_facebook(caption, image_url, link_url)
     li_ok = post_to_linkedin(caption, image_url)
     x_ok = post_to_x(caption, image_url, link_url=link_url)
     return fb_ok, li_ok, x_ok
 
 
-# ==============================================================================
-# 3. SMART COMBO FOOTBALL SLIP GENERATOR (SMALL + BIG ODDS) & EOD VERIFIER
-# ==============================================================================
 def american_to_decimal(ml) -> float:
     try:
         val = float(str(ml).replace("+", "").strip())
@@ -708,7 +710,6 @@ def american_to_decimal(ml) -> float:
 
 
 def fetch_espn_events_for_date(date_yyyymmdd: str) -> list[dict]:
-    """Pulls fixtures, odds, and live/final scores across top soccer leagues."""
     events_out = []
     for league_code, league_name in SOCCER_LEAGUES:
         url = (
@@ -782,7 +783,6 @@ def fetch_espn_events_for_date(date_yyyymmdd: str) -> list[dict]:
 
 
 def build_daily_slip_legs(events: list[dict], max_legs: int = 4) -> list[dict]:
-    """Builds a balanced slip combining 2 Safe Banker small odds + 2 Big Value odds."""
     upcoming = [e for e in events if e["state"] == "pre"]
     if not upcoming:
         return []
@@ -960,7 +960,6 @@ def _booking_header_lines(
     booking_code: str,
     bookmaker_map: dict[str, dict] | None = None,
 ) -> list[str]:
-    """Outputs only verified booking codes; omits fallback placeholder text when none are supplied."""
     clean_bm = html.escape(clean_text(bookmaker, 60) or "DTP Global")
     clean_code = html.escape(re.sub(r"[^A-Za-z0-9_-]", "", (booking_code or "").strip()).upper())
     lines = [f"🏦 Bookmakers: <b>{clean_bm}</b>"]
@@ -1057,14 +1056,13 @@ def format_verified_slip_post(
 
 
 def process_daily_betting_slips():
-    """Publishes today's Smart Combo Slip once per day, verifies scores at EOD, and pins wins."""
     now_wat = datetime.now(WAT_TZ)
     today_iso = now_wat.strftime("%Y-%m-%d")
     today_compact = now_wat.strftime("%Y%m%d")
 
     existing_slip = None
     try:
-        q = f"{SUPABASE_URL}/rest/v1/betting_slips?slip_date=eq.{today_iso}&limit=1"
+        q = sb_rest_url(f"betting_slips?slip_date=eq.{today_iso}&limit=1")
         r = requests.get(q, headers=HEADERS_SB, timeout=12)
         if r.ok and r.json():
             existing_slip = r.json()[0]
@@ -1106,7 +1104,7 @@ def process_daily_betting_slips():
         if tg_ok or fb_ok or li_ok or x_ok:
             try:
                 requests.post(
-                    f"{SUPABASE_URL}/rest/v1/betting_slips?on_conflict=slip_date",
+                    sb_rest_url("betting_slips?on_conflict=slip_date"),
                     headers={**HEADERS_SB, "Prefer": "resolution=merge-duplicates,return=minimal"},
                     json={
                         "slip_date": today_iso,
@@ -1181,7 +1179,7 @@ def process_daily_betting_slips():
         if tg_ok or fb_ok or li_ok or x_ok:
             try:
                 requests.patch(
-                    f"{SUPABASE_URL}/rest/v1/betting_slips?slip_date=eq.{today_iso}",
+                    sb_rest_url(f"betting_slips?slip_date=eq.{today_iso}"),
                     headers={**HEADERS_SB, "Prefer": "return=minimal"},
                     json={
                         "legs": legs,
@@ -1198,9 +1196,6 @@ def process_daily_betting_slips():
             )
 
 
-# ==============================================================================
-# 4. NEWS & FOOTBALL RSS PIPELINE
-# ==============================================================================
 def extract_og_from_article(article_url: str) -> tuple[str, str]:
     if not article_url.startswith("https://"):
         return "", ""
@@ -1274,17 +1269,31 @@ def extract_media_from_entry(entry, article_url: str, lane: str, region: str, ti
     return get_fallback_banner(lane, region, seed_text=title or article_url), "image"
 
 
+def fetch_rss_entries(feed_url: str, source_name: str) -> list:
+    try:
+        resp = requests.get(feed_url, headers=HEADERS_HTTP, timeout=12, allow_redirects=True)
+        if resp.ok and resp.content:
+            parsed = feedparser.parse(resp.content)
+            if parsed.entries:
+                return parsed.entries
+    except Exception as e:
+        print(f"HTTP RSS fetch fallback ({source_name}): {e}")
+
+    try:
+        parsed = feedparser.parse(feed_url)
+        return parsed.entries or []
+    except Exception as e:
+        print(f"Feed parse error ({source_name}): {e}")
+        return []
+
+
 def ingest_feeds(max_per_feed: int = 2):
     inserted = 0
     for feed_cfg in FEEDS:
         region = feed_cfg.get("region", "GLOBAL")
-        try:
-            parsed = feedparser.parse(feed_cfg["url"])
-        except Exception as e:
-            print(f"Feed parse error ({feed_cfg['source']}): {e}")
-            continue
+        entries = fetch_rss_entries(feed_cfg["url"], feed_cfg["source"])
 
-        for entry in parsed.entries[:max_per_feed]:
+        for entry in entries[:max_per_feed]:
             title = clean_text(entry.get("title", ""), max_len=160)
             link = (entry.get("link") or "").strip()
             if not title or not link.startswith("https://"):
@@ -1312,16 +1321,28 @@ def ingest_feeds(max_per_feed: int = 2):
                 "status": "published",
             }
 
+            target_url = sb_rest_url("feed_posts?on_conflict=source_url")
             res = requests.post(
-                f"{SUPABASE_URL}/rest/v1/feed_posts?on_conflict=source_url",
+                target_url,
                 headers={**HEADERS_SB, "Prefer": "resolution=ignore-duplicates,return=minimal"},
                 json=payload,
                 timeout=15,
             )
             if res.status_code in (200, 201, 204):
                 inserted += 1
+            elif res.status_code == 400 and "on_conflict" in (res.text or "").lower():
+                res_plain = requests.post(
+                    sb_rest_url("feed_posts"),
+                    headers={**HEADERS_SB, "Prefer": "resolution=ignore-duplicates,return=minimal"},
+                    json=payload,
+                    timeout=15,
+                )
+                if res_plain.status_code in (200, 201, 204):
+                    inserted += 1
+                else:
+                    print(f"Insert warning ({res_plain.status_code}) [{target_url}]: {res_plain.text[:220]}")
             else:
-                print(f"Insert warning ({res.status_code}): {res.text[:200]}")
+                print(f"Insert warning ({res.status_code}) [{target_url}]: {res.text[:220]}")
 
     print(f"Ingest pass complete (processed up to {inserted} items).")
 
@@ -1423,14 +1444,13 @@ def send_social_webhook(post: dict):
 
 
 def broadcast_unposted(batch_limit: int = 4):
-    query = (
-        f"{SUPABASE_URL}/rest/v1/feed_posts"
-        f"?status=eq.published&broadcasted_at=is.null"
+    query = sb_rest_url(
+        f"feed_posts?status=eq.published&broadcasted_at=is.null"
         f"&order=created_at.desc&limit={batch_limit}"
     )
     res = requests.get(query, headers=HEADERS_SB, timeout=15)
     if not res.ok:
-        print(f"Could not fetch unbroadcasted posts: {res.status_code} {res.text[:200]}")
+        print(f"Could not fetch unbroadcasted posts: {res.status_code} [{query}] {res.text[:220]}")
         return
 
     posts = res.json() or []
@@ -1457,7 +1477,7 @@ def broadcast_unposted(batch_limit: int = 4):
 
         if tg_ok or fb_ok or li_ok or x_ok:
             patch_res = requests.patch(
-                f"{SUPABASE_URL}/rest/v1/feed_posts?id=eq.{urllib.parse.quote(str(post_id))}",
+                sb_rest_url(f"feed_posts?id=eq.{urllib.parse.quote(str(post_id))}"),
                 headers={**HEADERS_SB, "Prefer": "return=minimal"},
                 json={"broadcasted_at": now_iso},
                 timeout=15,
@@ -1471,9 +1491,8 @@ def broadcast_unposted(batch_limit: int = 4):
 
 
 def export_ai_discovery_files(limit: int = 30):
-    query = (
-        f"{SUPABASE_URL}/rest/v1/feed_posts"
-        f"?status=eq.published&order=is_pinned.desc,created_at.desc&limit={limit}"
+    query = sb_rest_url(
+        f"feed_posts?status=eq.published&order=is_pinned.desc,created_at.desc&limit={limit}"
     )
     res = requests.get(query, headers=HEADERS_SB, timeout=15)
     posts = res.json() if res.ok else []
@@ -1570,7 +1589,9 @@ def export_ai_discovery_files(limit: int = 30):
 
 if __name__ == "__main__":
     if not SUPABASE_URL or not SUPABASE_KEY:
-        raise RuntimeError("Missing SUPABASE_URL or SUPABASE_KEY environment variables.")
+        print("Warning: Missing SUPABASE_URL or SUPABASE_KEY environment variables.")
+    else:
+        print(f"Using Supabase endpoint: {SUPABASE_URL}")
     process_daily_betting_slips()
     ingest_feeds(max_per_feed=2)
     broadcast_unposted(batch_limit=4)

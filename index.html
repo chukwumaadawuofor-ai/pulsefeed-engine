@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-3VNKEKJQM2"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-3VNKEKJQM2');
-    </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3VNKEKJQM2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3VNKEKJQM2');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0f14" />
@@ -68,6 +68,8 @@
       --sponsor-cta: #e6edf3;
       --sponsor-cta-text: #0b0f14;
       --heart: #ff6b8b;
+      --bet9ja: #16a34a;
+      --gold: #fde047;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -168,7 +170,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .nav-link {
@@ -198,6 +200,30 @@
       border-color: rgba(210, 168, 255, 0.45);
       background: rgba(210, 168, 255, 0.08);
       color: var(--sponsor-accent);
+    }
+
+    .bet9ja-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 16px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(63, 185, 80, 0.55);
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.22) 0%, rgba(35, 134, 54, 0.34) 100%);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .bet9ja-nav-btn:hover {
+      border-color: var(--accent);
+      background: rgba(22, 163, 74, 0.38);
     }
 
     /* Editorial Lane Tabs */
@@ -282,6 +308,150 @@
       background: rgba(88, 166, 255, 0.16);
       color: #ffffff;
       border-color: rgba(88, 166, 255, 0.6);
+    }
+
+    /* Bet9ja Smart Slip & Pinned Winner Box */
+    .bet9ja-card {
+      background: linear-gradient(180deg, #112018 0%, var(--surface) 100%);
+      border: 1px solid rgba(63, 185, 80, 0.42);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .bet9ja-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bet9ja-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .bet9ja-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(63, 185, 80, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(63, 185, 80, 0.35);
+    }
+
+    .bet9ja-pinned {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(63, 185, 80, 0.5);
+      color: #dcfce7;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .bet9ja-code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .bet9ja-code-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .bet9ja-code-val {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .bet9ja-code-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bet9ja-copy-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--blue);
+      color: #071320;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .bet9ja-open-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bet9ja);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+
+    .bet9ja-legs {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .bet9ja-leg-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+    }
+
+    .bet9ja-leg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .bet9ja-leg-sub {
+      font-size: 0.76rem;
+      color: var(--secondary);
+      margin-top: 2px;
+    }
+
+    .bet9ja-foot {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--muted);
     }
 
     /* Portable Live Match Scores Box */
@@ -1060,6 +1230,11 @@
         <a class="nav-link nav-link-sponsor" href="./jobs.html" id="sponsorHeaderBtn">Promote Offer</a>
       </nav>
 
+      <a class="bet9ja-nav-btn" href="#bet9jaSlipSection">
+        <span>🇳🇬</span>
+        <span>Bet9ja Code (3–4 Smart Games)</span>
+      </a>
+
       <div class="lane-tabs" id="laneTabs">
         <button type="button" class="lane-tab active" data-lane="all">For You</button>
         <button type="button" class="lane-tab" data-lane="breaking">Breaking News</button>
@@ -1079,6 +1254,38 @@
         <button type="button" class="region-pill" data-region="GLOBAL">Global</button>
       </div>
     </header>
+
+    <!-- Bet9ja Smart Slip & Pinned Winner Box -->
+    <section id="bet9jaSlipSection" class="bet9ja-card" aria-label="Bet9ja Smart Slip">
+      <div class="bet9ja-head">
+        <span class="bet9ja-title">⚽ Bet9ja Smart Slip (3–4 Games)</span>
+        <span id="bet9jaSlipBadge" class="bet9ja-badge">Syncing…</span>
+      </div>
+
+      <div id="bet9jaPinnedBanner" class="bet9ja-pinned">
+        <strong>📌 PINNED VERIFIED WINNER:</strong> <span id="bet9jaPinnedText"></span>
+      </div>
+
+      <div class="bet9ja-code-box">
+        <div>
+          <div class="bet9ja-code-label">Bet9ja Booking Code</div>
+          <div id="bet9jaCodeValue" class="bet9ja-code-val">UPDATING…</div>
+        </div>
+        <div class="bet9ja-code-actions">
+          <button type="button" id="bet9jaCopyBtn" class="bet9ja-copy-btn">Copy Code</button>
+          <a href="https://sports.bet9ja.com/mobile/bookabet" target="_blank" rel="noopener noreferrer" class="bet9ja-open-link">Open Bet9ja ↗</a>
+        </div>
+      </div>
+
+      <div id="bet9jaLegsList" class="bet9ja-legs">
+        <div class="match-empty">Loading today's 3–4 smart games...</div>
+      </div>
+
+      <div class="bet9ja-foot">
+        <span id="bet9jaTotalOdds">Combined Odds: --</span>
+        <span>18+ Only • Verified &amp; pinned after full-time • Bet responsibly</span>
+      </div>
+    </section>
 
     <!-- Portable Live Match Scores Box -->
     <section class="live-scores-box" aria-label="Live Match Scores">
@@ -1335,6 +1542,116 @@
       el.style.display = "block";
       clearTimeout(window._tTimer);
       window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+    }
+
+    async function sbFetch(path, options = {}) {
+      const base = CONFIG.SUPABASE_URL.replace(/\/+$/, "");
+      const res = await fetch(`${base}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          apikey: CONFIG.SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`,
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+      const text = await res.text();
+      if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
+      return text && res.status !== 204 ? JSON.parse(text) : null;
+    }
+
+    /* Bet9ja Smart Slip & Pinned Winner Loader */
+    document.getElementById("bet9jaCopyBtn").addEventListener("click", async () => {
+      const codeEl = document.getElementById("bet9jaCodeValue");
+      const btn = document.getElementById("bet9jaCopyBtn");
+      const code = (codeEl?.textContent || "").trim();
+      if (!code || code === "UPDATING…" || code === "SOON" || code.includes("BOOK ON BET9JA")) {
+        showToast("Book the 3–4 games on Bet9ja first to get a shop code");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(code);
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        showToast(`Copied Bet9ja code: ${code}`);
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch {
+        showToast(`Bet9ja Code: ${code}`);
+      }
+    });
+
+    async function loadBet9jaSlip() {
+      const badgeEl = document.getElementById("bet9jaSlipBadge");
+      const codeEl = document.getElementById("bet9jaCodeValue");
+      const legsEl = document.getElementById("bet9jaLegsList");
+      const oddsEl = document.getElementById("bet9jaTotalOdds");
+      const pinnedBox = document.getElementById("bet9jaPinnedBanner");
+      const pinnedText = document.getElementById("bet9jaPinnedText");
+
+      try {
+        const [latestRows, wonRows] = await Promise.all([
+          sbFetch("betting_slips?order=slip_date.desc&limit=1").catch(() => []),
+          sbFetch("betting_slips?status=eq.won&order=slip_date.desc&limit=1").catch(() => [])
+        ]);
+
+        const slip = Array.isArray(latestRows) && latestRows.length ? latestRows[0] : null;
+        const winner = Array.isArray(wonRows) && wonRows.length ? wonRows[0] : null;
+
+        if (winner && pinnedBox && pinnedText) {
+          const legsSummary = (winner.legs || [])
+            .map((l) => `${l.match} (${l.pick_label} ✅)`)
+            .join(" • ");
+          pinnedText.textContent = `${winner.slip_date} • ${Number(winner.total_odds || 0).toFixed(2)}x Odds WON — ${legsSummary}`;
+          pinnedBox.style.display = "block";
+        }
+
+        if (!slip) {
+          badgeEl.textContent = "Awaiting Today's Slip";
+          codeEl.textContent = "SOON";
+          legsEl.innerHTML = `<div class="match-empty">Today's 3–4 smart Bet9ja games will appear here as soon as generated.</div>`;
+          oddsEl.textContent = "Combined Odds: --";
+          return;
+        }
+
+        const cleanCode = String(slip.booking_code || "").trim().toUpperCase();
+        codeEl.textContent = cleanCode || "BOOK ON BET9JA BELOW";
+
+        if (slip.status === "won") {
+          badgeEl.textContent = "🏆 VERIFIED WON";
+        } else if (slip.status === "settled") {
+          badgeEl.textContent = "📋 SETTLED";
+        } else {
+          badgeEl.textContent = `📅 ${slip.slip_date || "Today"}`;
+        }
+
+        oddsEl.textContent = `Combined Odds: ${Number(slip.total_odds || 0).toFixed(2)}x`;
+
+        const legs = Array.isArray(slip.legs) ? slip.legs.slice(0, 4) : [];
+        if (!legs.length) {
+          legsEl.innerHTML = `<div class="match-empty">No games listed on this slip yet.</div>`;
+          return;
+        }
+
+        legsEl.innerHTML = legs.map((leg, idx) => {
+          const resBadge = leg.result === "won" ? "✅ WON" : leg.result === "lost" ? "❌ LOST" : "⏳";
+          const scoreStr = leg.final_score ? ` [${escapeHtml(leg.final_score)}]` : "";
+          return `
+            <div class="bet9ja-leg-item">
+              <div class="bet9ja-leg-top">
+                <span>${idx + 1}. ${escapeHtml(leg.match)}${scoreStr}</span>
+                <span>${resBadge}</span>
+              </div>
+              <div class="bet9ja-leg-sub">
+                ${escapeHtml(leg.league || "Football")} • ⏰ ${escapeHtml(leg.kickoff_wat || "Today")} • 🎯 <strong>${escapeHtml(leg.pick_label || "")}</strong> @ ${Number(leg.odds || 0).toFixed(2)}
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        badgeEl.textContent = "Offline / Retrying";
+        codeEl.textContent = "UPDATING…";
+        legsEl.innerHTML = `<div class="match-empty">Could not load Bet9ja slip right now.</div>`;
+      }
     }
 
     /* VAPID Web Push Helpers & Supabase Subscription Sync */
@@ -1733,22 +2050,6 @@
       try {
         localStorage.setItem(CONFIG.SCORE_CACHE_KEY, JSON.stringify(nextSnapshot));
       } catch {}
-    }
-
-    async function sbFetch(path, options = {}) {
-      const base = CONFIG.SUPABASE_URL.replace(/\/+$/, "");
-      const res = await fetch(`${base}/rest/v1/${path}`, {
-        ...options,
-        headers: {
-          apikey: CONFIG.SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`,
-          "Content-Type": "application/json",
-          ...(options.headers || {})
-        }
-      });
-      const text = await res.text();
-      if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
-      return text && res.status !== 204 ? JSON.parse(text) : null;
     }
 
     /* Composer toggle */
@@ -2391,9 +2692,11 @@
     initServiceWorkerAndSync();
     updateScoreAlertsUi();
     syncRegionPills();
+    loadBet9jaSlip();
     fetchLiveMatches();
     loadFeed();
 
+    setInterval(loadBet9jaSlip, 60 * 1000);
     setInterval(fetchLiveMatches, 45 * 1000);
     setInterval(loadFeed, 2 * 60 * 1000);
   </script>

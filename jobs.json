@@ -1,7 +1,117 @@
 {
-  "updated_at": "2026-12-03T14:38:16Z",
+  "updated_at": "2026-12-03T17:20:44Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "bcbaa4f1-1b7c-48c7-8aea-b9e5d5263aca",
+      "dedupe_key": "b3e410b3e2a5d72e35406431",
+      "title": "Marketing Insights Analyst, Growth Marketing",
+      "summary": "Coinbase — Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/marketing-insights-analyst-growth-marketing-b3e410b3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-insights-analyst-growth-marketing-coinbase-1138466",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "87e35cb5-29c1-4126-82e5-2943c4f395f2",
+      "dedupe_key": "806b558762cd44b432503142",
+      "title": "Account Executive, Healthcare (BeLux)",
+      "summary": "Everpure — Everpure (NYSE: P) has evolved from storage pioneer to data platform, closing fiscal 2026 with $3.7 billion in revenue, its first billion-dollar quarter, and accelerating growth into FY27. Our strategic…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/account-executive-healthcare-belux-806b5587.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-executive-healthcare-belux-everpure-1138465",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "c0e7aad2-507b-4cb4-934b-2a8af156f6eb",
+      "dedupe_key": "c20a9df6b01d1eb98e89e1ef",
+      "title": "Senior Account Based Marketing Manager",
+      "summary": "GitLab — GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-account-based-marketing-manager-c20a9df6.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-account-based-marketing-manager-gitlab-1138464",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "4d71cdd9-3e23-498c-a6d1-3e09771ff286",
+      "dedupe_key": "b4d982c0be3d923de2b7faec",
+      "title": "Staff Technical Account Manager",
+      "summary": "Twilio — Who we are At Twilio, weâre shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/staff-technical-account-manager-b4d982c0.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-technical-account-manager-twilio-1138463",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "e3e0cc76-2519-46e1-9f13-0431ad29db5e",
+      "dedupe_key": "8242587bbad47a25c2ca2c84",
+      "title": "Technical Account Manager",
+      "summary": "Twilio — Who we are At Twilio, weâre shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Latin America",
+      "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-8242587b.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-account-manager-twilio-1138462",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "bb5d6479-24e2-43ab-92f2-162573f07f59",
+      "dedupe_key": "3f15b7c00cdf0ab891e3dea9",
+      "title": "Customer Success Engineer, Northeast",
+      "summary": "Cribl — Join the company thatâs building the telemetry infrastructure for the AI era. At Cribl, we partner with IT and Security teams at many of the worldâs biggest enterprises, including half of the Fortune 100, to…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-engineer-northeast-3f15b7c0.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-customer-success-engineer-northeast-cribl-1138461",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "b8704192-7d51-4d9f-aaec-7a9766a4d5e8",
+      "dedupe_key": "c5055131d1ced15bc2bf2774",
+      "title": "Technical Account Manager 3",
+      "summary": "Twilio — Who we are At Twilio, weâre shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Latin America",
+      "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-3-c5055131.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-account-manager-3-twilio-1138460",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "06a5c2bf-3cf7-4383-9ec6-e5253bdd30c0",
+      "dedupe_key": "0cf0f9745a3fdcf65ccf5ed9",
+      "title": "Senior Customer Success Manager",
+      "summary": "Pantheon Systems, Inc — About Pantheon Pantheon brings together exceptional builders who take ownership, drive meaningful impact, and shape whatâs next for the web. We help professionals create, run, and evolve the…",
+      "source_name": "RemoteOK",
+      "location_or_type": "North America",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-0cf0f974.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-customer-success-manager-pantheon-systems-inc-1138458",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "b9d3d642-daf8-4b9d-a05b-04bacb268a29",
+      "dedupe_key": "f3ca59a2b6cf19761e908a4d",
+      "title": "Director, Solutions Engineering",
+      "summary": "RHONDOS Inc — Headquarters: United States URL: About RHONDOS RHONDOS is the recognized leader in SAP security and observability — trusted by Fortune 500 and Fortune 2000 enterprises globally to secure and observe their…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/director-solutions-engineering-f3ca59a2.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/rhondos-inc-director-solutions-engineering",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "4492b46a-c1fc-4b72-86e5-69ddbb3557b8",
+      "dedupe_key": "4377cd1bd9d4e19ecfdc366d",
+      "title": "Customer Success Manager",
+      "summary": "Sonatype — Headquarters: UK - Remote Sonatype is the company helping enterprises build with confidence in the AI era. Trusted by thousands of enterprises and millions of developers, Sonatype gives organizations the…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-4377cd1b.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager",
+      "date_posted": "2026-12-03"
+    },
     {
       "id": "e8777082-b77b-4fb6-8f3c-321eb93c8445",
       "dedupe_key": "c3343f7d9b20a8dfaacac62e",
@@ -11,6 +121,28 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/senior-revenue-operations-manager-customer-success-c3343f7d.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-revenue-operations-manager-customer-success-pantheon-systems-inc-1138457",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "6ca667aa-292a-4008-ac9d-4dfd90154ccb",
+      "dedupe_key": "21c9b410b748603599a5e389",
+      "title": "Senior Project Manager, IT",
+      "summary": "Alimentiv — Alimentiv is a global CRO with a singular focus: advancing therapies for patients with gastrointestinal diseases. GI is our WHY and for more than 30 years that purpose has driven our scientific rigour…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Canada Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-project-manager-it-21c9b410.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-project-manager-it-alimentiv-1138453",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "e743917f-1a6f-40f7-8341-200dd496531f",
+      "dedupe_key": "542717a43941abc70119153c",
+      "title": "Associate Society Marketing Manager",
+      "summary": "Penumbra — The Associate Society Marketing Manager will support and expand Penumbraâs engagement with key medical societies through strategic partnerships, educational initiatives, and a growing virtual presence. The…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/associate-society-marketing-manager-542717a4.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-associate-society-marketing-manager-penumbra-1138449",
       "date_posted": "2026-12-03"
     },
     {
@@ -33,17 +165,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-261452c9.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-account-manager-firemon-1138455",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "6ca667aa-292a-4008-ac9d-4dfd90154ccb",
-      "dedupe_key": "21c9b410b748603599a5e389",
-      "title": "Senior Project Manager, IT",
-      "summary": "Alimentiv — Alimentiv is a global CRO with a singular focus: advancing therapies for patients with gastrointestinal diseases. GI is our WHY and for more than 30 years that purpose has driven our scientific rigour…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Canada Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-project-manager-it-21c9b410.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-project-manager-it-alimentiv-1138453",
       "date_posted": "2026-12-03"
     },
     {
@@ -77,17 +198,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/future-opportunities-design-engineering-product-strategy-delivery-667fc896.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-future-opportunities-design-engineering-product-strategy-delivery-txi-digital-1138450",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "e743917f-1a6f-40f7-8341-200dd496531f",
-      "dedupe_key": "542717a43941abc70119153c",
-      "title": "Associate Society Marketing Manager",
-      "summary": "Penumbra — The Associate Society Marketing Manager will support and expand Penumbraâs engagement with key medical societies through strategic partnerships, educational initiatives, and a growing virtual presence. The…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/associate-society-marketing-manager-542717a4.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-associate-society-marketing-manager-penumbra-1138449",
       "date_posted": "2026-12-03"
     },
     {
@@ -220,116 +330,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/customer-success-account-manager-mid-market-german-1d6c5e95.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/samsara-customer-success-account-manager-mid-market-german",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "f80330e7-5e29-4e50-b70d-2ef976e8ac80",
-      "dedupe_key": "f9c9058250b683d5e92c0bfd",
-      "title": "Personalized Support Manager",
-      "summary": "Twilio — Headquarters: Remote - Colombia Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/personalized-support-manager-f9c90582.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/twilio-personalized-support-manager",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "5725064b-de7e-423a-925c-e262713df357",
-      "dedupe_key": "5b6c1f192dcd61816dbb604d",
-      "title": "Customer Success Engineer, Singapore",
-      "summary": "GitLab — Headquarters: Remote, Singapore GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-engineer-singapore-5b6c1f19.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-engineer-singapore",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "cd9ed2b3-d40b-4eeb-8abc-a1f5fc401041",
-      "dedupe_key": "202031222c1313ed186f37bc",
-      "title": "Customer Success Engineer, India",
-      "summary": "GitLab — Headquarters: Remote, India GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-engineer-india-20203122.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-engineer-india",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "208f1bc6-5cdd-46d5-bf35-89d48a080c4e",
-      "dedupe_key": "fc178c667305b6e5084df2c9",
-      "title": "Senior Customer Success Manager",
-      "summary": "Ping Identity — Headquarters: USA - Remote About Ping Identity: At Ping Identity, we believe in making digital experiences both secure and seamless for all users, without compromise. We call this digital freedom. And…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-fc178c66.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/ping-identity-senior-customer-success-manager",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "595e3074-e90f-49d6-acfe-4cded494dd71",
-      "dedupe_key": "84d0464d6c9e894862b163d4",
-      "title": "AI Product Marketing Lead",
-      "summary": "NielsenIQ — Company Description NIQ ConnectAI is a startup-within-a-company: an AI offering built around Forward Deployed Engineering for CPG and retail workflow transformation, operating with startup speed and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/ai-product-marketing-lead-84d0464d.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-ai-product-marketing-lead-nielseniq-1138444",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "a8136475-6c71-4b7b-825b-55969860a241",
-      "dedupe_key": "ccf1696cad7cb005252f1650",
-      "title": "Version2.ai Business Development Representative",
-      "summary": "Givzey — About Givzey and Version2.ai Join one of the fastest-growing companies in AI. Givzey is a B2B SaaS technology company serving the nonprofit sector, with a mission to unlock more generosity through AI-powered…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/version2-ai-business-development-representative-ccf1696c.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-version2-ai-business-development-representative-givzey-1138443",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "13cb47c9-3282-4b2b-8c9f-ceeec7c96649",
-      "dedupe_key": "838ab76cb6b030e69c0ece0e",
-      "title": "Remote Account Representative",
-      "summary": "BCA Financial Services — Headquarters: Orlando, Florida, United States URL: Description $17 - $21/hour Based on Experience + Monthly Bonus | Full-Time | Monday–Friday Make an impact—while working from home. Join BCA…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/remote-account-representative-838ab76c.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/bca-financial-services-remote-account-representative",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "66662d5c-39fd-417c-a8bd-4b959efbc360",
-      "dedupe_key": "5a6e96611bcdf110662a30cc",
-      "title": "Databricks QA Engineer",
-      "summary": "V4C.ai — Headquarters: United States URL: About V4C V4C is a pure-play Databricks partner, and in under two years we have earned 850+ Databricks certifications across 325+ customers and been named Databricks' 2026…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/databricks-qa-engineer-5a6e9661.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/v4c-ai-databricks-qa-engineer",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "1f68e0cc-6443-4a44-9709-d6238f314808",
-      "dedupe_key": "31ded42e4e53ea27c9916910",
-      "title": "Sales Representative",
-      "summary": "Veta Virtual — Launch Your Next Successful Chapter with Veta Virtual! ð ð¸ Competitive Salary in USD | ð 100% Remote | ð Customer Outreach and Sales Goals | ð¤ Direct Access to Leadership Do you like to…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Worldwide",
-      "hub_url": "https://dtp-global.github.io/jobs/sales-representative-31ded42e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-sales-representative-veta-virtual-1138440",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "2d068416-682d-4b5a-802f-4e4620e1ecd7",
-      "dedupe_key": "c8589b134dd54ad31280f1b7",
-      "title": "Regional Marketing Communications Manager â GCC",
-      "summary": "Pulse iD — Location: Egypt (supporting GCC and regional markets) Employment: Full-time About Pulse Pulse is a fintech technology company operating across Asia-Pacific and the GCC, helping financial institutions, payment…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Africa",
-      "hub_url": "https://dtp-global.github.io/jobs/regional-marketing-communications-manager-gcc-c8589b13.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-regional-marketing-communications-manager-gcc-pulse-id-1138439",
       "date_posted": "2026-12-03"
     }
   ]

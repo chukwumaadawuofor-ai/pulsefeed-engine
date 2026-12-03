@@ -1,4 +1,3 @@
-
 name: Run Global Marketplace Worker
 
 on:
@@ -39,7 +38,8 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install requests supabase feedparser requests-oauthlib
+          pip install --upgrade pip
+          pip install -r requirements.txt
 
       - name: Run DTP Global Worker
         env:
@@ -56,6 +56,7 @@ jobs:
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+          SITE_BASE_URL: "https://dtp-global.github.io"
           DTP_GLOBAL_PORTAL_URL: "https://dtp-global.github.io/"
           BOOKMAKER_INPUT: ${{ inputs.bookmaker }}
           BOOKMAKER_SECRET: ${{ secrets.BOOKMAKER_NAME }}
@@ -64,9 +65,10 @@ jobs:
           FORCE_PROMO_INPUT: ${{ inputs.force_promo_banner }}
           FORCE_PROMO_SECRET: ${{ secrets.FORCE_PROMO_BANNER }}
         run: |
-          export BOOKMAKER_NAME="${BOOKMAKER_INPUT:-$BOOKMAKER_SECRET}"
-          export DAILY_BOOKING_CODE="${BOOKING_CODE_INPUT:-$BOOKING_CODE_SECRET}"
-          export FORCE_PROMO_BANNER="${FORCE_PROMO_INPUT:-$FORCE_PROMO_SECRET}"
+          BOOKMAKER_NAME="${BOOKMAKER_INPUT:-$BOOKMAKER_SECRET}"
+          DAILY_BOOKING_CODE="${BOOKING_CODE_INPUT:-$BOOKING_CODE_SECRET}"
+          FORCE_PROMO_BANNER="${FORCE_PROMO_INPUT:-$FORCE_PROMO_SECRET}"
+          export BOOKMAKER_NAME DAILY_BOOKING_CODE FORCE_PROMO_BANNER
           python worker.py
 
       - name: Commit & Push Updated AI Discovery Files

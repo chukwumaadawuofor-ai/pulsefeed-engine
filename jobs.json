@@ -1,7 +1,95 @@
 {
-  "updated_at": "2026-12-03T11:39:46Z",
+  "updated_at": "2026-12-03T14:38:16Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "e8777082-b77b-4fb6-8f3c-321eb93c8445",
+      "dedupe_key": "c3343f7d9b20a8dfaacac62e",
+      "title": "Senior Revenue Operations Manager - Customer Success",
+      "summary": "Pantheon Systems, Inc — About Pantheon Pantheon brings together exceptional builders who take ownership, drive meaningful impact, and shape whatâs next for the web. We help professionals create, run, and evolve the…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-revenue-operations-manager-customer-success-c3343f7d.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-revenue-operations-manager-customer-success-pantheon-systems-inc-1138457",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "35045f9e-2b39-42ec-aace-ed1715bb405b",
+      "dedupe_key": "83c5b3027501982a396d0ca4",
+      "title": "Sr. Manager, Affiliate Operations",
+      "summary": "CrossFit — CrossFit is looking to hire a Sr. Manager, Affiliate Operations to drive operational alignment, efficiency, and execution across the global Affiliate team. You will be responsible for establishing how the…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/sr-manager-affiliate-operations-83c5b302.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-sr-manager-affiliate-operations-crossfit-1138456",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "10422da2-de89-4f8c-b97d-d66197970133",
+      "dedupe_key": "261452c953a345f1ec1f219d",
+      "title": "Technical Account Manager",
+      "summary": "FireMon — FireMon delivers Network Security Policy Control for the Modern Enterprise. Most enterprises run firewalls from multiple vendors alongside cloud security groups and microsegmentation platforms, and no single…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-261452c9.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-account-manager-firemon-1138455",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "6ca667aa-292a-4008-ac9d-4dfd90154ccb",
+      "dedupe_key": "21c9b410b748603599a5e389",
+      "title": "Senior Project Manager, IT",
+      "summary": "Alimentiv — Alimentiv is a global CRO with a singular focus: advancing therapies for patients with gastrointestinal diseases. GI is our WHY and for more than 30 years that purpose has driven our scientific rigour…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Canada Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-project-manager-it-21c9b410.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-project-manager-it-alimentiv-1138453",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "46853f23-66bc-4023-8a22-32625877b8ee",
+      "dedupe_key": "0cb4b4e722b78cbfe8c1f791",
+      "title": "Senior Machine Learning Engineer, Personalization",
+      "summary": "Spotify — We are looking for a Senior Machine Learning Engineer to join the Deepend team within Personalization. Our team is working at the forefront of machine learning innovation, leveraging cutting-edge large…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-machine-learning-engineer-personalization-0cb4b4e7.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-machine-learning-engineer-personalization-spotify-1138452",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "87c3c5dc-176f-424c-a89a-de9e1a11f511",
+      "dedupe_key": "3a4bafeea95f8055e0e9b948",
+      "title": "Security Engineer - Incident Management",
+      "summary": "Spotify — The Platform team creates the technology that enables Spotify to learn quickly and scale easily, enabling rapid growth in our users and our business around the globe. Spanning many disciplines, we work to make…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/security-engineer-incident-management-3a4bafee.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-security-engineer-incident-management-spotify-1138451",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "a4979abd-2417-4f71-914f-be63e0c4ec12",
+      "dedupe_key": "667fc896adfda3ecc1a3d08c",
+      "title": "Future Opportunities â Design, Engineering, Product Strategy & Delivery",
+      "summary": "TXI Digital — Great work starts with great people. Let's connect before the opportunity arrives. TXI is always interested in connecting with talented professionals across Design, Software Engineering, Product Strategy…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/future-opportunities-design-engineering-product-strategy-delivery-667fc896.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-future-opportunities-design-engineering-product-strategy-delivery-txi-digital-1138450",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "e743917f-1a6f-40f7-8341-200dd496531f",
+      "dedupe_key": "542717a43941abc70119153c",
+      "title": "Associate Society Marketing Manager",
+      "summary": "Penumbra — The Associate Society Marketing Manager will support and expand Penumbraâs engagement with key medical societies through strategic partnerships, educational initiatives, and a growing virtual presence. The…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/associate-society-marketing-manager-542717a4.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-associate-society-marketing-manager-penumbra-1138449",
+      "date_posted": "2026-12-03"
+    },
     {
       "id": "53154f26-a29a-44d4-83f1-417510bf6b06",
       "dedupe_key": "e77d455f861e902c909e654c",
@@ -223,28 +311,6 @@
       "date_posted": "2026-12-03"
     },
     {
-      "id": "2cb55348-d066-443a-96c5-3c52309f15ad",
-      "dedupe_key": "c94dd58f87a39f436230812f",
-      "title": "Senior Full Stack Software Engineer â Java & GCP",
-      "summary": "Ontrac Solutions — ABOUT ONTRAC SOLUTIONS Ontrac Solutions is a leading technology consulting firm, specializing in cutting-edge solutions that drive business transformation. We partner with organizations to modernize…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-full-stack-software-engineer-java-gcp-c94dd58f.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-software-engineer-java-gcp-ontrac-solutions-1138442",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "4b7f8a62-394c-405e-9cf0-76c4cb757b01",
-      "dedupe_key": "a15e83563505ee6a5490c8fe",
-      "title": "Middle/Senior SMM Manager (Scriptwriter)",
-      "summary": "Genesis — We're looking for an SMM Manager who writes scripts that go viral and turns those views into clicks and revenue. You've grown accounts from zero, and you can show the videos to prove it. This isn't a role…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/middle-senior-smm-manager-scriptwriter-a15e8356.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-middle-senior-smm-manager-scriptwriter-genesis-1138441",
-      "date_posted": "2026-12-03"
-    },
-    {
       "id": "1f68e0cc-6443-4a44-9709-d6238f314808",
       "dedupe_key": "31ded42e4e53ea27c9916910",
       "title": "Sales Representative",
@@ -264,72 +330,6 @@
       "location_or_type": "Africa",
       "hub_url": "https://dtp-global.github.io/jobs/regional-marketing-communications-manager-gcc-c8589b13.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-regional-marketing-communications-manager-gcc-pulse-id-1138439",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "c0843e53-8a0d-43ba-857c-6c03e1744f5b",
-      "dedupe_key": "42255a5e2e7d19d33a9f3aa1",
-      "title": "Account Executive",
-      "summary": "EULER — Account Executive (AE) Location: Remote (Must accommodate US working hours) About Us Partnerships are the future of go-to-market. They drive 30-50% of company revenue, yet most partner teams are stuck with…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Worldwide",
-      "hub_url": "https://dtp-global.github.io/jobs/account-executive-42255a5e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-executive-euler-1138438",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "e0c872fc-5a12-48c1-af00-e374f725c5c8",
-      "dedupe_key": "a182a4920ee052fd44a9b55a",
-      "title": "Senior Associate People Team",
-      "summary": "Coefficient Giving — Senior Associate, People Team Coefficient Giving is growing fast, and how we work is changing. Now is an unusually high-leverage moment to help build the People side of our organization: the…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-associate-people-team-a182a492.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-associate-people-team-coefficient-giving-1138428",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "48b38abc-08f9-4fa2-af49-8bd51a0c31b8",
-      "dedupe_key": "2d82b00739910c9d9f2f443f",
-      "title": "Technical Support Engineer",
-      "summary": "Nooks — About Nooks.ai : Nooks is the Revenue Agent Platform where human sellers and AI agents work together to drive pipeline and win more deals. Sellers and agents operate within a single platform, sharing account…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-support-engineer-2d82b007.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-support-engineer-nooks-1138432",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "c83ed2e0-5429-422e-8fdd-443eb733c6c6",
-      "dedupe_key": "668ae7e06947809b8cb81afe",
-      "title": "Senior Applied AI Specialist",
-      "summary": "LaunchDarkly — About the Job: LaunchDarkly helps engineering teams release software faster while maintaining control in production. LaunchDarkly for AI extends that operating model to AI agents â helping teams…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-applied-ai-specialist-668ae7e0.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-applied-ai-specialist-launchdarkly-1138431",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "751cceef-eecb-41c2-b464-566dfa05f0b5",
-      "dedupe_key": "67d025334195364f76d367b7",
-      "title": "Cyber Support Analyst",
-      "summary": "Spirit Omega Inc. — Job Location: Remote (100% Virtual Home Office from Toronto, Ottawa, Halifax or Calgary) Pay Rate: $35.00/hr - $42.00/hr Contract Length: 6 months contract with a possibility of extension *****Must…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/cyber-support-analyst-67d02533.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-cyber-support-analyst-spirit-omega-inc-1138429",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "72167d66-fdf7-4f1c-b5f7-5206e77bfbce",
-      "dedupe_key": "5a67e3a74ce550831633670b",
-      "title": "Senior Customer Success Manager, Health Plans",
-      "summary": "Urrly — Senior Customer Success Manager, Health Plans Own the health-plan relationship, the launch, and the results - and help a growing AI healthcare company turn complex client programs into lasting value. About the…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-health-plans-5a67e3a7.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-customer-success-manager-health-plans-urrly-1138435",
       "date_posted": "2026-12-03"
     }
   ]

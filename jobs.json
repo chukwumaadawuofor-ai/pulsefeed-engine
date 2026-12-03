@@ -1,27 +1,115 @@
 {
-  "updated_at": "2026-12-03T17:20:44Z",
+  "updated_at": "2026-12-03T20:15:47Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
     {
-      "id": "bcbaa4f1-1b7c-48c7-8aea-b9e5d5263aca",
-      "dedupe_key": "b3e410b3e2a5d72e35406431",
-      "title": "Marketing Insights Analyst, Growth Marketing",
-      "summary": "Coinbase — Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/marketing-insights-analyst-growth-marketing-b3e410b3.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-insights-analyst-growth-marketing-coinbase-1138466",
+      "id": "e8f612ef-7882-42f4-827f-37e0fce8857e",
+      "dedupe_key": "6ded0d3f601116ea5c378702",
+      "title": "Customer Solutions Manager",
+      "summary": "Assignar — Headquarters: Sydney, NSW Customer Solutions Manager Full time Location: Remote in Australia (Sydney, Brisbane or Gold Coast preferred) Mid/Senior role Regular travel to customer sites, mostly east coast day…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-solutions-manager-6ded0d3f.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/assignar-customer-solutions-manager",
       "date_posted": "2026-12-03"
     },
     {
-      "id": "87e35cb5-29c1-4126-82e5-2943c4f395f2",
-      "dedupe_key": "806b558762cd44b432503142",
-      "title": "Account Executive, Healthcare (BeLux)",
-      "summary": "Everpure — Everpure (NYSE: P) has evolved from storage pioneer to data platform, closing fiscal 2026 with $3.7 billion in revenue, its first billion-dollar quarter, and accelerating growth into FY27. Our strategic…",
+      "id": "400cd393-5a8d-44e4-bac1-e2c1c8a9773d",
+      "dedupe_key": "82cb8667b85abb45617dadbf",
+      "title": "Enterprise Account Executive - Japan",
+      "summary": "ElevenLabs — About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the first human-like AI voice model. Today, we serve millions…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Asia",
+      "hub_url": "https://dtp-global.github.io/jobs/enterprise-account-executive-japan-82cb8667.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-enterprise-account-executive-japan-elevenlabs-1138473",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "79852c8b-29d9-44c1-afa9-49bf00140258",
+      "dedupe_key": "d067e5f39488198f1ea45740",
+      "title": "Manager, Enterprise Sales - Germany",
+      "summary": "Zip — About Zip Zip is the AI platform for enterprise procurement â built for humans and agents working together. By orchestrating procurement across teams, tools, and suppliers with the help of AI agents, companies…",
       "source_name": "RemoteOK",
       "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/account-executive-healthcare-belux-806b5587.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-executive-healthcare-belux-everpure-1138465",
+      "hub_url": "https://dtp-global.github.io/jobs/manager-enterprise-sales-germany-d067e5f3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-enterprise-sales-germany-zip-1138472",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "926b335d-b3d9-4750-8750-92a50acc3af7",
+      "dedupe_key": "a82464e8e617e16fc45898a2",
+      "title": "Engagement Manager - EMEA",
+      "summary": "ClickHouse — ClickHouse is the open-source, real-time analytical database behind a lot of today's AI. More than 5,000 companies build on ClickHouse, including Anthropic, OpenAI, Tesla and Meta. As an Engagement Manager…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-emea-a82464e8.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-emea-clickhouse-1138471",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "c29b1734-cd9f-4784-a3fa-c248bf0dfbf7",
+      "dedupe_key": "46815a36ee966f23c2b72f19",
+      "title": "Engagement Manager - APJ",
+      "summary": "ClickHouse — ClickHouse is the open-source, real-time analytical database behind a lot of today's AI. More than 5,000 companies build on ClickHouse, including Anthropic, OpenAI, Tesla and Meta. As an Engagement Manager…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Asia",
+      "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-apj-46815a36.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-apj-clickhouse-1138470",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "9463434e-03a8-4625-8358-baf30d62b26c",
+      "dedupe_key": "4e8aff475ad58a5d0f8678be",
+      "title": "Customer Success Manager, Israel",
+      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
+      "source_name": "RemoteOK",
+      "location_or_type": "EMEA",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-israel-4e8aff47.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-customer-success-manager-israel-trm-labs-1138469",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "d45e1209-8742-492e-ba67-f06855a012c3",
+      "dedupe_key": "84daa0b1c63780f7b9289da8",
+      "title": "Commercial Solutions Architect - France",
+      "summary": "ClickHouse — ClickHouse is on a mission to grow a vibrant user community and establish ourselves as a cloud-first company . We are seeking an experienced Solutions Architect to help expand our presence in the region by…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/commercial-solutions-architect-france-84daa0b1.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-commercial-solutions-architect-france-clickhouse-1138468",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "51dec18a-9e4b-4eb5-88d5-f785ab8d05cd",
+      "dedupe_key": "d0b71b24526188f57570bbee",
+      "title": "Senior Product Marketing Manager",
+      "summary": "ÅURA — Our mission at ÅURA is to empower every person to own their inner potential. Our award-winning products help our global community gain a deeper knowledge of their readiness, activity, and sleep quality by using…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-product-marketing-manager-d0b71b24.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-product-marketing-manager-oura-1138467",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "abcca62c-841c-4bd5-8034-3089103e4700",
+      "dedupe_key": "26a9a28d533e84ba5f71f701",
+      "title": "Newsletter Team Co-Lead",
+      "summary": "WeVote — Headquarters: Remote URL: * Fraud and phishing warning * Please apply directly via our volunteering portal/ATS at Do not apply via any other job portals, aggregators, or sites, as your information may not be…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/newsletter-team-co-lead-26a9a28d.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-newsletter-team-co-lead",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "3a75b54c-750a-479e-a65e-980177f667b4",
+      "dedupe_key": "c5e44549226b76fa69c1073d",
+      "title": "Financial Controller 1",
+      "summary": "WeVote — Headquarters: Remote URL: Help Strengthen Democracy Through Civic Technology WeVote is a nonpartisan, nonprofit civic technology organization powered by more than 250 volunteers across the United States. Our…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/financial-controller-1-c5e44549.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-financial-controller-1",
       "date_posted": "2026-12-03"
     },
     {
@@ -80,17 +168,6 @@
       "date_posted": "2026-12-03"
     },
     {
-      "id": "06a5c2bf-3cf7-4383-9ec6-e5253bdd30c0",
-      "dedupe_key": "0cf0f9745a3fdcf65ccf5ed9",
-      "title": "Senior Customer Success Manager",
-      "summary": "Pantheon Systems, Inc — About Pantheon Pantheon brings together exceptional builders who take ownership, drive meaningful impact, and shape whatâs next for the web. We help professionals create, run, and evolve the…",
-      "source_name": "RemoteOK",
-      "location_or_type": "North America",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-0cf0f974.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-customer-success-manager-pantheon-systems-inc-1138458",
-      "date_posted": "2026-12-03"
-    },
-    {
       "id": "b9d3d642-daf8-4b9d-a05b-04bacb268a29",
       "dedupe_key": "f3ca59a2b6cf19761e908a4d",
       "title": "Director, Solutions Engineering",
@@ -110,6 +187,39 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-4377cd1b.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "bcbaa4f1-1b7c-48c7-8aea-b9e5d5263aca",
+      "dedupe_key": "b3e410b3e2a5d72e35406431",
+      "title": "Marketing Insights Analyst, Growth Marketing",
+      "summary": "Coinbase — Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/marketing-insights-analyst-growth-marketing-b3e410b3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-insights-analyst-growth-marketing-coinbase-1138466",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "87e35cb5-29c1-4126-82e5-2943c4f395f2",
+      "dedupe_key": "806b558762cd44b432503142",
+      "title": "Account Executive, Healthcare (BeLux)",
+      "summary": "Everpure — Everpure (NYSE: P) has evolved from storage pioneer to data platform, closing fiscal 2026 with $3.7 billion in revenue, its first billion-dollar quarter, and accelerating growth into FY27. Our strategic…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/account-executive-healthcare-belux-806b5587.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-executive-healthcare-belux-everpure-1138465",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "06a5c2bf-3cf7-4383-9ec6-e5253bdd30c0",
+      "dedupe_key": "0cf0f9745a3fdcf65ccf5ed9",
+      "title": "Senior Customer Success Manager",
+      "summary": "Pantheon Systems, Inc — About Pantheon Pantheon brings together exceptional builders who take ownership, drive meaningful impact, and shape whatâs next for the web. We help professionals create, run, and evolve the…",
+      "source_name": "RemoteOK",
+      "location_or_type": "North America",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-0cf0f974.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-customer-success-manager-pantheon-systems-inc-1138458",
       "date_posted": "2026-12-03"
     },
     {
@@ -220,116 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/retail-e-commerce-coordinator-3d687b68.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-retail-e-commerce-coordinator-crossfit-1138446",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "1d81bc96-c7e2-4328-bb22-0f4430666ce4",
-      "dedupe_key": "c27df80853e56904512d06a3",
-      "title": "Growth Manager, Marketing & Sales",
-      "summary": "Silverback Strategies — Silverback Strategies is a performance marketing agency built to help marketers grow and capitalize on change. Ad Age, Inc Magazine, The Washington Post, The Washingtonian, and The Washington…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/growth-manager-marketing-sales-c27df808.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-growth-manager-marketing-sales-silverback-strategies-1138445",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "d6575aec-3b22-4e0d-b754-82062f028453",
-      "dedupe_key": "c7662e67faecc5cbc6bc587b",
-      "title": "AI-Assisted Story Writer (1099 Contract)",
-      "summary": "Crazy Maple Studio — Headquarters: Culver City, California, United States URL: Crazy Maple Studio is a fast-growing company based in the Bay Area and Los Angeles, focusing on mobile gaming, reading, and streaming. We…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/ai-assisted-story-writer-1099-contract-c7662e67.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/crazy-maple-studio-ai-assisted-story-writer-1099-contract",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "f762bf70-f52a-4b4f-a76b-d11b0f9e7258",
-      "dedupe_key": "0f5120236ccc10e76398c79a",
-      "title": "Customer Success Business Operations Manager",
-      "summary": "Dropbox — Headquarters: Remote - Canada: Select locations Role Description As a Business Operations Manager supporting Customer Success at Dropbox, you will own the day-to-day business operations of Planhat and related…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-business-operations-manager-0f512023.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/dropbox-customer-success-business-operations-manager",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "d1f32895-3c0d-436a-906d-089b37aee462",
-      "dedupe_key": "597430f0f4d2362d2f89cb0c",
-      "title": "Customer Success Manager - East",
-      "summary": "GitLab — Headquarters: Remote, North America GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-east-597430f0.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-manager-east",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "a646acf8-f48f-4777-b54d-778fd1e41d9f",
-      "dedupe_key": "cdba839b5f079bd1d5124e11",
-      "title": "Customer Success LATAM",
-      "summary": "GitLab — Headquarters: Remote, Brazil; Remote, Mexico GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-latam-cdba839b.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-latam",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "88c65b1c-ef0b-4c40-ba39-3db186f2d53f",
-      "dedupe_key": "a15d464f46090d9d5b085084",
-      "title": "Manager, Support Engineering",
-      "summary": "Tailscale — Headquarters: Remote (United States) Thank you for considering Tailscale. If this job description resonates with you, please apply. Frequently cited statistics show that people who identify with historically…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/manager-support-engineering-a15d464f.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/tailscale-manager-support-engineering",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "7ce169b0-72f0-416a-a9e3-0db4d43044f4",
-      "dedupe_key": "2cde51381c5b8075761ebb0e",
-      "title": "Integration Engineer (Metronome)",
-      "summary": "Stripe — Headquarters: Remote Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/integration-engineer-metronome-2cde5138.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/stripe-integration-engineer-metronome",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "ba69f759-af1a-484d-8ded-f92220d925a9",
-      "dedupe_key": "7ad7815cca8863a0d7d830f4",
-      "title": "Phone Numbers Operations Specialist 2",
-      "summary": "Twilio — Headquarters: Remote - India Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/phone-numbers-operations-specialist-2-7ad7815c.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/twilio-phone-numbers-operations-specialist-2",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "216daedd-b67c-4478-acc6-613d701f1feb",
-      "dedupe_key": "ea1b722fb378445b16803aec",
-      "title": "Director, Professional Services",
-      "summary": "Collibra — Headquarters: Remote, Australia Joining Collibra’s Professional Services team As Director, Professional Services, you will play an integral role within Collibra, comprehensively aligned with Regional Sales…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/director-professional-services-ea1b722f.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/collibra-director-professional-services",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "1cfc57db-42c4-4c09-85ce-18ac6c1d6013",
-      "dedupe_key": "1d6c5e958f6c7bbd64c7a3e9",
-      "title": "Customer Success Account Manager, Mid-Market - German",
-      "summary": "Samsara — Headquarters: Remote - UK Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-account-manager-mid-market-german-1d6c5e95.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-customer-success-account-manager-mid-market-german",
       "date_posted": "2026-12-03"
     }
   ]

@@ -1505,6 +1505,12 @@
       return /^https:\/\//i.test(val) ? val : fallback;
     }
 
+    function buildXIntentUrl(text, url) {
+      const tweetText = String(text || "").trim().slice(0, 240);
+      const targetUrl = safeHttpsUrl(url, `${SITE_BASE_URL}/`);
+      return `https://x.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(targetUrl)}`;
+    }
+
     function buildPostSlug(title, postId) {
       const clean = String(title || "news")
         .toLowerCase()
@@ -2437,6 +2443,11 @@
     function renderNativeOfferCard(offer) {
       const url = safeHttpsUrl(offer.checkout_url, CONFIG.GUMROAD_DEFAULT);
       const promoImg = safeHttpsUrl(offer.image_url, CONFIG.FALLBACK_PROMO_IMG);
+      const cleanTitle = String(offer.title || "Featured Offer").trim();
+      const cleanDesc = cleanEditorialSummary(offer.description);
+      const xShareText = cleanDesc ? `${cleanTitle} — ${cleanDesc}` : cleanTitle;
+      const xIntentUrl = buildXIntentUrl(xShareText, url);
+
       return `
         <article class="post-card sponsored">
           <div class="post-header">
@@ -2449,11 +2460,12 @@
             </div>
             <span class="lane-pill lane-sponsored">SPONSORED</span>
           </div>
-          <div class="post-title">${escapeHtml(offer.title)}</div>
-          <div class="post-body">${escapeHtml(cleanEditorialSummary(offer.description))}</div>
-          <img class="post-media" src="${escapeHtml(promoImg)}" alt="${escapeHtml(offer.title)}" loading="lazy" onerror="this.onerror=null;this.src='${escapeJs(CONFIG.FALLBACK_PROMO_IMG)}'" />
+          <div class="post-title">${escapeHtml(cleanTitle)}</div>
+          <div class="post-body">${escapeHtml(cleanDesc)}</div>
+          <img class="post-media" src="${escapeHtml(promoImg)}" alt="${escapeHtml(cleanTitle)}" loading="lazy" onerror="this.onerror=null;this.src='${escapeJs(CONFIG.FALLBACK_PROMO_IMG)}'" />
           <div class="post-actions">
             <a class="btn btn-sponsor" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">View Offer ↗</a>
+            <a class="action-btn" href="${escapeHtml(xIntentUrl)}" target="_blank" rel="noopener noreferrer">Share on X</a>
             <a class="action-btn" href="./jobs.html">Promote Your Offer</a>
           </div>
         </article>

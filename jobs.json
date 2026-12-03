@@ -1,7 +1,183 @@
 {
-  "updated_at": "2026-12-03T05:33:31Z",
+  "updated_at": "2026-12-03T08:55:23Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "595e3074-e90f-49d6-acfe-4cded494dd71",
+      "dedupe_key": "84d0464d6c9e894862b163d4",
+      "title": "AI Product Marketing Lead",
+      "summary": "NielsenIQ — Company Description NIQ ConnectAI is a startup-within-a-company: an AI offering built around Forward Deployed Engineering for CPG and retail workflow transformation, operating with startup speed and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/ai-product-marketing-lead-84d0464d.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-ai-product-marketing-lead-nielseniq-1138444",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "a8136475-6c71-4b7b-825b-55969860a241",
+      "dedupe_key": "ccf1696cad7cb005252f1650",
+      "title": "Version2.ai Business Development Representative",
+      "summary": "Givzey — About Givzey and Version2.ai Join one of the fastest-growing companies in AI. Givzey is a B2B SaaS technology company serving the nonprofit sector, with a mission to unlock more generosity through AI-powered…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/version2-ai-business-development-representative-ccf1696c.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-version2-ai-business-development-representative-givzey-1138443",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "13cb47c9-3282-4b2b-8c9f-ceeec7c96649",
+      "dedupe_key": "838ab76cb6b030e69c0ece0e",
+      "title": "Remote Account Representative",
+      "summary": "BCA Financial Services — Headquarters: Orlando, Florida, United States URL: Description $17 - $21/hour Based on Experience + Monthly Bonus | Full-Time | Monday–Friday Make an impact—while working from home. Join BCA…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/remote-account-representative-838ab76c.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/bca-financial-services-remote-account-representative",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "f762bf70-f52a-4b4f-a76b-d11b0f9e7258",
+      "dedupe_key": "0f5120236ccc10e76398c79a",
+      "title": "Customer Success Business Operations Manager",
+      "summary": "Dropbox — Headquarters: Remote - Canada: Select locations Role Description As a Business Operations Manager supporting Customer Success at Dropbox, you will own the day-to-day business operations of Planhat and related…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-business-operations-manager-0f512023.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/dropbox-customer-success-business-operations-manager",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "d1f32895-3c0d-436a-906d-089b37aee462",
+      "dedupe_key": "597430f0f4d2362d2f89cb0c",
+      "title": "Customer Success Manager - East",
+      "summary": "GitLab — Headquarters: Remote, North America GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-east-597430f0.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-manager-east",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "a646acf8-f48f-4777-b54d-778fd1e41d9f",
+      "dedupe_key": "cdba839b5f079bd1d5124e11",
+      "title": "Customer Success LATAM",
+      "summary": "GitLab — Headquarters: Remote, Brazil; Remote, Mexico GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-latam-cdba839b.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-latam",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "88c65b1c-ef0b-4c40-ba39-3db186f2d53f",
+      "dedupe_key": "a15d464f46090d9d5b085084",
+      "title": "Manager, Support Engineering",
+      "summary": "Tailscale — Headquarters: Remote (United States) Thank you for considering Tailscale. If this job description resonates with you, please apply. Frequently cited statistics show that people who identify with historically…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/manager-support-engineering-a15d464f.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/tailscale-manager-support-engineering",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "7ce169b0-72f0-416a-a9e3-0db4d43044f4",
+      "dedupe_key": "2cde51381c5b8075761ebb0e",
+      "title": "Integration Engineer (Metronome)",
+      "summary": "Stripe — Headquarters: Remote Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/integration-engineer-metronome-2cde5138.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/stripe-integration-engineer-metronome",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "ba69f759-af1a-484d-8ded-f92220d925a9",
+      "dedupe_key": "7ad7815cca8863a0d7d830f4",
+      "title": "Phone Numbers Operations Specialist 2",
+      "summary": "Twilio — Headquarters: Remote - India Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/phone-numbers-operations-specialist-2-7ad7815c.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/twilio-phone-numbers-operations-specialist-2",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "216daedd-b67c-4478-acc6-613d701f1feb",
+      "dedupe_key": "ea1b722fb378445b16803aec",
+      "title": "Director, Professional Services",
+      "summary": "Collibra — Headquarters: Remote, Australia Joining Collibra’s Professional Services team As Director, Professional Services, you will play an integral role within Collibra, comprehensively aligned with Regional Sales…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/director-professional-services-ea1b722f.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/collibra-director-professional-services",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "1cfc57db-42c4-4c09-85ce-18ac6c1d6013",
+      "dedupe_key": "1d6c5e958f6c7bbd64c7a3e9",
+      "title": "Customer Success Account Manager, Mid-Market - German",
+      "summary": "Samsara — Headquarters: Remote - UK Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-account-manager-mid-market-german-1d6c5e95.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-customer-success-account-manager-mid-market-german",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "f80330e7-5e29-4e50-b70d-2ef976e8ac80",
+      "dedupe_key": "f9c9058250b683d5e92c0bfd",
+      "title": "Personalized Support Manager",
+      "summary": "Twilio — Headquarters: Remote - Colombia Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/personalized-support-manager-f9c90582.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/twilio-personalized-support-manager",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "5725064b-de7e-423a-925c-e262713df357",
+      "dedupe_key": "5b6c1f192dcd61816dbb604d",
+      "title": "Customer Success Engineer, Singapore",
+      "summary": "GitLab — Headquarters: Remote, Singapore GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-engineer-singapore-5b6c1f19.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-engineer-singapore",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "cd9ed2b3-d40b-4eeb-8abc-a1f5fc401041",
+      "dedupe_key": "202031222c1313ed186f37bc",
+      "title": "Customer Success Engineer, India",
+      "summary": "GitLab — Headquarters: Remote, India GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-engineer-india-20203122.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-engineer-india",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "208f1bc6-5cdd-46d5-bf35-89d48a080c4e",
+      "dedupe_key": "fc178c667305b6e5084df2c9",
+      "title": "Senior Customer Success Manager",
+      "summary": "Ping Identity — Headquarters: USA - Remote About Ping Identity: At Ping Identity, we believe in making digital experiences both secure and seamless for all users, without compromise. We call this digital freedom. And…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-fc178c66.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/ping-identity-senior-customer-success-manager",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "66662d5c-39fd-417c-a8bd-4b959efbc360",
+      "dedupe_key": "5a6e96611bcdf110662a30cc",
+      "title": "Databricks QA Engineer",
+      "summary": "V4C.ai — Headquarters: United States URL: About V4C V4C is a pure-play Databricks partner, and in under two years we have earned 850+ Databricks certifications across 325+ customers and been named Databricks' 2026…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/databricks-qa-engineer-5a6e9661.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/v4c-ai-databricks-qa-engineer",
+      "date_posted": "2026-12-03"
+    },
     {
       "id": "2cb55348-d066-443a-96c5-3c52309f15ad",
       "dedupe_key": "c94dd58f87a39f436230812f",
@@ -58,14 +234,14 @@
       "date_posted": "2026-12-03"
     },
     {
-      "id": "66662d5c-39fd-417c-a8bd-4b959efbc360",
-      "dedupe_key": "5a6e96611bcdf110662a30cc",
-      "title": "Databricks QA Engineer",
-      "summary": "V4C.ai — Headquarters: United States URL: About V4C V4C is a pure-play Databricks partner, and in under two years we have earned 850+ Databricks certifications across 325+ customers and been named Databricks' 2026…",
-      "source_name": "WeWorkRemotely",
+      "id": "e0c872fc-5a12-48c1-af00-e374f725c5c8",
+      "dedupe_key": "a182a4920ee052fd44a9b55a",
+      "title": "Senior Associate People Team",
+      "summary": "Coefficient Giving — Senior Associate, People Team Coefficient Giving is growing fast, and how we work is changing. Now is an unusually high-leverage moment to help build the People side of our organization: the…",
+      "source_name": "RemoteOK",
       "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/databricks-qa-engineer-5a6e9661.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/v4c-ai-databricks-qa-engineer",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-associate-people-team-a182a492.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-associate-people-team-coefficient-giving-1138428",
       "date_posted": "2026-12-03"
     },
     {
@@ -135,17 +311,6 @@
       "date_posted": "2026-12-03"
     },
     {
-      "id": "e0c872fc-5a12-48c1-af00-e374f725c5c8",
-      "dedupe_key": "a182a4920ee052fd44a9b55a",
-      "title": "Senior Associate People Team",
-      "summary": "Coefficient Giving — Senior Associate, People Team Coefficient Giving is growing fast, and how we work is changing. Now is an unusually high-leverage moment to help build the People side of our organization: the…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-associate-people-team-a182a492.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-associate-people-team-coefficient-giving-1138428",
-      "date_posted": "2026-12-03"
-    },
-    {
       "id": "500e2c52-f984-448d-9b8c-5b5ed9e17476",
       "dedupe_key": "e02a203e7ae9c27616fcdb1a",
       "title": "Paid Media Strategist: Google & LI",
@@ -166,171 +331,6 @@
       "hub_url": "https://dtp-global.github.io/jobs/proposal-pricing-analyst-remote-opportunity-7bfad43e.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-proposal-pricing-analyst-remote-opportunity-vetsez-1138436",
       "date_posted": "2026-12-03"
-    },
-    {
-      "id": "3f2dd13b-03bb-4a3a-ba7f-242a831d1956",
-      "dedupe_key": "64921821906fcd885dda9b7f",
-      "title": "VP Project Delivery",
-      "summary": "Avalere Health — About Avalere Health United by one profound purpose: to reach EVERY PATIENT POSSIBLE . At Avalere Health, we ensure every patient is identified, treated, supported, and cared for. Equally. Our Advisory…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US",
-      "hub_url": "https://dtp-global.github.io/jobs/vp-project-delivery-64921821.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-vp-project-delivery-avalere-health-1138427",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "42cc01b9-0a2c-4fba-9eff-3ea26a6476f8",
-      "dedupe_key": "b738b0e66f9d90e99416dc31",
-      "title": "MSP Account Executive (SMB), ANZ",
-      "summary": "Keeper Security — Description Keeper is hiring a driven MSP Account Executive (SMB) to join our high producing global sales team. Candidates must be able to work remotely from Sydney, New South Wales for eligibility…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Oceania",
-      "hub_url": "https://dtp-global.github.io/jobs/msp-account-executive-smb-anz-b738b0e6.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-msp-account-executive-smb-anz-keeper-security-1138426",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "080b1aa6-b3b1-45a1-b9f7-93644841d01a",
-      "dedupe_key": "700bc3529d957a7fa826e311",
-      "title": "DEX-Nexthink Support Engineer",
-      "summary": "Anovia — Anovia (formerly Innovatia Technical Services) is an industry-leading technology outsourcing support provider with expertise in the telecommunications industry. Operating for over 20 years, we specialize in…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Asia",
-      "hub_url": "https://dtp-global.github.io/jobs/dex-nexthink-support-engineer-700bc352.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-dex-nexthink-support-engineer-anovia-1138425",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "5fc7799b-c224-4505-9c79-cc9afd14f99c",
-      "dedupe_key": "0e55a516159040765f93bef6",
-      "title": "VP, Product Management",
-      "summary": "6sense — Our Mission: 6sense's mission is to multiply what matters: growth, retention, and efficiency. We envision a future where companies, teams and people reach their full potential. Our People: People are the heart…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/vp-product-management-0e55a516.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-vp-product-management-6sense-1138424",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "aa219198-1778-41ac-a342-19e2be33e798",
-      "dedupe_key": "a849c0fc8bc729b1f5924596",
-      "title": "Software Engineer, Financial Operations Engineering",
-      "summary": "Warner Music Group — At Warner Music Group, weâre a global collective of music makers and music lovers, tech innovators and inspired entrepreneurs, game-changing creatives and passionate team members. Here, we turn…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Canada Only",
-      "hub_url": "https://dtp-global.github.io/jobs/software-engineer-financial-operations-engineering-a849c0fc.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-software-engineer-financial-operations-engineering-warner-music-group-1138423",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "de51012d-5a2d-457e-a26b-aa3cd3739057",
-      "dedupe_key": "9b0455988aeb350d000ffb37",
-      "title": "Engineering Manager, Financial Operations Engineering",
-      "summary": "Warner Music Group — At Warner Music Group, weâre a global collective of music makers and music lovers, tech innovators and inspired entrepreneurs, game-changing creatives and passionate team members. Here, we turn…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Canada Only",
-      "hub_url": "https://dtp-global.github.io/jobs/engineering-manager-financial-operations-engineering-9b045598.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-engineering-manager-financial-operations-engineering-warner-music-group-1138421",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "898430c7-8930-4cae-902b-d8ce18ebe345",
-      "dedupe_key": "53b3f16921bc9e4d7f9bbdff",
-      "title": "Engagement Manager, Medicaid Analytics",
-      "summary": "Arcadia — Arcadia is the most trusted healthcare platform powering outcomes. We transform complex healthcare data into trusted intelligence, helping providers, payers, and life sciences organizations act with clarity…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-medicaid-analytics-53b3f169.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-medicaid-analytics-arcadia-1138420",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "6a2377da-4fab-4001-9c3e-6e40e0620154",
-      "dedupe_key": "418496efe0157f37856bab88",
-      "title": "Strategic Account Executive - Los Angeles",
-      "summary": "Saviynt — Saviynt's AI-powered identity platform manages and governs human and non-human access to all of an organization's applications, data, and business processes. Customers trust Saviynt to safeguard their digital…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/strategic-account-executive-los-angeles-418496ef.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-strategic-account-executive-los-angeles-saviynt-1138419",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "66b541d5-0043-4b04-8871-fec265cfc7e7",
-      "dedupe_key": "c8b1590521b9f0eee7c77ee0",
-      "title": "Customer Support Specialist (Bilingual/Spanish)",
-      "summary": "Super Dispatch — Super Dispatch is looking to bring on a Customer Support Specialist (Bilingual/Spanish) , who will play a pivotal role in supporting our diverse customer base, including carriers, drivers, shippers, and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-support-specialist-bilingual-spanish-c8b15905.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-customer-support-specialist-bilingual-spanish-super-dispatch-1138416",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "fba43260-d775-4431-a64a-7df97f276118",
-      "dedupe_key": "d282a4f4b5fbc87a28049e66",
-      "title": "Enterprise Account Executive - Seattle",
-      "summary": "Saviynt — Saviynt's AI-powered identity platform manages and governs human and non-human access to all of an organization's applications, data, and business processes. Customers trust Saviynt to safeguard their digital…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/enterprise-account-executive-seattle-d282a4f4.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-enterprise-account-executive-seattle-saviynt-1138422",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "635c293a-8229-4df2-be04-5b4df0cdfa74",
-      "dedupe_key": "0dd882644419b5a01f4bc6f4",
-      "title": "Microsoft Business Applications Support Engineer",
-      "summary": "TTEC Digital — Headquarters: Austin, TX At TTEC Digital, we coach clients to ensure their employees feel valued, and fully supported, because an amazing customer experience is an employee first process. Our vision is…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/microsoft-business-applications-support-engineer-0dd88264.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/ttec-digital-microsoft-business-applications-support-engineer",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "f5e284ce-5c29-4696-8229-301ff7294e68",
-      "dedupe_key": "870eb1f4c31410ab6e4a566c",
-      "title": "Support Engineer",
-      "summary": "EULER — Support Engineer Location: Remote (EMEA timezone) / Remote (PST timezone) About Us Partnerships are the future of go-to-market. They drive 30-50% of company revenue, yet most partner teams are stuck with…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Worldwide",
-      "hub_url": "https://dtp-global.github.io/jobs/support-engineer-870eb1f4.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-support-engineer-euler-1138415",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "4cef9236-7291-41b6-97b3-abf340305f19",
-      "dedupe_key": "527eaa507595c10f2ee3686e",
-      "title": "L2 NOC Network Engineer",
-      "summary": "Anovia — Anovia (formerly Innovatia Technical Services) is an industry-leading technology outsourcing support provider with expertise in the telecommunications industry. Operating for over 20 years, we specialize in…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Asia",
-      "hub_url": "https://dtp-global.github.io/jobs/l2-noc-network-engineer-527eaa50.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-l2-noc-network-engineer-anovia-1138412",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "71c57f5d-830c-4167-a502-e5bc3a516f07",
-      "dedupe_key": "93e5d2feba0722b6b48bfc67",
-      "title": "Consultant - Master Data Management",
-      "summary": "Veeva Systems — Headquarters: New Jersey - Princeton Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/consultant-master-data-management-93e5d2fe.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/veeva-systems-consultant-master-data-management",
-      "date_posted": "2026-12-02"
-    },
-    {
-      "id": "4fe6416b-f32f-43c1-89a6-a50a1948d3d6",
-      "dedupe_key": "092473494429c5ca2aadc36e",
-      "title": "Manager, Customer Success & Retention",
-      "summary": "Localize — Localize is seeking an experienced, hands-on Manager, Customer Success & Retention to lead our Customer Success team and take ownership of the post-sale customer journey, from onboarding and implementation…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/manager-customer-success-retention-09247349.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-customer-success-retention-localize-1138413",
-      "date_posted": "2026-12-02"
     }
   ]
 }

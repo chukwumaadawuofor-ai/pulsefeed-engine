@@ -310,7 +310,7 @@
       border-color: rgba(88, 166, 255, 0.6);
     }
 
-    /* Bet9ja Smart Slip & Pinned Winner Box */
+    /* Smart Combo Slip & Pinned Winner Box */
     .bet9ja-card {
       background: linear-gradient(180deg, #112018 0%, var(--surface) 100%);
       border: 1px solid rgba(63, 185, 80, 0.42);
@@ -378,10 +378,10 @@
     }
 
     .bet9ja-code-val {
-      font-size: 1.08rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: var(--gold);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.03em;
     }
 
     .bet9ja-code-actions {
@@ -1231,8 +1231,8 @@
       </nav>
 
       <a class="bet9ja-nav-btn" href="#bet9jaSlipSection">
-        <span>🇳🇬</span>
-        <span>Bet9ja Code (3–4 Smart Games)</span>
+        <span>⚽🔥</span>
+        <span>DTP Global Smart Combo Slip (Self-Book)</span>
       </a>
 
       <div class="lane-tabs" id="laneTabs">
@@ -1255,10 +1255,10 @@
       </div>
     </header>
 
-    <!-- Bet9ja Smart Slip & Pinned Winner Box -->
-    <section id="bet9jaSlipSection" class="bet9ja-card" aria-label="Bet9ja Smart Slip">
+    <!-- DTP Global Smart Combo Slip & Pinned Winner Box -->
+    <section id="bet9jaSlipSection" class="bet9ja-card" aria-label="DTP Global Smart Combo Slip">
       <div class="bet9ja-head">
-        <span class="bet9ja-title">⚽ Bet9ja Smart Slip (3–4 Games)</span>
+        <span class="bet9ja-title">⚽🔥 DTP GLOBAL SMART COMBO SLIP</span>
         <span id="bet9jaSlipBadge" class="bet9ja-badge">Syncing…</span>
       </div>
 
@@ -1268,22 +1268,22 @@
 
       <div class="bet9ja-code-box">
         <div>
-          <div class="bet9ja-code-label">Bet9ja Booking Code</div>
-          <div id="bet9jaCodeValue" class="bet9ja-code-val">UPDATING…</div>
+          <div class="bet9ja-code-label">Self-Book Mode • No Code Needed</div>
+          <div id="bet9jaCodeValue" class="bet9ja-code-val">Pick &amp; Book These Matches on Your Slip</div>
         </div>
         <div class="bet9ja-code-actions">
-          <button type="button" id="bet9jaCopyBtn" class="bet9ja-copy-btn">Copy Code</button>
-          <a href="https://sports.bet9ja.com/mobile/bookabet" target="_blank" rel="noopener noreferrer" class="bet9ja-open-link">Open Bet9ja ↗</a>
+          <button type="button" id="bet9jaCopyBtn" class="bet9ja-copy-btn">Copy Slip</button>
+          <a href="https://sports.bet9ja.com/mobile/bookabet" target="_blank" rel="noopener noreferrer" class="bet9ja-open-link">Open Bookmaker ↗</a>
         </div>
       </div>
 
       <div id="bet9jaLegsList" class="bet9ja-legs">
-        <div class="match-empty">Loading today's 3–4 smart games...</div>
+        <div class="match-empty">Loading today's smart combo slip...</div>
       </div>
 
       <div class="bet9ja-foot">
         <span id="bet9jaTotalOdds">Combined Odds: --</span>
-        <span>18+ Only • Verified &amp; pinned after full-time • Bet responsibly</span>
+        <span>18+ Only • Verified &amp; pinned after full-time • Stake responsibly</span>
       </div>
     </section>
 
@@ -1401,6 +1401,7 @@
 
     const CONFIG = {
       LOGO_URL: "./logo.jpg",
+      SMART_SLIP_JSON_URL: "./data/smart_combo_slip.json",
       SUPABASE_URL: "https://pzaavnfswisvosgdfbgl.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp",
       VAPID_PUBLIC_KEY: "BGVjZjsfUK2bP87kwQRmk2UFN6eoOjI_xXXyBXqW56mITpXJdLp9ShJUWgX44H7Ww68ChXLgwRRal7lLKmNqtQ0",
@@ -1480,6 +1481,7 @@
     let previewUrl = null;
     let focusedPostId = "";
     let swReg = null;
+    let currentSlipData = null;
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1566,27 +1568,43 @@
       return text && res.status !== 204 ? JSON.parse(text) : null;
     }
 
-    /* Bet9ja Smart Slip & Pinned Winner Loader */
+    /* Smart Combo Slip Renderer & Copy Action */
+    function formatSlipCopyText(slip) {
+      const legs = Array.isArray(slip?.legs) ? slip.legs : [];
+      const lines = [
+        `⚽🔥 ${slip?.title || "DTP GLOBAL SMART COMBO SLIP"} (${slip?.slip_date || ""})`,
+        `📊 Combined Odds: ${slip?.combined_odds || "--"} (${slip?.mode_label || "Safe Bankers + Big Value"})`,
+        `🏟️ Bookmakers: ${slip?.bookmaker_label || "DTP Global"} (Self-Book)`,
+        ""
+      ];
+      legs.forEach((leg, idx) => {
+        lines.push(`${idx + 1}. ${leg.match} (${leg.league || "Football"})`);
+        lines.push(`   ⏰ ${leg.kickoff_wat || "Today"} | 🎯 ${leg.pick_label} @ ${leg.odds}`);
+      });
+      lines.push("", "⚠️ 18+ Only • Stake responsibly.");
+      return lines.join("\n");
+    }
+
     document.getElementById("bet9jaCopyBtn").addEventListener("click", async () => {
-      const codeEl = document.getElementById("bet9jaCodeValue");
       const btn = document.getElementById("bet9jaCopyBtn");
-      const code = (codeEl?.textContent || "").trim();
-      if (!code || code === "UPDATING…" || code === "SOON" || code.includes("BOOK ON BET9JA")) {
-        showToast("Book the 3–4 games on Bet9ja first to get a shop code");
+      const legs = Array.isArray(currentSlipData?.legs) ? currentSlipData.legs : [];
+      if (!legs.length) {
+        showToast("Smart combo slip not loaded yet");
         return;
       }
+      const copyPayload = formatSlipCopyText(currentSlipData);
       try {
-        await navigator.clipboard.writeText(code);
+        await navigator.clipboard.writeText(copyPayload);
         const prev = btn.textContent;
         btn.textContent = "Copied!";
-        showToast(`Copied Bet9ja code: ${code}`);
+        showToast("Copied Smart Combo Slip to clipboard");
         setTimeout(() => { btn.textContent = prev; }, 1600);
       } catch {
-        showToast(`Bet9ja Code: ${code}`);
+        showToast("Copy ready — select and book legs on your slip");
       }
     });
 
-    async function loadBet9jaSlip() {
+    function renderSlipCard(slip, winner) {
       const badgeEl = document.getElementById("bet9jaSlipBadge");
       const codeEl = document.getElementById("bet9jaCodeValue");
       const legsEl = document.getElementById("bet9jaLegsList");
@@ -1594,69 +1612,89 @@
       const pinnedBox = document.getElementById("bet9jaPinnedBanner");
       const pinnedText = document.getElementById("bet9jaPinnedText");
 
+      currentSlipData = slip || null;
+
+      if (winner && pinnedBox && pinnedText) {
+        const legsSummary = (winner.legs || [])
+          .map((l) => `${l.match} (${l.pick_label} ✅)`)
+          .join(" • ");
+        pinnedText.textContent = `${winner.slip_date} • ${Number(winner.total_odds || 0).toFixed(2)}x Odds WON — ${legsSummary}`;
+        pinnedBox.style.display = "block";
+      }
+
+      if (!slip) {
+        badgeEl.textContent = "Awaiting Slip";
+        codeEl.textContent = "Pick & Book Matches Below";
+        legsEl.innerHTML = `<div class="match-empty">Today's smart combo slip updates automatically via our workflow.</div>`;
+        oddsEl.textContent = "Combined Odds: --";
+        return;
+      }
+
+      codeEl.textContent = slip.self_book_note || "Pick & Book Matches Below";
+
+      if (slip.status === "won") {
+        badgeEl.textContent = "🏆 VERIFIED WON";
+      } else if (slip.status === "settled") {
+        badgeEl.textContent = "📋 SETTLED";
+      } else {
+        badgeEl.textContent = `📅 ${slip.slip_date || "Today"}`;
+      }
+
+      const oddsDisplay = slip.combined_odds
+        ? String(slip.combined_odds)
+        : `${Number(slip.total_odds || 0).toFixed(2)}x`;
+      oddsEl.textContent = `Combined Odds: ${oddsDisplay} (${slip.mode_label || "Safe Bankers + Big Value"})`;
+
+      const legs = Array.isArray(slip.legs) ? slip.legs.slice(0, 4) : [];
+      if (!legs.length) {
+        legsEl.innerHTML = `<div class="match-empty">No games listed on this slip yet.</div>`;
+        return;
+      }
+
+      legsEl.innerHTML = legs.map((leg, idx) => {
+        const resBadge = leg.result === "won" ? "✅ WON" : leg.result === "lost" ? "❌ LOST" : "🎯";
+        const scoreStr = leg.final_score ? ` [${escapeHtml(leg.final_score)}]` : "";
+        const tierIcon = leg.tier === "SAFE BANKER" ? "🛡️" : "🚀";
+        return `
+          <div class="bet9ja-leg-item">
+            <div class="bet9ja-leg-top">
+              <span>${idx + 1}. ${escapeHtml(leg.match)}${scoreStr}</span>
+              <span>${resBadge}</span>
+            </div>
+            <div class="bet9ja-leg-sub">
+              ${escapeHtml(leg.league || "Football")} • ⏰ ${escapeHtml(leg.kickoff_wat || "Today")} • ${tierIcon} <strong>${escapeHtml(leg.pick_label || "")}</strong> @ ${escapeHtml(String(leg.odds || ""))}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadSmartComboSlip() {
+      const badgeEl = document.getElementById("bet9jaSlipBadge");
+      const legsEl = document.getElementById("bet9jaLegsList");
+
       try {
-        const [latestRows, wonRows] = await Promise.all([
-          sbFetch("betting_slips?order=slip_date.desc&limit=1").catch(() => []),
+        const [jsonRes, wonRows] = await Promise.all([
+          fetch(`${CONFIG.SMART_SLIP_JSON_URL}?t=${Date.now()}`, { cache: "no-store" }),
           sbFetch("betting_slips?status=eq.won&order=slip_date.desc&limit=1").catch(() => [])
         ]);
 
-        const slip = Array.isArray(latestRows) && latestRows.length ? latestRows[0] : null;
         const winner = Array.isArray(wonRows) && wonRows.length ? wonRows[0] : null;
 
-        if (winner && pinnedBox && pinnedText) {
-          const legsSummary = (winner.legs || [])
-            .map((l) => `${l.match} (${l.pick_label} ✅)`)
-            .join(" • ");
-          pinnedText.textContent = `${winner.slip_date} • ${Number(winner.total_odds || 0).toFixed(2)}x Odds WON — ${legsSummary}`;
-          pinnedBox.style.display = "block";
+        if (jsonRes.ok) {
+          const jsonSlip = await jsonRes.json();
+          if (jsonSlip && Array.isArray(jsonSlip.legs) && jsonSlip.legs.length) {
+            renderSlipCard(jsonSlip, winner);
+            return;
+          }
         }
 
-        if (!slip) {
-          badgeEl.textContent = "Awaiting Today's Slip";
-          codeEl.textContent = "SOON";
-          legsEl.innerHTML = `<div class="match-empty">Today's 3–4 smart Bet9ja games will appear here as soon as generated.</div>`;
-          oddsEl.textContent = "Combined Odds: --";
-          return;
-        }
-
-        const cleanCode = String(slip.booking_code || "").trim().toUpperCase();
-        codeEl.textContent = cleanCode || "BOOK ON BET9JA BELOW";
-
-        if (slip.status === "won") {
-          badgeEl.textContent = "🏆 VERIFIED WON";
-        } else if (slip.status === "settled") {
-          badgeEl.textContent = "📋 SETTLED";
-        } else {
-          badgeEl.textContent = `📅 ${slip.slip_date || "Today"}`;
-        }
-
-        oddsEl.textContent = `Combined Odds: ${Number(slip.total_odds || 0).toFixed(2)}x`;
-
-        const legs = Array.isArray(slip.legs) ? slip.legs.slice(0, 4) : [];
-        if (!legs.length) {
-          legsEl.innerHTML = `<div class="match-empty">No games listed on this slip yet.</div>`;
-          return;
-        }
-
-        legsEl.innerHTML = legs.map((leg, idx) => {
-          const resBadge = leg.result === "won" ? "✅ WON" : leg.result === "lost" ? "❌ LOST" : "⏳";
-          const scoreStr = leg.final_score ? ` [${escapeHtml(leg.final_score)}]` : "";
-          return `
-            <div class="bet9ja-leg-item">
-              <div class="bet9ja-leg-top">
-                <span>${idx + 1}. ${escapeHtml(leg.match)}${scoreStr}</span>
-                <span>${resBadge}</span>
-              </div>
-              <div class="bet9ja-leg-sub">
-                ${escapeHtml(leg.league || "Football")} • ⏰ ${escapeHtml(leg.kickoff_wat || "Today")} • 🎯 <strong>${escapeHtml(leg.pick_label || "")}</strong> @ ${Number(leg.odds || 0).toFixed(2)}
-              </div>
-            </div>
-          `;
-        }).join("");
+        const latestRows = await sbFetch("betting_slips?order=slip_date.desc&limit=1").catch(() => []);
+        const dbSlip = Array.isArray(latestRows) && latestRows.length ? latestRows[0] : null;
+        renderSlipCard(dbSlip, winner);
       } catch (err) {
-        badgeEl.textContent = "Offline / Retrying";
-        codeEl.textContent = "UPDATING…";
-        legsEl.innerHTML = `<div class="match-empty">Could not load Bet9ja slip right now.</div>`;
+        badgeEl.textContent = "Syncing…";
+        legsEl.innerHTML = `<div class="match-empty">Syncing smart combo slip...</div>`;
       }
     }
 
@@ -2704,11 +2742,11 @@
     initServiceWorkerAndSync();
     updateScoreAlertsUi();
     syncRegionPills();
-    loadBet9jaSlip();
+    loadSmartComboSlip();
     fetchLiveMatches();
     loadFeed();
 
-    setInterval(loadBet9jaSlip, 60 * 1000);
+    setInterval(loadSmartComboSlip, 60 * 1000);
     setInterval(fetchLiveMatches, 45 * 1000);
     setInterval(loadFeed, 2 * 60 * 1000);
   </script>

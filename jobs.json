@@ -1,7 +1,73 @@
 {
-  "updated_at": "2026-12-04T02:38:41Z",
+  "updated_at": "2026-12-04T04:36:01Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "a7e9b5a5-87d7-453d-b9d5-311a274ffeca",
+      "dedupe_key": "52ea7710974da65e27cd709e",
+      "title": "Sales Development Representative, Middle East Market",
+      "summary": "Abnormal — About the Role We are hiring the âbest of the bestâ sales professionals who are passionate about their craft and want to continue to excel within our elite sales organization. Our Business Development…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://dtp-global.github.io/jobs/sales-development-representative-middle-east-market-52ea7710.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-sales-development-representative-middle-east-market-abnormal-1138491",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "bcf7ad4e-6ac6-486b-97a7-91f9d21d65e8",
+      "dedupe_key": "db9d0c8acf3d29ab3a943a2a",
+      "title": "Technical Senior Manager",
+      "summary": "Coalfire — About Coalfire Coalfire is on a mission to make the world a safer place by solving our clientsâ hardest cybersecurity challenges. We work at the cutting edge of technology to advise, assess, automate, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/technical-senior-manager-db9d0c8a.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-senior-manager-coalfire-1138489",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "fb155322-3c71-4422-aa3d-de37dc541c9c",
+      "dedupe_key": "dead39168dcdd0af3b15c11c",
+      "title": "Director, Total Rewards & People",
+      "summary": "Azul — If driving business success while making life better for employees is your passion, youâve come to the right place. Weâre a small HR team who work hard together to ensure that HR is a key contributor to…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/director-total-rewards-people-dead3916.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-director-total-rewards-people-azul-1138488",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "d6fc5219-f3a7-430f-a7a3-87fa0faffaf4",
+      "dedupe_key": "907b1fb586941c4cf33ff0b4",
+      "title": "Transformation and Change Management Consultant",
+      "summary": "Crosslake Technologies — (This role can be based from anywhere in Europe on a fully remote basis) Transformation and Change Management Practitioner What we believe Technology is no longer just an enabler of business…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://dtp-global.github.io/jobs/transformation-and-change-management-consultant-907b1fb5.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-transformation-and-change-management-consultant-crosslake-technologies-1138487",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "b5425077-54f8-44a7-b346-82d821ed1d95",
+      "dedupe_key": "5e5ca09cc0e632b06810e142",
+      "title": "Planning Manager",
+      "summary": "Spreetail — Spreetailâ¯propels brands to increase their ecommerce market share across the globe while improving their operational costs. Learn how we are building one of the fastest-growing ecommerce companies in…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/planning-manager-5e5ca09c.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-planning-manager-spreetail-1138486",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "dc719931-40de-430b-94ad-7bd671ea7f32",
+      "dedupe_key": "4496fcd3cf184a099dddc916",
+      "title": "Freelance AV QC Technician",
+      "summary": "Wordbank — THE ROLE We are seeking skilled, English-speaking Freelance AV Quality Control Technicians for upcoming projects with one of the worldâs largest streaming platforms. Operating at the level of a Master AV QC…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/freelance-av-qc-technician-4496fcd3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-freelance-av-qc-technician-wordbank-1138477",
+      "date_posted": "2026-12-04"
+    },
     {
       "id": "de60e4af-18d7-4456-afba-1b84749c1e06",
       "dedupe_key": "c261e7a38fd3049b31f5c4ee",
@@ -91,15 +157,15 @@
       "date_posted": "2026-12-04"
     },
     {
-      "id": "dc719931-40de-430b-94ad-7bd671ea7f32",
-      "dedupe_key": "4496fcd3cf184a099dddc916",
-      "title": "Freelance AV QC Technician",
-      "summary": "Wordbank — THE ROLE We are seeking skilled, English-speaking Freelance AV Quality Control Technicians for upcoming projects with one of the worldâs largest streaming platforms. Operating at the level of a Master AV QC…",
+      "id": "6a8a2022-5703-4f07-ac76-b76eb3808476",
+      "dedupe_key": "886fe98baf90cfc3405a586c",
+      "title": "Growth Marketing Manager",
+      "summary": "LiveKit — About LiveKit LiveKit is building the infrastructure layer for the voice-driven era of computing. Our platform gives developers everything they need to build, test, deploy, scale, and observe agents in…",
       "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/freelance-av-qc-technician-4496fcd3.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-freelance-av-qc-technician-wordbank-1138477",
-      "date_posted": "2026-12-04"
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/growth-marketing-manager-886fe98b.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-growth-marketing-manager-livekit-1138475",
+      "date_posted": "2026-12-03"
     },
     {
       "id": "fe288047-193e-44bd-bcee-afac65b934fd",
@@ -110,17 +176,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/technical-support-specialist-75da1a20.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/manara-technical-support-specialist",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "6a8a2022-5703-4f07-ac76-b76eb3808476",
-      "dedupe_key": "886fe98baf90cfc3405a586c",
-      "title": "Growth Marketing Manager",
-      "summary": "LiveKit — About LiveKit LiveKit is building the infrastructure layer for the voice-driven era of computing. Our platform gives developers everything they need to build, test, deploy, scale, and observe agents in…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/growth-marketing-manager-886fe98b.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-growth-marketing-manager-livekit-1138475",
       "date_posted": "2026-12-03"
     },
     {
@@ -275,61 +330,6 @@
       "location_or_type": "Latin America",
       "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-8242587b.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-account-manager-twilio-1138462",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "bb5d6479-24e2-43ab-92f2-162573f07f59",
-      "dedupe_key": "3f15b7c00cdf0ab891e3dea9",
-      "title": "Customer Success Engineer, Northeast",
-      "summary": "Cribl — Join the company thatâs building the telemetry infrastructure for the AI era. At Cribl, we partner with IT and Security teams at many of the worldâs biggest enterprises, including half of the Fortune 100, to…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-engineer-northeast-3f15b7c0.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-customer-success-engineer-northeast-cribl-1138461",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "b8704192-7d51-4d9f-aaec-7a9766a4d5e8",
-      "dedupe_key": "c5055131d1ced15bc2bf2774",
-      "title": "Technical Account Manager 3",
-      "summary": "Twilio — Who we are At Twilio, weâre shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Latin America",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-3-c5055131.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-account-manager-3-twilio-1138460",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "b9d3d642-daf8-4b9d-a05b-04bacb268a29",
-      "dedupe_key": "f3ca59a2b6cf19761e908a4d",
-      "title": "Director, Solutions Engineering",
-      "summary": "RHONDOS Inc — Headquarters: United States URL: About RHONDOS RHONDOS is the recognized leader in SAP security and observability — trusted by Fortune 500 and Fortune 2000 enterprises globally to secure and observe their…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/director-solutions-engineering-f3ca59a2.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/rhondos-inc-director-solutions-engineering",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "4492b46a-c1fc-4b72-86e5-69ddbb3557b8",
-      "dedupe_key": "4377cd1bd9d4e19ecfdc366d",
-      "title": "Customer Success Manager",
-      "summary": "Sonatype — Headquarters: UK - Remote Sonatype is the company helping enterprises build with confidence in the AI era. Trusted by thousands of enterprises and millions of developers, Sonatype gives organizations the…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-4377cd1b.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "bcbaa4f1-1b7c-48c7-8aea-b9e5d5263aca",
-      "dedupe_key": "b3e410b3e2a5d72e35406431",
-      "title": "Marketing Insights Analyst, Growth Marketing",
-      "summary": "Coinbase — Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/marketing-insights-analyst-growth-marketing-b3e410b3.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-insights-analyst-growth-marketing-coinbase-1138466",
       "date_posted": "2026-12-03"
     }
   ]

@@ -1,5 +1,6 @@
 import os
 import re
+import json
 import html
 import hashlib
 import urllib.parse
@@ -7,8 +8,6 @@ import requests
 import feedparser
 from requests_oauthlib import OAuth1
 from datetime import datetime, timezone, timedelta
-
-from bookmaker_codes import resolve_bookmaker_codes
 
 # 1. Environment Secrets & Inputs (from GitHub Actions)
 RAW_SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip()
@@ -25,7 +24,7 @@ X_ACCESS_TOKEN = os.environ.get("X_ACCESS_TOKEN", "").strip()
 X_ACCESS_SECRET = os.environ.get("X_ACCESS_SECRET", "").strip()
 SOCIAL_WEBHOOK_URL = os.environ.get("SOCIAL_WEBHOOK_URL", "").strip()
 BOOKMAKER_NAME = os.environ.get("BOOKMAKER_NAME", "DTP Global").strip() or "DTP Global"
-DAILY_BOOKING_CODE = os.environ.get("DAILY_BOOKING_CODE", "").strip()
+SMART_SLIP_JSON_PATH = os.environ.get("SMART_SLIP_JSON_PATH", "data/smart_combo_slip.json").strip() or "data/smart_combo_slip.json"
 
 
 def normalize_supabase_url(raw_url: str) -> str:
@@ -955,44 +954,70 @@ def evaluate_leg_result(leg: dict, ev: dict) -> str:
     return "lost"
 
 
-def _booking_header_lines(
-    bookmaker: str,
-    booking_code: str,
-    bookmaker_map: dict[str, dict] | None = None,
-) -> list[str]:
+def write_smart_combo_slip_json(
+    slip_date_str: str,
+    legs: list[dict],
+    total_odds: float,
+    status: str = "active",
+    won_count: int | None = None,
+    bookmaker: str = BOOKMAKER_NAME,
+    json_path: str = SMART_SLIP_JSON_PATH,
+) -> None:
+    parent = os.path.dirname(json_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+
+    payload = {
+        "title": "DTP GLOBAL SMART COMBO SLIP",
+        "slip_date": slip_date_str,
+        "combined_odds": f"{total_odds:.2f}x",
+        "combined_odds_value": round(float(total_odds), 2),
+        "mode_label": "Safe Bankers + Big Value",
+        "bookmaker_label": clean_text(bookmaker, 60) or "DTP Global",
+        "self_book_note": "Self-Book • Pick these selections on your slip",
+        "status": status,
+        "won_count": won_count,
+        "total_legs": len(legs),
+        "updated_at": datetime.now(WAT_TZ).isoformat(),
+        "legs": [
+            {
+                "match": str(leg.get("match") or ""),
+                "league": str(leg.get("league") or ""),
+                "kickoff_wat": str(leg.get("kickoff_wat") or ""),
+                "tier": str(leg.get("tier") or "SAFE BANKER"),
+                "pick_label": str(leg.get("pick_label") or ""),
+                "odds": f"{float(leg.get('odds') or 1.0):.2f}",
+                "result": str(leg.get("result") or "pending"),
+                "final_score": str(leg.get("final_score") or ""),
+            }
+            for leg in legs
+        ],
+    }
+
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+    print(f"[SLIP] Wrote {json_path} for {slip_date_str} ({len(legs)} legs, {total_odds:.2f}x).")
+
+
+def _combo_header_lines(bookmaker: str) -> list[str]:
     clean_bm = html.escape(clean_text(bookmaker, 60) or "DTP Global")
-    clean_code = html.escape(re.sub(r"[^A-Za-z0-9_-]", "", (booking_code or "").strip()).upper())
-    lines = [f"🏦 Bookmakers: <b>{clean_bm}</b>"]
-
-    if bookmaker_map:
-        available = [item for item in bookmaker_map.values() if (item.get("code") or "").strip()]
-        if available:
-            lines.append("🎟️ <b>Verified Booking Codes</b> (Tap to copy):")
-            for item in available:
-                b_name = html.escape(str(item["name"]))
-                b_code = html.escape(str(item["code"]).strip().upper())
-                lines.append(f"   • {b_name}: <code>{b_code}</code>")
-            return lines
-
-    if clean_code:
-        lines.append(f"🎟️ Booking Code: <code>{clean_code}</code> (Tap to copy)")
-
-    return lines
+    return [
+        f"🏟️ Bookmakers: <b>{clean_bm}</b>",
+        "⚡ Self-Book Picks: Select &amp; book these matches directly on your slip",
+    ]
 
 
 def format_daily_slip_post(
     slip_date_str: str,
     legs: list[dict],
     total_odds: float,
-    booking_code: str,
     bookmaker: str = BOOKMAKER_NAME,
-    bookmaker_map: dict[str, dict] | None = None,
 ) -> str:
     lines = [
         f"⚽🔥 <b>DTP GLOBAL SMART COMBO SLIP ({html.escape(slip_date_str)})</b>",
         f"📊 Combined Odds: <b>{total_odds:.2f}x</b> (Safe Bankers + Big Value)",
     ]
-    lines.extend(_booking_header_lines(bookmaker, booking_code, bookmaker_map=bookmaker_map))
+    lines.extend(_combo_header_lines(bookmaker))
     lines.append("")
 
     for idx, leg in enumerate(legs, 1):
@@ -1018,10 +1043,8 @@ def format_verified_slip_post(
     slip_date_str: str,
     legs: list[dict],
     total_odds: float,
-    booking_code: str,
     won_count: int,
     bookmaker: str = BOOKMAKER_NAME,
-    bookmaker_map: dict[str, dict] | None = None,
 ) -> str:
     all_won = won_count == len(legs)
     header = (
@@ -1033,7 +1056,7 @@ def format_verified_slip_post(
         header,
         f"📈 Slip Result: <b>{won_count}/{len(legs)} Legs Won</b> | Total Odds: <b>{total_odds:.2f}x</b>",
     ]
-    lines.extend(_booking_header_lines(bookmaker, booking_code, bookmaker_map=bookmaker_map))
+    lines.extend(_combo_header_lines(bookmaker))
     lines.append("")
 
     for idx, leg in enumerate(legs, 1):
@@ -1069,6 +1092,20 @@ def process_daily_betting_slips():
     except Exception as e:
         print(f"betting_slips lookup skipped: {e}")
 
+    if existing_slip and existing_slip.get("legs"):
+        ex_legs = existing_slip.get("legs") or []
+        ex_odds = float(existing_slip.get("total_odds") or 1.0)
+        ex_status = existing_slip.get("status") or "pending"
+        ex_won = sum(1 for lg in ex_legs if lg.get("result") == "won") if ex_status != "pending" else None
+        write_smart_combo_slip_json(
+            today_iso,
+            ex_legs,
+            ex_odds,
+            status=ex_status,
+            won_count=ex_won,
+            bookmaker=existing_slip.get("bookmaker") or BOOKMAKER_NAME,
+        )
+
     if not existing_slip and now_wat.hour < 21:
         events = fetch_espn_events_for_date(today_compact)
         legs = build_daily_slip_legs(events, max_legs=4)
@@ -1081,21 +1118,20 @@ def process_daily_betting_slips():
             total_odds *= float(leg["odds"])
         total_odds = round(total_odds, 2)
 
-        bookmaker_map = resolve_bookmaker_codes(
-            primary_bookmaker=BOOKMAKER_NAME,
-            seed_code=DAILY_BOOKING_CODE,
-            targets=["bet9ja", "sportybet", "1xbet", "msport"],
+        write_smart_combo_slip_json(
+            today_iso,
+            legs,
+            total_odds,
+            status="active",
+            won_count=None,
+            bookmaker=BOOKMAKER_NAME,
         )
-        primary_bm_key = "bet9ja" if "bet9ja" in BOOKMAKER_NAME.lower() else next(iter(bookmaker_map))
-        effective_code = (bookmaker_map.get(primary_bm_key, {}).get("code") or DAILY_BOOKING_CODE or "").strip()
 
         caption = format_daily_slip_post(
             today_iso,
             legs,
             total_odds,
-            effective_code,
             bookmaker=BOOKMAKER_NAME,
-            bookmaker_map=bookmaker_map,
         )
         banner = get_fallback_banner("betting", "GLOBAL", f"slip-{today_iso}")
         tg_ok, _ = send_telegram_raw(caption, banner, parse_mode="HTML")
@@ -1110,7 +1146,7 @@ def process_daily_betting_slips():
                         "slip_date": today_iso,
                         "title": f"DTP Global Smart Combo Slip {today_iso}",
                         "bookmaker": BOOKMAKER_NAME,
-                        "booking_code": effective_code,
+                        "booking_code": "",
                         "total_odds": total_odds,
                         "legs": legs,
                         "status": "pending",
@@ -1151,22 +1187,23 @@ def process_daily_betting_slips():
         all_won = won_count == len(legs)
         final_status = "won" if all_won else "settled"
         total_odds = float(existing_slip.get("total_odds") or 1.0)
-        b_code = (existing_slip.get("booking_code") or DAILY_BOOKING_CODE or "").strip()
         b_maker = existing_slip.get("bookmaker") or BOOKMAKER_NAME
-        bookmaker_map = resolve_bookmaker_codes(
-            primary_bookmaker=b_maker,
-            seed_code=b_code,
-            targets=["bet9ja", "sportybet", "1xbet", "msport"],
+
+        write_smart_combo_slip_json(
+            today_iso,
+            legs,
+            total_odds,
+            status=final_status,
+            won_count=won_count,
+            bookmaker=b_maker,
         )
 
         recap_caption = format_verified_slip_post(
             today_iso,
             legs,
             total_odds,
-            b_code,
             won_count,
             bookmaker=b_maker,
-            bookmaker_map=bookmaker_map,
         )
         banner = get_fallback_banner("betting", "GLOBAL", f"recap-{today_iso}")
         tg_ok, tg_msg_id = send_telegram_raw(recap_caption, banner, parse_mode="HTML")

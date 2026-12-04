@@ -1,16 +1,27 @@
 {
-  "updated_at": "2026-12-04T19:26:32Z",
+  "updated_at": "2026-12-04T22:07:45Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
     {
-      "id": "032a2861-a35c-47ed-89db-d223fdd45d34",
-      "dedupe_key": "326fd8090018f59575cf3660",
-      "title": "Managing Editor (Volunteer)",
-      "summary": "WeVote — Headquarters: Remote URL: Help inform and empower millions of voters. WeVote is a nonpartisan civic technology nonprofit building tools that help voters make informed decisions and participate in democracy. As…",
+      "id": "2c9c2436-812c-46cc-92be-c1b5d044e362",
+      "dedupe_key": "0e6afa0624ced68156d4bf5c",
+      "title": "1 on 1 Elementary Math Tutor (Remote in US)",
+      "summary": "Think Academy US — Headquarters: URL: Job type: Part -Time (15-20hrs/week) Location: Remote in US Intended Start Date: As soon as possible Pay Range : $20–25/hr Who we are: Think Academy US ( www.TheThinkAcademy.com )…",
       "source_name": "WeWorkRemotely",
       "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/managing-editor-volunteer-326fd809.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-managing-editor-volunteer",
+      "hub_url": "https://dtp-global.github.io/jobs/1-on-1-elementary-math-tutor-remote-in-us-0e6afa06.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/think-academy-us-1-on-1-elementary-math-tutor-remote-in-us",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "8fe1391c-57a7-42c0-a0e7-1d1cd931c0f8",
+      "dedupe_key": "baf75a8ee367828cdaa7caa0",
+      "title": "Customer Success Manager - German Speaking",
+      "summary": "Sonatype — Headquarters: UK - Remote Sonatype is the company helping enterprises build with confidence in the AI era. Trusted by thousands of enterprises and millions of developers, Sonatype gives organizations the…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-german-speaking-baf75a8e.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager-german-speaking",
       "date_posted": "2026-12-04"
     },
     {
@@ -22,6 +33,17 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/strategic-client-architect-7f6df722.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/wrike-strategic-client-architect-1",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "032a2861-a35c-47ed-89db-d223fdd45d34",
+      "dedupe_key": "326fd8090018f59575cf3660",
+      "title": "Managing Editor (Volunteer)",
+      "summary": "WeVote — Headquarters: Remote URL: Help inform and empower millions of voters. WeVote is a nonpartisan civic technology nonprofit building tools that help voters make informed decisions and participate in democracy. As…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/managing-editor-volunteer-326fd809.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-managing-editor-volunteer",
       "date_posted": "2026-12-04"
     },
     {
@@ -91,6 +113,17 @@
       "date_posted": "2026-12-04"
     },
     {
+      "id": "da4d518f-5ca3-4993-8bd0-30490252b79b",
+      "dedupe_key": "d500705e249b69d31c4ae74f",
+      "title": "Marketing Manager, Startup and Ecosystem",
+      "summary": "ClickHouse — ClickHouse is hiring a Marketing Manager, Startup and Ecosystem to own how we grow the number of startups building on ClickHouse. You will build the foundations of our Startup Program, and scale it through…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/marketing-manager-startup-and-ecosystem-d500705e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
+      "date_posted": "2026-12-04"
+    },
+    {
       "id": "625e39a4-e316-47c5-bc8b-427e0992c5da",
       "dedupe_key": "0bf511cbd07ba1c92daee3bb",
       "title": "Capture Manager, US Law Enforcement",
@@ -154,17 +187,6 @@
       "location_or_type": "Europe",
       "hub_url": "https://dtp-global.github.io/jobs/commercial-account-executive-france-6db49e9d.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-commercial-account-executive-france-clickhouse-1138511",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "da4d518f-5ca3-4993-8bd0-30490252b79b",
-      "dedupe_key": "d500705e249b69d31c4ae74f",
-      "title": "Marketing Manager, Startup and Ecosystem",
-      "summary": "ClickHouse — ClickHouse is hiring a Marketing Manager, Startup and Ecosystem to own how we grow the number of startups building on ClickHouse. You will build the foundations of our Startup Program, and scale it through…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/marketing-manager-startup-and-ecosystem-d500705e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
       "date_posted": "2026-12-04"
     },
     {
@@ -308,28 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/technical-senior-manager-db9d0c8a.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-senior-manager-coalfire-1138489",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "fb155322-3c71-4422-aa3d-de37dc541c9c",
-      "dedupe_key": "dead39168dcdd0af3b15c11c",
-      "title": "Director, Total Rewards & People",
-      "summary": "Azul — If driving business success while making life better for employees is your passion, youâve come to the right place. Weâre a small HR team who work hard together to ensure that HR is a key contributor to…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/director-total-rewards-people-dead3916.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-director-total-rewards-people-azul-1138488",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "d6fc5219-f3a7-430f-a7a3-87fa0faffaf4",
-      "dedupe_key": "907b1fb586941c4cf33ff0b4",
-      "title": "Transformation and Change Management Consultant",
-      "summary": "Crosslake Technologies — (This role can be based from anywhere in Europe on a fully remote basis) Transformation and Change Management Practitioner What we believe Technology is no longer just an enabler of business…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/transformation-and-change-management-consultant-907b1fb5.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-transformation-and-change-management-consultant-crosslake-technologies-1138487",
       "date_posted": "2026-12-04"
     }
   ]

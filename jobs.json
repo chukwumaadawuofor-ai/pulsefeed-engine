@@ -1,7 +1,95 @@
 {
-  "updated_at": "2026-12-04T07:44:16Z",
+  "updated_at": "2026-12-04T10:23:46Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "f5e76fee-80cc-4442-adfa-7e92afbccdf2",
+      "dedupe_key": "6db49e9d45362ecb7c70e05e",
+      "title": "Commercial Account Executive - France",
+      "summary": "ClickHouse — ClickHouse is on a mission to grow a vibrant global user community and accelerate our journey as a cloud first company . Weâre looking for a seasoned Commercial Account Executive to help expand our…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/commercial-account-executive-france-6db49e9d.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-commercial-account-executive-france-clickhouse-1138511",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "da4d518f-5ca3-4993-8bd0-30490252b79b",
+      "dedupe_key": "d500705e249b69d31c4ae74f",
+      "title": "Marketing Manager, Startup and Ecosystem",
+      "summary": "ClickHouse — ClickHouse is hiring a Marketing Manager, Startup and Ecosystem to own how we grow the number of startups building on ClickHouse. You will build the foundations of our Startup Program, and scale it through…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/marketing-manager-startup-and-ecosystem-d500705e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "625e39a4-e316-47c5-bc8b-427e0992c5da",
+      "dedupe_key": "0bf511cbd07ba1c92daee3bb",
+      "title": "Capture Manager, US Law Enforcement",
+      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/capture-manager-us-law-enforcement-0bf511cb.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-capture-manager-us-law-enforcement-trm-labs-1138509",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "cdf572b3-26e3-4b57-8d1c-f3fc383a7bee",
+      "dedupe_key": "c3b583d39050a973563b25c8",
+      "title": "Head of Integrated Marketing",
+      "summary": "ONE — About OnePay OnePay is the consumer fintech trusted by millions of Americans to make money better. Our financial system is broken. High fees, low rates, and too few ways to actually grow your money. Weâre fixing…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/head-of-integrated-marketing-c3b583d3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-head-of-integrated-marketing-one-1138508",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "4bfe2811-46ac-42c1-a3ee-297f342ff0e6",
+      "dedupe_key": "dc543c9986691268a852352c",
+      "title": "Strategic Account Executive (Central)",
+      "summary": "Oscilar — At Oscilar, we're building the most advanced AI Risk Decisioningâ¢ Platform. Banks, fintechs, and digitally native organizations rely on us to manage their fraud, credit, and compliance risk with the power of…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/strategic-account-executive-central-dc543c99.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-strategic-account-executive-central-oscilar-1138506",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "2ba52f9c-916a-467f-ba5b-96628144fa0a",
+      "dedupe_key": "d57d2aee95039accf20c1c66",
+      "title": "Partnerships Operations Associate",
+      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/partnerships-operations-associate-d57d2aee.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-partnerships-operations-associate-trm-labs-1138505",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "1d4a1e2f-5d66-49fd-8d1e-0a28c8ba852d",
+      "dedupe_key": "2cfee31f2da80820cb6c7eb2",
+      "title": "Engagement Manager - AMER",
+      "summary": "ClickHouse — ClickHouse is the open-source, real-time analytical database behind a lot of today's AI. More than 5,000 companies build on ClickHouse, including Anthropic, OpenAI, Tesla and Meta. As an Engagement Manager…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-amer-2cfee31f.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-amer-clickhouse-1138503",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "d44f5dd8-5db6-414d-a878-f8d2acec9c2d",
+      "dedupe_key": "16485273906fa093db0894be",
+      "title": "Radiology Service Coordinator (PT Weekend Evenings | 2:30-10:30)",
+      "summary": "Radiology Partners — Headquarters: URL: This is a remote role supporting the Maricopa County region. Candidates must reside within Maricopa County, Arizona. WHO WE ARE AND WHAT WE DO: Radiology Partners, through its…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/radiology-service-coordinator-pt-weekend-evenings-2-30-10-30-16485273.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/radiology-partners-radiology-service-coordinator-pt-weekend-evenings-2-30-10-30",
+      "date_posted": "2026-12-04"
+    },
     {
       "id": "6f343264-68f4-489b-9bfa-fbfa3c4ce114",
       "dedupe_key": "828e9fc2dd305dcf9af8ad21",
@@ -33,6 +121,28 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/software-development-engineer-3-713051fe.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-software-development-engineer-3-twilio-1138500",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "5a75bb57-e0f0-4ea3-8aad-4d35616ffd09",
+      "dedupe_key": "34926d7e7d3854b4fe26b4aa",
+      "title": "Senior Commercial Account Executive, Acquisition | CA | Remote",
+      "summary": "Grafana Labs — Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-commercial-account-executive-acquisition-ca-remote-34926d7e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-commercial-account-executive-acquisition-ca-remote-grafana-labs-1138492",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "9a99e23e-1c58-438d-a663-739b4ae2a364",
+      "dedupe_key": "8e88d78b5b54a30979083608",
+      "title": "Digital Customer Success Manager, AI & Automation",
+      "summary": "Samsara — Headquarters: Remote - Austin; Remote - CA; Remote - Chicago; Remote - Dallas; Remote - Houston; Remote - Seattle Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/digital-customer-success-manager-ai-automation-8e88d78b.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-digital-customer-success-manager-ai-automation",
       "date_posted": "2026-12-04"
     },
     {
@@ -88,28 +198,6 @@
       "location_or_type": "Europe",
       "hub_url": "https://dtp-global.github.io/jobs/smb-account-executive-france-remote-806ecf4c.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-smb-account-executive-france-remote-grafana-labs-1138493",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "5a75bb57-e0f0-4ea3-8aad-4d35616ffd09",
-      "dedupe_key": "34926d7e7d3854b4fe26b4aa",
-      "title": "Senior Commercial Account Executive, Acquisition | CA | Remote",
-      "summary": "Grafana Labs — Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-commercial-account-executive-acquisition-ca-remote-34926d7e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-commercial-account-executive-acquisition-ca-remote-grafana-labs-1138492",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "9a99e23e-1c58-438d-a663-739b4ae2a364",
-      "dedupe_key": "8e88d78b5b54a30979083608",
-      "title": "Digital Customer Success Manager, AI & Automation",
-      "summary": "Samsara — Headquarters: Remote - Austin; Remote - CA; Remote - Chicago; Remote - Dallas; Remote - Houston; Remote - Seattle Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/digital-customer-success-manager-ai-automation-8e88d78b.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-digital-customer-success-manager-ai-automation",
       "date_posted": "2026-12-04"
     },
     {
@@ -243,94 +331,6 @@
       "hub_url": "https://dtp-global.github.io/jobs/food-operations-analyst-bbe6843a.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-food-operations-analyst-foodsmart-1138479",
       "date_posted": "2026-12-04"
-    },
-    {
-      "id": "2221216c-52fd-424c-8f04-f23dac96ab39",
-      "dedupe_key": "becd4646011ae70bee952b57",
-      "title": "Senior Vice President, Client Success & Implementation",
-      "summary": "PeopleGrove — About the Role PeopleGrove is seeking a Senior Vice President of Client Success & Implementation to lead the full post-sale customer journey, from onboarding and implementation through adoption, renewal…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-vice-president-client-success-implementation-becd4646.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-vice-president-client-success-implementation-peoplegrove-1138478",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "de60e4af-18d7-4456-afba-1b84749c1e06",
-      "dedupe_key": "c261e7a38fd3049b31f5c4ee",
-      "title": "Director, Data Strategy",
-      "summary": "Bounteous — Bounteous is a global AI Services firm where agentic engineering and human experience converge to deliver transformative business outcomes for the enterprise. We help organizations design, build, and scale…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/director-data-strategy-c261e7a3.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-director-data-strategy-bounteous-1138485",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "6a8a2022-5703-4f07-ac76-b76eb3808476",
-      "dedupe_key": "886fe98baf90cfc3405a586c",
-      "title": "Growth Marketing Manager",
-      "summary": "LiveKit — About LiveKit LiveKit is building the infrastructure layer for the voice-driven era of computing. Our platform gives developers everything they need to build, test, deploy, scale, and observe agents in…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/growth-marketing-manager-886fe98b.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-growth-marketing-manager-livekit-1138475",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "fe288047-193e-44bd-bcee-afac65b934fd",
-      "dedupe_key": "75da1a206ab48b2ef810a337",
-      "title": "Technical Support Specialist",
-      "summary": "Manara — Headquarters: Egypt Type: Full-time, 8 hours/day · Location: Remote (Egypt) About the role Manara is launching a dedicated support operation for a new program in partnership with Google. As our Egypt Support…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-support-specialist-75da1a20.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/manara-technical-support-specialist",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "e8f612ef-7882-42f4-827f-37e0fce8857e",
-      "dedupe_key": "6ded0d3f601116ea5c378702",
-      "title": "Customer Solutions Manager",
-      "summary": "Assignar — Headquarters: Sydney, NSW Customer Solutions Manager Full time Location: Remote in Australia (Sydney, Brisbane or Gold Coast preferred) Mid/Senior role Regular travel to customer sites, mostly east coast day…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-solutions-manager-6ded0d3f.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/assignar-customer-solutions-manager",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "abcca62c-841c-4bd5-8034-3089103e4700",
-      "dedupe_key": "26a9a28d533e84ba5f71f701",
-      "title": "Newsletter Team Co-Lead",
-      "summary": "WeVote — Headquarters: Remote URL: * Fraud and phishing warning * Please apply directly via our volunteering portal/ATS at Do not apply via any other job portals, aggregators, or sites, as your information may not be…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/newsletter-team-co-lead-26a9a28d.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-newsletter-team-co-lead",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "3a75b54c-750a-479e-a65e-980177f667b4",
-      "dedupe_key": "c5e44549226b76fa69c1073d",
-      "title": "Financial Controller 1",
-      "summary": "WeVote — Headquarters: Remote URL: Help Strengthen Democracy Through Civic Technology WeVote is a nonpartisan, nonprofit civic technology organization powered by more than 250 volunteers across the United States. Our…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/financial-controller-1-c5e44549.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-financial-controller-1",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "400cd393-5a8d-44e4-bac1-e2c1c8a9773d",
-      "dedupe_key": "82cb8667b85abb45617dadbf",
-      "title": "Enterprise Account Executive - Japan",
-      "summary": "ElevenLabs — About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the first human-like AI voice model. Today, we serve millions…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Asia",
-      "hub_url": "https://dtp-global.github.io/jobs/enterprise-account-executive-japan-82cb8667.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-enterprise-account-executive-japan-elevenlabs-1138473",
-      "date_posted": "2026-12-03"
     }
   ]
 }

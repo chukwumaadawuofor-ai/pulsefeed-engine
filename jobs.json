@@ -1,7 +1,40 @@
 {
-  "updated_at": "2026-12-04T16:20:54Z",
+  "updated_at": "2026-12-04T19:26:32Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "032a2861-a35c-47ed-89db-d223fdd45d34",
+      "dedupe_key": "326fd8090018f59575cf3660",
+      "title": "Managing Editor (Volunteer)",
+      "summary": "WeVote — Headquarters: Remote URL: Help inform and empower millions of voters. WeVote is a nonpartisan civic technology nonprofit building tools that help voters make informed decisions and participate in democracy. As…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/managing-editor-volunteer-326fd809.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-managing-editor-volunteer",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "83cefb3d-b0bf-4cf2-9c88-9e5c7ad5e949",
+      "dedupe_key": "7f6df7221496fce6104df222",
+      "title": "Strategic Client Architect",
+      "summary": "Wrike — Headquarters: Cyprus - Remote Wrike is the most powerful work management platform. Built for teams and organizations looking to collaborate, create, and exceed every day, Wrike brings everyone and all work into…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/strategic-client-architect-7f6df722.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/wrike-strategic-client-architect-1",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "ff407e57-1ddb-41d5-9f89-056d219b0a57",
+      "dedupe_key": "05807f2549369095dfe5ca64",
+      "title": "Underground Transmission Engineer - U.S. Remote",
+      "summary": "AECOM — Company Description Work with Us. Change the World. At AECOM, we're delivering a better world. Whether improving your commute, keeping the lights on, providing access to clean water, or transforming skylines…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/underground-transmission-engineer-u-s-remote-05807f25.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-underground-transmission-engineer-u-s-remote-aecom-1138524",
+      "date_posted": "2026-12-04"
+    },
     {
       "id": "aa1cb1ba-a9e7-4dfa-ad0f-67b12eaf107a",
       "dedupe_key": "b62bc73360c65dedb3671a8a",
@@ -22,17 +55,6 @@
       "location_or_type": "UK Only",
       "hub_url": "https://dtp-global.github.io/jobs/technical-project-manager-commercial-integrations-f56b636b.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-project-manager-commercial-integrations-qima-1138526",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "ff407e57-1ddb-41d5-9f89-056d219b0a57",
-      "dedupe_key": "05807f2549369095dfe5ca64",
-      "title": "Underground Transmission Engineer - U.S. Remote",
-      "summary": "AECOM — Company Description Work with Us. Change the World. At AECOM, we're delivering a better world. Whether improving your commute, keeping the lights on, providing access to clean water, or transforming skylines…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/underground-transmission-engineer-u-s-remote-05807f25.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-underground-transmission-engineer-u-s-remote-aecom-1138524",
       "date_posted": "2026-12-04"
     },
     {
@@ -66,39 +88,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/product-partnerships-manager-8dd603af.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-product-partnerships-manager-one-1138514",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "f5e76fee-80cc-4442-adfa-7e92afbccdf2",
-      "dedupe_key": "6db49e9d45362ecb7c70e05e",
-      "title": "Commercial Account Executive - France",
-      "summary": "ClickHouse — ClickHouse is on a mission to grow a vibrant global user community and accelerate our journey as a cloud first company . Weâre looking for a seasoned Commercial Account Executive to help expand our…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/commercial-account-executive-france-6db49e9d.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-commercial-account-executive-france-clickhouse-1138511",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "da4d518f-5ca3-4993-8bd0-30490252b79b",
-      "dedupe_key": "d500705e249b69d31c4ae74f",
-      "title": "Marketing Manager, Startup and Ecosystem",
-      "summary": "ClickHouse — ClickHouse is hiring a Marketing Manager, Startup and Ecosystem to own how we grow the number of startups building on ClickHouse. You will build the foundations of our Startup Program, and scale it through…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/marketing-manager-startup-and-ecosystem-d500705e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "d44f5dd8-5db6-414d-a878-f8d2acec9c2d",
-      "dedupe_key": "16485273906fa093db0894be",
-      "title": "Radiology Service Coordinator (PT Weekend Evenings | 2:30-10:30)",
-      "summary": "Radiology Partners — Headquarters: URL: This is a remote role supporting the Maricopa County region. Candidates must reside within Maricopa County, Arizona. WHO WE ARE AND WHAT WE DO: Radiology Partners, through its…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/radiology-service-coordinator-pt-weekend-evenings-2-30-10-30-16485273.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/radiology-partners-radiology-service-coordinator-pt-weekend-evenings-2-30-10-30",
       "date_posted": "2026-12-04"
     },
     {
@@ -154,6 +143,39 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-amer-2cfee31f.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-amer-clickhouse-1138503",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "f5e76fee-80cc-4442-adfa-7e92afbccdf2",
+      "dedupe_key": "6db49e9d45362ecb7c70e05e",
+      "title": "Commercial Account Executive - France",
+      "summary": "ClickHouse — ClickHouse is on a mission to grow a vibrant global user community and accelerate our journey as a cloud first company . Weâre looking for a seasoned Commercial Account Executive to help expand our…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/commercial-account-executive-france-6db49e9d.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-commercial-account-executive-france-clickhouse-1138511",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "da4d518f-5ca3-4993-8bd0-30490252b79b",
+      "dedupe_key": "d500705e249b69d31c4ae74f",
+      "title": "Marketing Manager, Startup and Ecosystem",
+      "summary": "ClickHouse — ClickHouse is hiring a Marketing Manager, Startup and Ecosystem to own how we grow the number of startups building on ClickHouse. You will build the foundations of our Startup Program, and scale it through…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/marketing-manager-startup-and-ecosystem-d500705e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "d44f5dd8-5db6-414d-a878-f8d2acec9c2d",
+      "dedupe_key": "16485273906fa093db0894be",
+      "title": "Radiology Service Coordinator (PT Weekend Evenings | 2:30-10:30)",
+      "summary": "Radiology Partners — Headquarters: URL: This is a remote role supporting the Maricopa County region. Candidates must reside within Maricopa County, Arizona. WHO WE ARE AND WHAT WE DO: Radiology Partners, through its…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/radiology-service-coordinator-pt-weekend-evenings-2-30-10-30-16485273.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/radiology-partners-radiology-service-coordinator-pt-weekend-evenings-2-30-10-30",
       "date_posted": "2026-12-04"
     },
     {
@@ -308,28 +330,6 @@
       "location_or_type": "UK Only",
       "hub_url": "https://dtp-global.github.io/jobs/transformation-and-change-management-consultant-907b1fb5.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-transformation-and-change-management-consultant-crosslake-technologies-1138487",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "b5425077-54f8-44a7-b346-82d821ed1d95",
-      "dedupe_key": "5e5ca09cc0e632b06810e142",
-      "title": "Planning Manager",
-      "summary": "Spreetail — Spreetailâ¯propels brands to increase their ecommerce market share across the globe while improving their operational costs. Learn how we are building one of the fastest-growing ecommerce companies in…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/planning-manager-5e5ca09c.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-planning-manager-spreetail-1138486",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "dc719931-40de-430b-94ad-7bd671ea7f32",
-      "dedupe_key": "4496fcd3cf184a099dddc916",
-      "title": "Freelance AV QC Technician",
-      "summary": "Wordbank — THE ROLE We are seeking skilled, English-speaking Freelance AV Quality Control Technicians for upcoming projects with one of the worldâs largest streaming platforms. Operating at the level of a Master AV QC…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/freelance-av-qc-technician-4496fcd3.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-freelance-av-qc-technician-wordbank-1138477",
       "date_posted": "2026-12-04"
     }
   ]

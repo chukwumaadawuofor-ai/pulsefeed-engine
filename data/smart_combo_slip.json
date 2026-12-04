@@ -1,6 +1,6 @@
 {
   "title": "DTP GLOBAL SMART COMBO SLIP",
-  "slip_date": "2026-12-04",
+  "slip_date": "2026-12-05",
   "combined_odds": "6.43x",
   "combined_odds_value": 6.43,
   "mode_label": "Safe Bankers + Big Value",
@@ -9,12 +9,12 @@
   "status": "active",
   "won_count": null,
   "total_legs": 4,
-  "updated_at": "2026-12-04T19:58:00.174267+01:00",
+  "updated_at": "2026-12-05T00:26:19.510681+01:00",
   "legs": [
     {
-      "match": "Alavés vs Espanyol",
-      "league": "La Liga",
-      "kickoff_wat": "21:00 WAT",
+      "match": "Chelsea vs Liverpool",
+      "league": "Premier League",
+      "kickoff_wat": "13:30 WAT",
       "tier": "SAFE BANKER",
       "pick_label": "Over 1.5 Goals",
       "odds": "1.30",
@@ -22,9 +22,9 @@
       "final_score": ""
     },
     {
-      "match": "Bologna vs AS Roma",
-      "league": "Serie A",
-      "kickoff_wat": "20:45 WAT",
+      "match": "Bournemouth vs Hull",
+      "league": "Premier League",
+      "kickoff_wat": "16:00 WAT",
       "tier": "SAFE BANKER",
       "pick_label": "Over 1.5 Goals",
       "odds": "1.30",
@@ -32,9 +32,9 @@
       "final_score": ""
     },
     {
-      "match": "Bayern vs Paderborn",
-      "league": "Bundesliga",
-      "kickoff_wat": "20:30 WAT",
+      "match": "Aston Villa vs C Palace",
+      "league": "Premier League",
+      "kickoff_wat": "16:00 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",
@@ -42,9 +42,9 @@
       "final_score": ""
     },
     {
-      "match": "Toulouse vs PSG",
-      "league": "Ligue 1",
-      "kickoff_wat": "20:45 WAT",
+      "match": "Leeds vs Ipswich",
+      "league": "Premier League",
+      "kickoff_wat": "16:00 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",

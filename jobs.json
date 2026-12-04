@@ -1,7 +1,40 @@
 {
-  "updated_at": "2026-12-04T13:39:11Z",
+  "updated_at": "2026-12-04T16:20:54Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "aa1cb1ba-a9e7-4dfa-ad0f-67b12eaf107a",
+      "dedupe_key": "b62bc73360c65dedb3671a8a",
+      "title": "Senior Civil/Structural Forensic Engineer",
+      "summary": "J.S. Held LLC — Company Description Are you looking to join an organization that is growing and dynamic? What about a high-energy, collaborative environment that rewards hard work? J.S. Held is a global consulting firm…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-civil-structural-forensic-engineer-b62bc733.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-civil-structural-forensic-engineer-j-s-held-llc-1138527",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "8bcc891c-2afd-484c-8e04-afa4fd13fabf",
+      "dedupe_key": "f56b636bbedb861a7eade52d",
+      "title": "Technical Project Manager, Commercial Integrations",
+      "summary": "QIMA — Company Description At QIMA, we are on a mission to help our clients make products consumers can trust. We have developed compliance solutions for testing, inspection and certification (TIC) that enable supply…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://dtp-global.github.io/jobs/technical-project-manager-commercial-integrations-f56b636b.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-project-manager-commercial-integrations-qima-1138526",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "ff407e57-1ddb-41d5-9f89-056d219b0a57",
+      "dedupe_key": "05807f2549369095dfe5ca64",
+      "title": "Underground Transmission Engineer - U.S. Remote",
+      "summary": "AECOM — Company Description Work with Us. Change the World. At AECOM, we're delivering a better world. Whether improving your commute, keeping the lights on, providing access to clean water, or transforming skylines…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/underground-transmission-engineer-u-s-remote-05807f25.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-underground-transmission-engineer-u-s-remote-aecom-1138524",
+      "date_posted": "2026-12-04"
+    },
     {
       "id": "5a7ab67b-44ab-4165-8607-69db84e002e7",
       "dedupe_key": "1de7154a31d99181f3b3ea16",
@@ -297,39 +330,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/freelance-av-qc-technician-4496fcd3.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-freelance-av-qc-technician-wordbank-1138477",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "5cb06831-9430-48a3-a0e2-d29b64af629c",
-      "dedupe_key": "753ca236f41377decaba16c5",
-      "title": "Sr. Accountant",
-      "summary": "Included Health — The Sr. Accountant role is responsible for supporting the monthly, quarterly, and annual close processes and ensuring accurate, timely, and well-supported financial reporting. This role prepares…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/sr-accountant-753ca236.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-sr-accountant-included-health-1138484",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "139d4142-6640-46f8-b275-4968769e4939",
-      "dedupe_key": "821bad9fdb2eced3c39e4ddd",
-      "title": "Senior iOS Engineer, Core Engagement",
-      "summary": "Raya — We are seeking a Senior iOS Engineer to join our Core Engagement client team. Core Engagement owns key in-app experiences that shape how Raya members interact, communicate, and build meaningful connections. The…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-ios-engineer-core-engagement-821bad9f.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-ios-engineer-core-engagement-raya-1138483",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "0fcade4f-0644-408e-8a57-cce99b0b0390",
-      "dedupe_key": "ebe5dca19247d505128c3254",
-      "title": "Account Executive - 1114",
-      "summary": "Lightcast — Important information before applying: Work Authorization: To respect your time, we cannot provide employment visa sponsorship for this position now or in the future. Before applying, please confirm that you…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/account-executive-1114-ebe5dca1.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-executive-1114-lightcast-1138482",
       "date_posted": "2026-12-04"
     }
   ]

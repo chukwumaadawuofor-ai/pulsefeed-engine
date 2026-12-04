@@ -71,11 +71,11 @@ jobs:
           export BOOKMAKER_NAME DAILY_BOOKING_CODE FORCE_PROMO_BANNER
           python worker.py
 
-      - name: Commit & Push Updated AI Discovery Files
+      - name: Commit & Push Updated AI Discovery & Slip Files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml feed.xml llms.txt || true
+          git add sitemap.xml feed.xml llms.txt data/smart_combo_slip.json || true
 
           # Publish generated individual post-sharing pages
           if [ -d posts ]; then
@@ -83,7 +83,7 @@ jobs:
           fi
 
           if ! git diff --staged --quiet; then
-            git commit -m "chore(dtp-global): update AI discovery files [skip ci]"
+            git commit -m "chore(dtp-global): update AI discovery files and smart combo slip [skip ci]"
             git pull --rebase --autostash origin HEAD
             git push
           fi

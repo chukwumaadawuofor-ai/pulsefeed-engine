@@ -1,7 +1,40 @@
 {
-  "updated_at": "2026-12-04T10:23:46Z",
+  "updated_at": "2026-12-04T13:39:11Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "5a7ab67b-44ab-4165-8607-69db84e002e7",
+      "dedupe_key": "1de7154a31d99181f3b3ea16",
+      "title": "Director, Sales - Retail Analytics/Retail Media",
+      "summary": "NielsenIQ — Company Description R26_0027946 Location: Remote; must be in US at time of application to be considered. Job Description About this job We are seeking an ambitious and results-oriented Director of Sales to…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/director-sales-retail-analytics-retail-media-1de7154a.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-director-sales-retail-analytics-retail-media-nielseniq-1138518",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "b896ad53-34ad-4ecf-aa8d-1cba4e2fd81c",
+      "dedupe_key": "99107642108e1812666d2901",
+      "title": "Applied Scientist",
+      "summary": "ONE — About OnePay OnePay is the consumer fintech trusted by millions of Americans to make money better. Our financial system is broken. High fees, low rates, and too few ways to actually grow your money. Weâre fixing…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/applied-scientist-99107642.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-applied-scientist-one-1138515",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "4d13d9e0-165a-48b4-a0ba-bd960cdde868",
+      "dedupe_key": "8dd603aff6fdc1be7d11f093",
+      "title": "Product Partnerships Manager",
+      "summary": "ONE — About OnePay OnePay is the consumer fintech trusted by millions of Americans to make money better. Our financial system is broken. High fees, low rates, and too few ways to actually grow your money. Weâre fixing…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/product-partnerships-manager-8dd603af.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-product-partnerships-manager-one-1138514",
+      "date_posted": "2026-12-04"
+    },
     {
       "id": "f5e76fee-80cc-4442-adfa-7e92afbccdf2",
       "dedupe_key": "6db49e9d45362ecb7c70e05e",
@@ -22,6 +55,17 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/marketing-manager-startup-and-ecosystem-d500705e.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "d44f5dd8-5db6-414d-a878-f8d2acec9c2d",
+      "dedupe_key": "16485273906fa093db0894be",
+      "title": "Radiology Service Coordinator (PT Weekend Evenings | 2:30-10:30)",
+      "summary": "Radiology Partners — Headquarters: URL: This is a remote role supporting the Maricopa County region. Candidates must reside within Maricopa County, Arizona. WHO WE ARE AND WHAT WE DO: Radiology Partners, through its…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/radiology-service-coordinator-pt-weekend-evenings-2-30-10-30-16485273.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/radiology-partners-radiology-service-coordinator-pt-weekend-evenings-2-30-10-30",
       "date_posted": "2026-12-04"
     },
     {
@@ -80,17 +124,6 @@
       "date_posted": "2026-12-04"
     },
     {
-      "id": "d44f5dd8-5db6-414d-a878-f8d2acec9c2d",
-      "dedupe_key": "16485273906fa093db0894be",
-      "title": "Radiology Service Coordinator (PT Weekend Evenings | 2:30-10:30)",
-      "summary": "Radiology Partners — Headquarters: URL: This is a remote role supporting the Maricopa County region. Candidates must reside within Maricopa County, Arizona. WHO WE ARE AND WHAT WE DO: Radiology Partners, through its…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/radiology-service-coordinator-pt-weekend-evenings-2-30-10-30-16485273.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/radiology-partners-radiology-service-coordinator-pt-weekend-evenings-2-30-10-30",
-      "date_posted": "2026-12-04"
-    },
-    {
       "id": "6f343264-68f4-489b-9bfa-fbfa3c4ce114",
       "dedupe_key": "828e9fc2dd305dcf9af8ad21",
       "title": "Strategic Compensation & Total Rewards Analyst",
@@ -135,39 +168,6 @@
       "date_posted": "2026-12-04"
     },
     {
-      "id": "9a99e23e-1c58-438d-a663-739b4ae2a364",
-      "dedupe_key": "8e88d78b5b54a30979083608",
-      "title": "Digital Customer Success Manager, AI & Automation",
-      "summary": "Samsara — Headquarters: Remote - Austin; Remote - CA; Remote - Chicago; Remote - Dallas; Remote - Houston; Remote - Seattle Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/digital-customer-success-manager-ai-automation-8e88d78b.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-digital-customer-success-manager-ai-automation",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "91cc9334-ff8c-4572-8795-408f7b79cc88",
-      "dedupe_key": "c184d6b95322ffb282128bf4",
-      "title": "Senior Mainframe Systems Programmer - Network",
-      "summary": "Ensono — At Ensono, our Purpose is to be a relentless ally, disrupting the status quo and unleashing our clients to Do Great Things! We enable our clients to achieve key business outcomes that reshape how our world…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-mainframe-systems-programmer-network-c184d6b9.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-mainframe-systems-programmer-network-ensono-1138498",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "e7ae15c3-933a-42a0-93a3-79895a87f70e",
-      "dedupe_key": "1e317393fcda27622c9d2b63",
-      "title": "AI Marketer",
-      "summary": "Sermo — We are looking for a builder who reaches for AI first. Your job is to find where marketing loses time and money to manual, repetitive work and replace it with AI workflows, agents and automations. This is…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/ai-marketer-1e317393.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-ai-marketer-sermo-1138497",
-      "date_posted": "2026-12-04"
-    },
-    {
       "id": "4da52ad4-7207-4cf5-97e4-c43bbd70e27a",
       "dedupe_key": "284de1f70fa5d559d33c23ca",
       "title": "Senior AI Engineer - Grafana AI/ML | Germany | Remote",
@@ -198,6 +198,39 @@
       "location_or_type": "Europe",
       "hub_url": "https://dtp-global.github.io/jobs/smb-account-executive-france-remote-806ecf4c.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-smb-account-executive-france-remote-grafana-labs-1138493",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "91cc9334-ff8c-4572-8795-408f7b79cc88",
+      "dedupe_key": "c184d6b95322ffb282128bf4",
+      "title": "Senior Mainframe Systems Programmer - Network",
+      "summary": "Ensono — At Ensono, our Purpose is to be a relentless ally, disrupting the status quo and unleashing our clients to Do Great Things! We enable our clients to achieve key business outcomes that reshape how our world…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-mainframe-systems-programmer-network-c184d6b9.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-mainframe-systems-programmer-network-ensono-1138498",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "e7ae15c3-933a-42a0-93a3-79895a87f70e",
+      "dedupe_key": "1e317393fcda27622c9d2b63",
+      "title": "AI Marketer",
+      "summary": "Sermo — We are looking for a builder who reaches for AI first. Your job is to find where marketing loses time and money to manual, repetitive work and replace it with AI workflows, agents and automations. This is…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/ai-marketer-1e317393.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-ai-marketer-sermo-1138497",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "9a99e23e-1c58-438d-a663-739b4ae2a364",
+      "dedupe_key": "8e88d78b5b54a30979083608",
+      "title": "Digital Customer Success Manager, AI & Automation",
+      "summary": "Samsara — Headquarters: Remote - Austin; Remote - CA; Remote - Chicago; Remote - Dallas; Remote - Houston; Remote - Seattle Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/digital-customer-success-manager-ai-automation-8e88d78b.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-digital-customer-success-manager-ai-automation",
       "date_posted": "2026-12-04"
     },
     {
@@ -297,39 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/account-executive-1114-ebe5dca1.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-account-executive-1114-lightcast-1138482",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "ba6df76a-7731-48eb-8786-b7f93f84dd8c",
-      "dedupe_key": "6c3d0633c694d937efa19933",
-      "title": "Senior Sales Engineer - Bay Area",
-      "summary": "Saviynt — Saviynt's AI-powered identity platform manages and governs human and non-human access to all of an organization's applications, data, and business processes. Customers trust Saviynt to safeguard their digital…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-sales-engineer-bay-area-6c3d0633.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-sales-engineer-bay-area-saviynt-1138481",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "614fd802-a3c7-4ff0-b311-7adac69098eb",
-      "dedupe_key": "bbe8d10e183b6b8d9b5bec04",
-      "title": "Senior Sales Engineer - San Francisco, Bay Area",
-      "summary": "Saviynt — Saviynt's AI-powered identity platform manages and governs human and non-human access to all of an organization's applications, data, and business processes. Customers trust Saviynt to safeguard their digital…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-sales-engineer-san-francisco-bay-area-bbe8d10e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-sales-engineer-san-francisco-bay-area-saviynt-1138480",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "d8b8ffb8-e931-4698-9c66-87f5564f01e0",
-      "dedupe_key": "bbe6843ac91ec66c3678e7bc",
-      "title": "Food Operations Analyst",
-      "summary": "Foodsmart — About Foodsmart: Foodsmart is the leading Foodcare platform in the U.S., built to deliver nutrition-driven healthcare at scale. Powered by a national network of Registered Dietitians, Foodsmart combines…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/food-operations-analyst-bbe6843a.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-food-operations-analyst-foodsmart-1138479",
       "date_posted": "2026-12-04"
     }
   ]

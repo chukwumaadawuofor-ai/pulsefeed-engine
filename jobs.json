@@ -1,17 +1,105 @@
 {
-  "updated_at": "2026-12-03T22:55:32Z",
+  "updated_at": "2026-12-04T02:38:41Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
     {
-      "id": "6a8a2022-5703-4f07-ac76-b76eb3808476",
-      "dedupe_key": "886fe98baf90cfc3405a586c",
-      "title": "Growth Marketing Manager",
-      "summary": "LiveKit — About LiveKit LiveKit is building the infrastructure layer for the voice-driven era of computing. Our platform gives developers everything they need to build, test, deploy, scale, and observe agents in…",
+      "id": "de60e4af-18d7-4456-afba-1b84749c1e06",
+      "dedupe_key": "c261e7a38fd3049b31f5c4ee",
+      "title": "Director, Data Strategy",
+      "summary": "Bounteous — Bounteous is a global AI Services firm where agentic engineering and human experience converge to deliver transformative business outcomes for the enterprise. We help organizations design, build, and scale…",
       "source_name": "RemoteOK",
       "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/growth-marketing-manager-886fe98b.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-growth-marketing-manager-livekit-1138475",
-      "date_posted": "2026-12-03"
+      "hub_url": "https://dtp-global.github.io/jobs/director-data-strategy-c261e7a3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-director-data-strategy-bounteous-1138485",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "5cb06831-9430-48a3-a0e2-d29b64af629c",
+      "dedupe_key": "753ca236f41377decaba16c5",
+      "title": "Sr. Accountant",
+      "summary": "Included Health — The Sr. Accountant role is responsible for supporting the monthly, quarterly, and annual close processes and ensuring accurate, timely, and well-supported financial reporting. This role prepares…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/sr-accountant-753ca236.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-sr-accountant-included-health-1138484",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "139d4142-6640-46f8-b275-4968769e4939",
+      "dedupe_key": "821bad9fdb2eced3c39e4ddd",
+      "title": "Senior iOS Engineer, Core Engagement",
+      "summary": "Raya — We are seeking a Senior iOS Engineer to join our Core Engagement client team. Core Engagement owns key in-app experiences that shape how Raya members interact, communicate, and build meaningful connections. The…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-ios-engineer-core-engagement-821bad9f.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-ios-engineer-core-engagement-raya-1138483",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "0fcade4f-0644-408e-8a57-cce99b0b0390",
+      "dedupe_key": "ebe5dca19247d505128c3254",
+      "title": "Account Executive - 1114",
+      "summary": "Lightcast — Important information before applying: Work Authorization: To respect your time, we cannot provide employment visa sponsorship for this position now or in the future. Before applying, please confirm that you…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/account-executive-1114-ebe5dca1.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-executive-1114-lightcast-1138482",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "ba6df76a-7731-48eb-8786-b7f93f84dd8c",
+      "dedupe_key": "6c3d0633c694d937efa19933",
+      "title": "Senior Sales Engineer - Bay Area",
+      "summary": "Saviynt — Saviynt's AI-powered identity platform manages and governs human and non-human access to all of an organization's applications, data, and business processes. Customers trust Saviynt to safeguard their digital…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-sales-engineer-bay-area-6c3d0633.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-sales-engineer-bay-area-saviynt-1138481",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "614fd802-a3c7-4ff0-b311-7adac69098eb",
+      "dedupe_key": "bbe8d10e183b6b8d9b5bec04",
+      "title": "Senior Sales Engineer - San Francisco, Bay Area",
+      "summary": "Saviynt — Saviynt's AI-powered identity platform manages and governs human and non-human access to all of an organization's applications, data, and business processes. Customers trust Saviynt to safeguard their digital…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-sales-engineer-san-francisco-bay-area-bbe8d10e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-sales-engineer-san-francisco-bay-area-saviynt-1138480",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "d8b8ffb8-e931-4698-9c66-87f5564f01e0",
+      "dedupe_key": "bbe6843ac91ec66c3678e7bc",
+      "title": "Food Operations Analyst",
+      "summary": "Foodsmart — About Foodsmart: Foodsmart is the leading Foodcare platform in the U.S., built to deliver nutrition-driven healthcare at scale. Powered by a national network of Registered Dietitians, Foodsmart combines…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/food-operations-analyst-bbe6843a.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-food-operations-analyst-foodsmart-1138479",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "2221216c-52fd-424c-8f04-f23dac96ab39",
+      "dedupe_key": "becd4646011ae70bee952b57",
+      "title": "Senior Vice President, Client Success & Implementation",
+      "summary": "PeopleGrove — About the Role PeopleGrove is seeking a Senior Vice President of Client Success & Implementation to lead the full post-sale customer journey, from onboarding and implementation through adoption, renewal…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-vice-president-client-success-implementation-becd4646.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-vice-president-client-success-implementation-peoplegrove-1138478",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "dc719931-40de-430b-94ad-7bd671ea7f32",
+      "dedupe_key": "4496fcd3cf184a099dddc916",
+      "title": "Freelance AV QC Technician",
+      "summary": "Wordbank — THE ROLE We are seeking skilled, English-speaking Freelance AV Quality Control Technicians for upcoming projects with one of the worldâs largest streaming platforms. Operating at the level of a Master AV QC…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/freelance-av-qc-technician-4496fcd3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-freelance-av-qc-technician-wordbank-1138477",
+      "date_posted": "2026-12-04"
     },
     {
       "id": "fe288047-193e-44bd-bcee-afac65b934fd",
@@ -25,6 +113,17 @@
       "date_posted": "2026-12-03"
     },
     {
+      "id": "6a8a2022-5703-4f07-ac76-b76eb3808476",
+      "dedupe_key": "886fe98baf90cfc3405a586c",
+      "title": "Growth Marketing Manager",
+      "summary": "LiveKit — About LiveKit LiveKit is building the infrastructure layer for the voice-driven era of computing. Our platform gives developers everything they need to build, test, deploy, scale, and observe agents in…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/growth-marketing-manager-886fe98b.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-growth-marketing-manager-livekit-1138475",
+      "date_posted": "2026-12-03"
+    },
+    {
       "id": "e8f612ef-7882-42f4-827f-37e0fce8857e",
       "dedupe_key": "6ded0d3f601116ea5c378702",
       "title": "Customer Solutions Manager",
@@ -33,28 +132,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/customer-solutions-manager-6ded0d3f.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/assignar-customer-solutions-manager",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "79852c8b-29d9-44c1-afa9-49bf00140258",
-      "dedupe_key": "d067e5f39488198f1ea45740",
-      "title": "Manager, Enterprise Sales - Germany",
-      "summary": "Zip — About Zip Zip is the AI platform for enterprise procurement â built for humans and agents working together. By orchestrating procurement across teams, tools, and suppliers with the help of AI agents, companies…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/manager-enterprise-sales-germany-d067e5f3.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-enterprise-sales-germany-zip-1138472",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "926b335d-b3d9-4750-8750-92a50acc3af7",
-      "dedupe_key": "a82464e8e617e16fc45898a2",
-      "title": "Engagement Manager - EMEA",
-      "summary": "ClickHouse — ClickHouse is the open-source, real-time analytical database behind a lot of today's AI. More than 5,000 companies build on ClickHouse, including Anthropic, OpenAI, Tesla and Meta. As an Engagement Manager…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-emea-a82464e8.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-emea-clickhouse-1138471",
       "date_posted": "2026-12-03"
     },
     {
@@ -132,6 +209,28 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/senior-product-marketing-manager-d0b71b24.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-product-marketing-manager-oura-1138467",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "79852c8b-29d9-44c1-afa9-49bf00140258",
+      "dedupe_key": "d067e5f39488198f1ea45740",
+      "title": "Manager, Enterprise Sales - Germany",
+      "summary": "Zip — About Zip Zip is the AI platform for enterprise procurement â built for humans and agents working together. By orchestrating procurement across teams, tools, and suppliers with the help of AI agents, companies…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/manager-enterprise-sales-germany-d067e5f3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-enterprise-sales-germany-zip-1138472",
+      "date_posted": "2026-12-03"
+    },
+    {
+      "id": "926b335d-b3d9-4750-8750-92a50acc3af7",
+      "dedupe_key": "a82464e8e617e16fc45898a2",
+      "title": "Engagement Manager - EMEA",
+      "summary": "ClickHouse — ClickHouse is the open-source, real-time analytical database behind a lot of today's AI. More than 5,000 companies build on ClickHouse, including Anthropic, OpenAI, Tesla and Meta. As an Engagement Manager…",
+      "source_name": "RemoteOK",
+      "location_or_type": "UK Only",
+      "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-emea-a82464e8.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-emea-clickhouse-1138471",
       "date_posted": "2026-12-03"
     },
     {
@@ -231,105 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/marketing-insights-analyst-growth-marketing-b3e410b3.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-insights-analyst-growth-marketing-coinbase-1138466",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "06a5c2bf-3cf7-4383-9ec6-e5253bdd30c0",
-      "dedupe_key": "0cf0f9745a3fdcf65ccf5ed9",
-      "title": "Senior Customer Success Manager",
-      "summary": "Pantheon Systems, Inc — About Pantheon Pantheon brings together exceptional builders who take ownership, drive meaningful impact, and shape whatâs next for the web. We help professionals create, run, and evolve the…",
-      "source_name": "RemoteOK",
-      "location_or_type": "North America",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-customer-success-manager-0cf0f974.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-customer-success-manager-pantheon-systems-inc-1138458",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "e8777082-b77b-4fb6-8f3c-321eb93c8445",
-      "dedupe_key": "c3343f7d9b20a8dfaacac62e",
-      "title": "Senior Revenue Operations Manager - Customer Success",
-      "summary": "Pantheon Systems, Inc — About Pantheon Pantheon brings together exceptional builders who take ownership, drive meaningful impact, and shape whatâs next for the web. We help professionals create, run, and evolve the…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-revenue-operations-manager-customer-success-c3343f7d.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-revenue-operations-manager-customer-success-pantheon-systems-inc-1138457",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "6ca667aa-292a-4008-ac9d-4dfd90154ccb",
-      "dedupe_key": "21c9b410b748603599a5e389",
-      "title": "Senior Project Manager, IT",
-      "summary": "Alimentiv — Alimentiv is a global CRO with a singular focus: advancing therapies for patients with gastrointestinal diseases. GI is our WHY and for more than 30 years that purpose has driven our scientific rigour…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Canada Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-project-manager-it-21c9b410.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-project-manager-it-alimentiv-1138453",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "e743917f-1a6f-40f7-8341-200dd496531f",
-      "dedupe_key": "542717a43941abc70119153c",
-      "title": "Associate Society Marketing Manager",
-      "summary": "Penumbra — The Associate Society Marketing Manager will support and expand Penumbraâs engagement with key medical societies through strategic partnerships, educational initiatives, and a growing virtual presence. The…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/associate-society-marketing-manager-542717a4.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-associate-society-marketing-manager-penumbra-1138449",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "35045f9e-2b39-42ec-aace-ed1715bb405b",
-      "dedupe_key": "83c5b3027501982a396d0ca4",
-      "title": "Sr. Manager, Affiliate Operations",
-      "summary": "CrossFit — CrossFit is looking to hire a Sr. Manager, Affiliate Operations to drive operational alignment, efficiency, and execution across the global Affiliate team. You will be responsible for establishing how the…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/sr-manager-affiliate-operations-83c5b302.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-sr-manager-affiliate-operations-crossfit-1138456",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "10422da2-de89-4f8c-b97d-d66197970133",
-      "dedupe_key": "261452c953a345f1ec1f219d",
-      "title": "Technical Account Manager",
-      "summary": "FireMon — FireMon delivers Network Security Policy Control for the Modern Enterprise. Most enterprises run firewalls from multiple vendors alongside cloud security groups and microsegmentation platforms, and no single…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-261452c9.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-account-manager-firemon-1138455",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "46853f23-66bc-4023-8a22-32625877b8ee",
-      "dedupe_key": "0cb4b4e722b78cbfe8c1f791",
-      "title": "Senior Machine Learning Engineer, Personalization",
-      "summary": "Spotify — We are looking for a Senior Machine Learning Engineer to join the Deepend team within Personalization. Our team is working at the forefront of machine learning innovation, leveraging cutting-edge large…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-machine-learning-engineer-personalization-0cb4b4e7.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-machine-learning-engineer-personalization-spotify-1138452",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "87c3c5dc-176f-424c-a89a-de9e1a11f511",
-      "dedupe_key": "3a4bafeea95f8055e0e9b948",
-      "title": "Security Engineer - Incident Management",
-      "summary": "Spotify — The Platform team creates the technology that enables Spotify to learn quickly and scale easily, enabling rapid growth in our users and our business around the globe. Spanning many disciplines, we work to make…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/security-engineer-incident-management-3a4bafee.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-security-engineer-incident-management-spotify-1138451",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "a4979abd-2417-4f71-914f-be63e0c4ec12",
-      "dedupe_key": "667fc896adfda3ecc1a3d08c",
-      "title": "Future Opportunities â Design, Engineering, Product Strategy & Delivery",
-      "summary": "TXI Digital — Great work starts with great people. Let's connect before the opportunity arrives. TXI is always interested in connecting with talented professionals across Design, Software Engineering, Product Strategy…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/future-opportunities-design-engineering-product-strategy-delivery-667fc896.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-future-opportunities-design-engineering-product-strategy-delivery-txi-digital-1138450",
       "date_posted": "2026-12-03"
     }
   ]

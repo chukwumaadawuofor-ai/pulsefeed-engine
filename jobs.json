@@ -1,7 +1,117 @@
 {
-  "updated_at": "2026-12-04T04:36:01Z",
+  "updated_at": "2026-12-04T07:44:16Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "6f343264-68f4-489b-9bfa-fbfa3c4ce114",
+      "dedupe_key": "828e9fc2dd305dcf9af8ad21",
+      "title": "Strategic Compensation & Total Rewards Analyst",
+      "summary": "Tailscale — Thank you for considering Tailscale. If this job description resonates with you, please apply. Frequently cited statistics show that people who identify with historically marginalized groups are likely to…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/strategic-compensation-total-rewards-analyst-828e9fc2.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-strategic-compensation-total-rewards-analyst-tailscale-1138502",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "cd80de09-6a31-4fa3-b4e5-5039cb653d89",
+      "dedupe_key": "4c8b4aa9c1132d23bbcd0926",
+      "title": "Senior Strategic Events Manager",
+      "summary": "Abnormal — About the Role Abnormal is growing fast, and the way we show up in the world has to keep pace. Our events are where our story becomes an experienceâbringing customers, prospects, partners, and security…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-strategic-events-manager-4c8b4aa9.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-strategic-events-manager-abnormal-1138501",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "4a53fac6-e248-4739-8c54-a28e81e154a6",
+      "dedupe_key": "713051fe57809952ea9c759a",
+      "title": "Software Development Engineer 3",
+      "summary": "Twilio — Who we are At Twilio, weâre shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/software-development-engineer-3-713051fe.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-software-development-engineer-3-twilio-1138500",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "91cc9334-ff8c-4572-8795-408f7b79cc88",
+      "dedupe_key": "c184d6b95322ffb282128bf4",
+      "title": "Senior Mainframe Systems Programmer - Network",
+      "summary": "Ensono — At Ensono, our Purpose is to be a relentless ally, disrupting the status quo and unleashing our clients to Do Great Things! We enable our clients to achieve key business outcomes that reshape how our world…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-mainframe-systems-programmer-network-c184d6b9.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-mainframe-systems-programmer-network-ensono-1138498",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "e7ae15c3-933a-42a0-93a3-79895a87f70e",
+      "dedupe_key": "1e317393fcda27622c9d2b63",
+      "title": "AI Marketer",
+      "summary": "Sermo — We are looking for a builder who reaches for AI first. Your job is to find where marketing loses time and money to manual, repetitive work and replace it with AI workflows, agents and automations. This is…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/ai-marketer-1e317393.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-ai-marketer-sermo-1138497",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "4da52ad4-7207-4cf5-97e4-c43bbd70e27a",
+      "dedupe_key": "284de1f70fa5d559d33c23ca",
+      "title": "Senior AI Engineer - Grafana AI/ML | Germany | Remote",
+      "summary": "Grafana Labs — Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-ai-engineer-grafana-ai-ml-germany-remote-284de1f7.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-ai-engineer-grafana-ai-ml-germany-remote-grafana-labs-1138496",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "ad1dacd9-11b1-4305-9cd8-642341e182d7",
+      "dedupe_key": "58d44f0c04c7afe90ad4beb3",
+      "title": "Staff Software Engineer",
+      "summary": "Freenome — About this opportunity: In this role, you will design and build reliable, maintainable, scalable architectures that drive our life-saving mission to transform cancer detection. You will join a…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Worldwide",
+      "hub_url": "https://dtp-global.github.io/jobs/staff-software-engineer-58d44f0c.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-software-engineer-freenome-1138495",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "ae3e56b3-3bda-4ea4-967d-fc22c9c48dd1",
+      "dedupe_key": "806ecf4c75f49af6e64ae8a9",
+      "title": "SMB Account Executive | France | Remote",
+      "summary": "Grafana Labs — Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/smb-account-executive-france-remote-806ecf4c.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-smb-account-executive-france-remote-grafana-labs-1138493",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "5a75bb57-e0f0-4ea3-8aad-4d35616ffd09",
+      "dedupe_key": "34926d7e7d3854b4fe26b4aa",
+      "title": "Senior Commercial Account Executive, Acquisition | CA | Remote",
+      "summary": "Grafana Labs — Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-commercial-account-executive-acquisition-ca-remote-34926d7e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-commercial-account-executive-acquisition-ca-remote-grafana-labs-1138492",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "9a99e23e-1c58-438d-a663-739b4ae2a364",
+      "dedupe_key": "8e88d78b5b54a30979083608",
+      "title": "Digital Customer Success Manager, AI & Automation",
+      "summary": "Samsara — Headquarters: Remote - Austin; Remote - CA; Remote - Chicago; Remote - Dallas; Remote - Houston; Remote - Seattle Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/digital-customer-success-manager-ai-automation-8e88d78b.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-digital-customer-success-manager-ai-automation",
+      "date_posted": "2026-12-04"
+    },
     {
       "id": "a7e9b5a5-87d7-453d-b9d5-311a274ffeca",
       "dedupe_key": "52ea7710974da65e27cd709e",
@@ -66,17 +176,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/freelance-av-qc-technician-4496fcd3.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-freelance-av-qc-technician-wordbank-1138477",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "de60e4af-18d7-4456-afba-1b84749c1e06",
-      "dedupe_key": "c261e7a38fd3049b31f5c4ee",
-      "title": "Director, Data Strategy",
-      "summary": "Bounteous — Bounteous is a global AI Services firm where agentic engineering and human experience converge to deliver transformative business outcomes for the enterprise. We help organizations design, build, and scale…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/director-data-strategy-c261e7a3.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-director-data-strategy-bounteous-1138485",
       "date_posted": "2026-12-04"
     },
     {
@@ -157,6 +256,17 @@
       "date_posted": "2026-12-04"
     },
     {
+      "id": "de60e4af-18d7-4456-afba-1b84749c1e06",
+      "dedupe_key": "c261e7a38fd3049b31f5c4ee",
+      "title": "Director, Data Strategy",
+      "summary": "Bounteous — Bounteous is a global AI Services firm where agentic engineering and human experience converge to deliver transformative business outcomes for the enterprise. We help organizations design, build, and scale…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/director-data-strategy-c261e7a3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-director-data-strategy-bounteous-1138485",
+      "date_posted": "2026-12-04"
+    },
+    {
       "id": "6a8a2022-5703-4f07-ac76-b76eb3808476",
       "dedupe_key": "886fe98baf90cfc3405a586c",
       "title": "Growth Marketing Manager",
@@ -220,116 +330,6 @@
       "location_or_type": "Asia",
       "hub_url": "https://dtp-global.github.io/jobs/enterprise-account-executive-japan-82cb8667.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-enterprise-account-executive-japan-elevenlabs-1138473",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "c29b1734-cd9f-4784-a3fa-c248bf0dfbf7",
-      "dedupe_key": "46815a36ee966f23c2b72f19",
-      "title": "Engagement Manager - APJ",
-      "summary": "ClickHouse — ClickHouse is the open-source, real-time analytical database behind a lot of today's AI. More than 5,000 companies build on ClickHouse, including Anthropic, OpenAI, Tesla and Meta. As an Engagement Manager…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Asia",
-      "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-apj-46815a36.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-apj-clickhouse-1138470",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "9463434e-03a8-4625-8358-baf30d62b26c",
-      "dedupe_key": "4e8aff475ad58a5d0f8678be",
-      "title": "Customer Success Manager, Israel",
-      "summary": "TRM Labs — Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit…",
-      "source_name": "RemoteOK",
-      "location_or_type": "EMEA",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-israel-4e8aff47.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-customer-success-manager-israel-trm-labs-1138469",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "d45e1209-8742-492e-ba67-f06855a012c3",
-      "dedupe_key": "84daa0b1c63780f7b9289da8",
-      "title": "Commercial Solutions Architect - France",
-      "summary": "ClickHouse — ClickHouse is on a mission to grow a vibrant user community and establish ourselves as a cloud-first company . We are seeking an experienced Solutions Architect to help expand our presence in the region by…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/commercial-solutions-architect-france-84daa0b1.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-commercial-solutions-architect-france-clickhouse-1138468",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "51dec18a-9e4b-4eb5-88d5-f785ab8d05cd",
-      "dedupe_key": "d0b71b24526188f57570bbee",
-      "title": "Senior Product Marketing Manager",
-      "summary": "ÅURA — Our mission at ÅURA is to empower every person to own their inner potential. Our award-winning products help our global community gain a deeper knowledge of their readiness, activity, and sleep quality by using…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-product-marketing-manager-d0b71b24.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-product-marketing-manager-oura-1138467",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "79852c8b-29d9-44c1-afa9-49bf00140258",
-      "dedupe_key": "d067e5f39488198f1ea45740",
-      "title": "Manager, Enterprise Sales - Germany",
-      "summary": "Zip — About Zip Zip is the AI platform for enterprise procurement â built for humans and agents working together. By orchestrating procurement across teams, tools, and suppliers with the help of AI agents, companies…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/manager-enterprise-sales-germany-d067e5f3.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-manager-enterprise-sales-germany-zip-1138472",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "926b335d-b3d9-4750-8750-92a50acc3af7",
-      "dedupe_key": "a82464e8e617e16fc45898a2",
-      "title": "Engagement Manager - EMEA",
-      "summary": "ClickHouse — ClickHouse is the open-source, real-time analytical database behind a lot of today's AI. More than 5,000 companies build on ClickHouse, including Anthropic, OpenAI, Tesla and Meta. As an Engagement Manager…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-emea-a82464e8.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-emea-clickhouse-1138471",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "87e35cb5-29c1-4126-82e5-2943c4f395f2",
-      "dedupe_key": "806b558762cd44b432503142",
-      "title": "Account Executive, Healthcare (BeLux)",
-      "summary": "Everpure — Everpure (NYSE: P) has evolved from storage pioneer to data platform, closing fiscal 2026 with $3.7 billion in revenue, its first billion-dollar quarter, and accelerating growth into FY27. Our strategic…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/account-executive-healthcare-belux-806b5587.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-account-executive-healthcare-belux-everpure-1138465",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "c0e7aad2-507b-4cb4-934b-2a8af156f6eb",
-      "dedupe_key": "c20a9df6b01d1eb98e89e1ef",
-      "title": "Senior Account Based Marketing Manager",
-      "summary": "GitLab — GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-account-based-marketing-manager-c20a9df6.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-account-based-marketing-manager-gitlab-1138464",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "4d71cdd9-3e23-498c-a6d1-3e09771ff286",
-      "dedupe_key": "b4d982c0be3d923de2b7faec",
-      "title": "Staff Technical Account Manager",
-      "summary": "Twilio — Who we are At Twilio, weâre shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/staff-technical-account-manager-b4d982c0.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-technical-account-manager-twilio-1138463",
-      "date_posted": "2026-12-03"
-    },
-    {
-      "id": "e3e0cc76-2519-46e1-9f13-0431ad29db5e",
-      "dedupe_key": "8242587bbad47a25c2ca2c84",
-      "title": "Technical Account Manager",
-      "summary": "Twilio — Who we are At Twilio, weâre shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Latin America",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-account-manager-8242587b.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-account-manager-twilio-1138462",
       "date_posted": "2026-12-03"
     }
   ]

@@ -46,6 +46,9 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           TEMU_SHEET_CSV_URL: ${{ secrets.TEMU_SHEET_CSV_URL }}
+          TEMU_PROMO_CODE: "alf241562"
+          TEMU_DEFAULT_LINK: "https://temu.to/k/earc11ebo1j"
+          TEMU_TG_DEAL_INTERVAL_HOURS: "24"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

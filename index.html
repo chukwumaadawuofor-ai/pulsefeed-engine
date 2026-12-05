@@ -11,13 +11,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0f14" />
-  <meta name="description" content="DTP Global — Divine Thanksgiving and Praising. Real-time breaking news, trending stories, live football scores across Nigeria, UK, US, Europe, Australia, and Global feeds, plus remote jobs and creator tools." />
+  <meta name="description" content="DTP Global — Divine Thanksgiving and Praising. Real-time breaking news, trending stories, live football scores across Nigeria, UK, US, Europe, Australia, and Global feeds, plus remote jobs, marketplace deals, and creator tools." />
   <link rel="canonical" href="https://dtp-global.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DTP Global" />
   <meta property="og:locale" content="en_NG" />
   <meta property="og:title" content="DTP Global — Breaking News, Live Scores &amp; Football" />
-  <meta property="og:description" content="DTP Global — Real-time regional and global breaking news, live football scores, remote jobs, and creator tools." />
+  <meta property="og:description" content="DTP Global — Real-time regional and global breaking news, live football scores, remote jobs, marketplace deals, and creator tools." />
   <meta property="og:url" content="https://dtp-global.github.io/" />
   <meta property="og:image" content="https://dtp-global.github.io/logo.jpg" />
   <meta property="og:image:secure_url" content="https://dtp-global.github.io/logo.jpg" />
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://dtp-global.github.io/" />
   <meta name="twitter:title" content="DTP Global — Breaking News, Live Scores &amp; Football" />
-  <meta name="twitter:description" content="DTP Global — Real-time regional and global breaking news, live football scores, remote jobs, and creator tools." />
+  <meta name="twitter:description" content="DTP Global — Real-time regional and global breaking news, live football scores, remote jobs, marketplace deals, and creator tools." />
   <meta name="twitter:image" content="https://dtp-global.github.io/logo.jpg" />
   <meta name="twitter:image:alt" content="DTP Global Breaking News, Live Scores &amp; Football" />
   <link rel="manifest" href="./manifest.json" />
@@ -45,7 +45,7 @@
       "@type": "Organization",
       "name": "Divine Thanksgiving and Praising"
     },
-    "description": "Real-time breaking news, trending topics, live football scores, remote jobs, and creator tools."
+    "description": "Real-time breaking news, trending topics, live football scores, remote jobs, marketplace deals, and creator tools."
   }
   </script>
   <style>
@@ -202,20 +202,26 @@
       color: var(--sponsor-accent);
     }
 
+    .quick-jump-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .bet9ja-nav-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
-      min-height: 44px;
-      padding: 9px 16px;
-      margin-bottom: 10px;
+      min-height: 42px;
+      padding: 8px 12px;
       border-radius: 10px;
       border: 1px solid rgba(63, 185, 80, 0.55);
       background: linear-gradient(90deg, rgba(22, 163, 74, 0.22) 0%, rgba(35, 134, 54, 0.34) 100%);
       color: #ffffff;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 800;
       text-decoration: none;
       transition: all 0.15s ease;
@@ -224,6 +230,29 @@
     .bet9ja-nav-btn:hover {
       border-color: var(--accent);
       background: rgba(22, 163, 74, 0.38);
+    }
+
+    .market-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(240, 136, 62, 0.55);
+      background: linear-gradient(90deg, rgba(240, 136, 62, 0.18) 0%, rgba(234, 88, 12, 0.28) 100%);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .market-nav-btn:hover {
+      border-color: var(--trending);
+      background: rgba(240, 136, 62, 0.32);
     }
 
     /* Editorial Lane Tabs */
@@ -784,6 +813,288 @@
       width: 100%;
     }
 
+    /* DTP Global Marketplace Storefront (Temu Partner Deals) */
+    .dtp-market-section {
+      background: linear-gradient(180deg, #171b24 0%, var(--surface) 100%);
+      border: 1px solid rgba(240, 136, 62, 0.38);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .dtp-market-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dtp-market-meta {
+      flex: 1 1 240px;
+    }
+
+    .dtp-market-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .dtp-market-pill {
+      padding: 2px 9px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--trending);
+      color: #0b0f14;
+      border-radius: 999px;
+    }
+
+    .dtp-market-count {
+      font-size: 0.75rem;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .dtp-market-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .dtp-market-sub {
+      font-size: 0.8rem;
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+
+    .dtp-promo-box {
+      background: var(--bg);
+      border: 1px dashed rgba(88, 166, 255, 0.65);
+      border-radius: 10px;
+      padding: 9px 12px;
+      text-align: center;
+      min-width: 156px;
+    }
+
+    .dtp-promo-label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .dtp-promo-code {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin: 3px 0 6px;
+    }
+
+    .dtp-copy-code-btn {
+      width: 100%;
+      min-height: 32px;
+      padding: 5px 10px;
+      background: var(--blue);
+      border: none;
+      color: #071320;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dtp-market-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dtp-market-search {
+      flex: 1 1 190px;
+      min-height: 40px;
+      padding: 8px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .dtp-market-search::placeholder { color: var(--muted); }
+    .dtp-market-search:focus { outline: none; border-color: var(--blue); }
+
+    .dtp-market-sort {
+      min-height: 40px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dtp-cat-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .dtp-cat-bar::-webkit-scrollbar { display: none; }
+
+    .dtp-cat-pill {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card);
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dtp-cat-pill.active {
+      background: rgba(240, 136, 62, 0.2);
+      border-color: var(--trending);
+      color: #ffffff;
+    }
+
+    .dtp-product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .dtp-product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dtp-product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dtp-product-img-wrap {
+      position: relative;
+      height: 138px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .dtp-product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dtp-product-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: var(--breaking);
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .dtp-product-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .dtp-product-cat {
+      font-size: 0.66rem;
+      color: var(--blue);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .dtp-product-title {
+      margin: 3px 0 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #ffffff;
+    }
+
+    .dtp-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .dtp-price-now {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .dtp-price-old {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .dtp-buy-btn {
+      display: block;
+      text-align: center;
+      padding: 8px 10px;
+      background: linear-gradient(90deg, #f0883e 0%, #ea580c 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .dtp-market-foot {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
     /* Expanded Buttons */
     .btn {
       display: inline-flex;
@@ -1230,10 +1541,16 @@
         <a class="nav-link nav-link-sponsor" href="./jobs.html" id="sponsorHeaderBtn">Promote Offer</a>
       </nav>
 
-      <a class="bet9ja-nav-btn" href="#bet9jaSlipSection">
-        <span>⚽🔥</span>
-        <span>DTP Global Smart Combo Slip (Self-Book)</span>
-      </a>
+      <div class="quick-jump-row">
+        <a class="bet9ja-nav-btn" href="#bet9jaSlipSection">
+          <span>⚽🔥</span>
+          <span>Smart Combo Slip</span>
+        </a>
+        <a class="market-nav-btn" href="#dtp-marketplace">
+          <span>🛍️🔥</span>
+          <span>Temu Deals</span>
+        </a>
+      </div>
 
       <div class="lane-tabs" id="laneTabs">
         <button type="button" class="lane-tab active" data-lane="all">For You</button>
@@ -1349,6 +1666,45 @@
       </div>
     </section>
 
+    <!-- DTP Global Marketplace Storefront (Temu Partner Deals) -->
+    <section id="dtp-marketplace" class="dtp-market-section" aria-label="DTP Global Marketplace">
+      <div class="dtp-market-banner">
+        <div class="dtp-market-meta">
+          <div class="dtp-market-badges">
+            <span class="dtp-market-pill">Temu Partner Store</span>
+            <span id="temu-item-count" class="dtp-market-count">Syncing deals...</span>
+          </div>
+          <h2 id="temu-promo-head" class="dtp-market-title">DTP Marketplace — Trending Global Deals</h2>
+          <p id="temu-promo-sub" class="dtp-market-sub">Ships across US, UK, Europe, Australia &amp; Nigeria. New Temu app users: copy code &amp; redeem within 1 hour of download for extra bundle savings.</p>
+        </div>
+
+        <div class="dtp-promo-box">
+          <div class="dtp-promo-label">Promo Code</div>
+          <div id="temu-code-text" class="dtp-promo-code">GET40</div>
+          <button id="copy-temu-code" type="button" class="dtp-copy-code-btn">Copy Code</button>
+        </div>
+      </div>
+
+      <div class="dtp-market-controls">
+        <input id="temu-search" type="search" class="dtp-market-search" placeholder="Search shoes, mics, lights, gadgets..." />
+        <select id="temu-sort" class="dtp-market-sort">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div id="temu-categories" class="dtp-cat-bar"></div>
+      <div id="temu-grid" class="dtp-product-grid">
+        <div class="match-empty">Loading marketplace items...</div>
+      </div>
+
+      <div class="dtp-market-foot">
+        <span>Partner disclosure: DTP Global may earn a commission on qualifying Temu orders at no extra cost to you.</span>
+        <span id="temu-updated-at"></span>
+      </div>
+    </section>
+
     <div class="utility-row">
       <input id="searchInput" class="search-input" type="search" placeholder="Search headlines, football, regions, or posts..." />
       <button id="composerToggleBtn" type="button" class="composer-toggle-btn">+ Create Post</button>
@@ -1402,6 +1758,7 @@
     const CONFIG = {
       LOGO_URL: "./logo.jpg",
       SMART_SLIP_JSON_URL: "./data/smart_combo_slip.json",
+      TEMU_PRODUCTS_JSON_URL: "./data/temu_products.json",
       SUPABASE_URL: "https://pzaavnfswisvosgdfbgl.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_He61GsY9EO5I6Pf8D8pUZw_jgscYPNp",
       VAPID_PUBLIC_KEY: "BGVjZjsfUK2bP87kwQRmk2UFN6eoOjI_xXXyBXqW56mITpXJdLp9ShJUWgX44H7Ww68ChXLgwRRal7lLKmNqtQ0",
@@ -1416,6 +1773,49 @@
       SCORE_CACHE_KEY: "dtp_global_live_scores_v1",
       SCORE_ALERTS_KEY: "dtp_global_score_alerts_enabled"
     };
+
+    const FALLBACK_TEMU_PRODUCTS = [
+      {
+        id: "tm-01",
+        category: "Creator Gear",
+        title: "Clip-On LED Ring Light & Phone Tripod Kit",
+        price: "$8.49",
+        old_price: "$19.99",
+        badge: "58% OFF",
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80",
+        affiliate_url: "https://www.temu.com/"
+      },
+      {
+        id: "tm-02",
+        category: "Gadgets",
+        title: "Wireless Clip-On Lapel Microphone (USB-C / iPhone)",
+        price: "$9.99",
+        old_price: "$24.50",
+        badge: "HOT PICK",
+        image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80",
+        affiliate_url: "https://www.temu.com/"
+      },
+      {
+        id: "tm-03",
+        category: "Footwear & Style",
+        title: "Breathable Lightweight Mesh Everyday Sneakers",
+        price: "$14.80",
+        old_price: "$34.00",
+        badge: "BESTSELLER",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+        affiliate_url: "https://www.temu.com/"
+      },
+      {
+        id: "tm-04",
+        category: "Smart Accessories",
+        title: "Ultra-Slim Magnetic Wireless Power Bank 10,000mAh",
+        price: "$12.90",
+        old_price: "$29.99",
+        badge: "57% OFF",
+        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80",
+        affiliate_url: "https://www.temu.com/"
+      }
+    ];
 
     const SCORE_LEAGUES = [
       { slug: "uefa.champions", label: "UCL" },
@@ -1566,6 +1966,152 @@
       const text = await res.text();
       if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
       return text && res.status !== 204 ? JSON.parse(text) : null;
+    }
+
+    /* DTP Global Marketplace Storefront Loader & Renderer */
+    async function initDtpMarketplace() {
+      const grid = document.getElementById("temu-grid");
+      const catBar = document.getElementById("temu-categories");
+      const searchInput = document.getElementById("temu-search");
+      const sortSelect = document.getElementById("temu-sort");
+      const codeBtn = document.getElementById("copy-temu-code");
+      const codeText = document.getElementById("temu-code-text");
+      const headText = document.getElementById("temu-promo-head");
+      const subText = document.getElementById("temu-promo-sub");
+      const countBadge = document.getElementById("temu-item-count");
+      const updatedBadge = document.getElementById("temu-updated-at");
+
+      if (!grid || !catBar) return;
+
+      let allProducts = FALLBACK_TEMU_PRODUCTS;
+      let activeCat = "All";
+      let searchQuery = "";
+      let sortMode = "featured";
+
+      function parsePrice(val) {
+        const num = parseFloat(String(val || "0").replace(/[^0-9.]/g, ""));
+        return Number.isNaN(num) ? 0 : num;
+      }
+
+      try {
+        const res = await fetch(`${CONFIG.TEMU_PRODUCTS_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.promo_banner) {
+            if (data.promo_banner.code && codeText) codeText.textContent = data.promo_banner.code;
+            if (data.promo_banner.headline && headText) headText.textContent = data.promo_banner.headline;
+            if (data.promo_banner.subtext && subText) subText.textContent = data.promo_banner.subtext;
+          }
+          if (data.updated_at && updatedBadge) {
+            updatedBadge.textContent = `Synced: ${data.updated_at}`;
+          }
+          if (Array.isArray(data.products) && data.products.length) {
+            allProducts = data.products;
+          }
+        }
+      } catch {
+        // Keep starter catalog fallback when JSON is not yet committed
+      }
+
+      if (codeBtn && codeText) {
+        codeBtn.addEventListener("click", async () => {
+          const codeVal = codeText.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(codeVal);
+          } catch {}
+          const prev = codeBtn.textContent;
+          codeBtn.textContent = "Copied!";
+          showToast(`Copied Temu code ${codeVal}`);
+          setTimeout(() => { codeBtn.textContent = prev; }, 1600);
+        });
+      }
+
+      function renderCategories() {
+        const categories = ["All", ...new Set(allProducts.map((p) => p.category).filter(Boolean))];
+        catBar.innerHTML = categories.map((cat) => {
+          const active = cat === activeCat ? "active" : "";
+          return `<button type="button" class="dtp-cat-pill ${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        }).join("");
+
+        catBar.querySelectorAll(".dtp-cat-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCat = btn.dataset.cat;
+            renderCategories();
+            renderProducts();
+          });
+        });
+      }
+
+      function renderProducts() {
+        let list = allProducts.filter((item) => {
+          const matchesCat = activeCat === "All" || item.category === activeCat;
+          const q = searchQuery.toLowerCase();
+          const matchesSearch = !q ||
+            String(item.title || "").toLowerCase().includes(q) ||
+            String(item.category || "").toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        if (sortMode === "price-low") {
+          list = [...list].sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+        } else if (sortMode === "price-high") {
+          list = [...list].sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+        }
+
+        if (countBadge) {
+          countBadge.textContent = `${list.length} Deal${list.length === 1 ? "" : "s"}`;
+        }
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="match-empty" style="grid-column:1/-1;">No matching deals for "${escapeHtml(searchQuery)}".</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map((item) => {
+          const safeUrl = safeHttpsUrl(item.affiliate_url, "https://www.temu.com/");
+          const safeImg = safeHttpsUrl(item.image, CONFIG.FALLBACK_PROMO_IMG);
+          return `
+            <div class="dtp-product-card">
+              <div>
+                <div class="dtp-product-img-wrap">
+                  <img class="dtp-product-img" src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.onerror=null;this.src='${escapeJs(CONFIG.FALLBACK_PROMO_IMG)}'" />
+                  ${item.badge ? `<span class="dtp-product-badge">${escapeHtml(item.badge)}</span>` : ""}
+                </div>
+                <div class="dtp-product-body">
+                  <div>
+                    <div class="dtp-product-cat">${escapeHtml(item.category || "Deal")}</div>
+                    <h3 class="dtp-product-title">${escapeHtml(item.title)}</h3>
+                  </div>
+                  <div>
+                    <div class="dtp-price-row">
+                      <span class="dtp-price-now">${escapeHtml(item.price || "")}</span>
+                      ${item.old_price ? `<span class="dtp-price-old">${escapeHtml(item.old_price)}</span>` : ""}
+                    </div>
+                    <a class="dtp-buy-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Shop Deal ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value.trim();
+          renderProducts();
+        });
+      }
+
+      if (sortSelect) {
+        sortSelect.addEventListener("change", (e) => {
+          sortMode = e.target.value;
+          renderProducts();
+        });
+      }
+
+      renderCategories();
+      renderProducts();
     }
 
     /* Smart Combo Slip Renderer & Copy Action */
@@ -2742,6 +3288,7 @@
     initServiceWorkerAndSync();
     updateScoreAlertsUi();
     syncRegionPills();
+    initDtpMarketplace();
     loadSmartComboSlip();
     fetchLiveMatches();
     loadFeed();

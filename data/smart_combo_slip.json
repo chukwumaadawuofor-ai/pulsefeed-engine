@@ -9,18 +9,8 @@
   "status": "active",
   "won_count": null,
   "total_legs": 4,
-  "updated_at": "2026-12-05T17:17:35.948386+01:00",
+  "updated_at": "2026-12-05T18:17:57.058380+01:00",
   "legs": [
-    {
-      "match": "Frankfurt vs Bremen",
-      "league": "Bundesliga",
-      "kickoff_wat": "18:30 WAT",
-      "tier": "SAFE BANKER",
-      "pick_label": "Over 1.5 Goals",
-      "odds": "1.30",
-      "result": "pending",
-      "final_score": ""
-    },
     {
       "match": "Monaco vs Angers",
       "league": "Ligue 1",
@@ -35,6 +25,16 @@
       "match": "Lens vs Le Havre AC",
       "league": "Ligue 1",
       "kickoff_wat": "20:45 WAT",
+      "tier": "SAFE BANKER",
+      "pick_label": "Over 1.5 Goals",
+      "odds": "1.30",
+      "result": "pending",
+      "final_score": ""
+    },
+    {
+      "match": "Paris FC vs Le Mans",
+      "league": "Ligue 1",
+      "kickoff_wat": "20:45 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",
@@ -42,7 +42,7 @@
       "final_score": ""
     },
     {
-      "match": "Paris FC vs Le Mans",
+      "match": "Strasbourg vs Lorient",
       "league": "Ligue 1",
       "kickoff_wat": "20:45 WAT",
       "tier": "BIG VALUE",

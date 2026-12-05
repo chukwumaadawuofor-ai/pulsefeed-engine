@@ -1,7 +1,161 @@
 {
-  "updated_at": "2026-12-05T04:22:48Z",
+  "updated_at": "2026-12-05T07:32:31Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "e40d0e42-8451-4049-b954-dd50659c8ae9",
+      "dedupe_key": "43e303d47b6550a2b8a63663",
+      "title": "Commercial Account Executive",
+      "summary": "Socket — About Us Socket helps devs and security teams ship faster by cutting out security busywork. Thousands of orgs use Socket to safely find, audit, and manage open source code. Our customers - from Anthropic to…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/commercial-account-executive-43e303d4.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-commercial-account-executive-socket-1138554",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "63179407-f9e3-4835-b0af-0cf2bce16275",
+      "dedupe_key": "15824bf892d0a31d191051fd",
+      "title": "Business Development Representative",
+      "summary": "Oscilar — At Oscilar, we're building the most advanced AI Risk Decisioningâ¢ Platform. Banks, fintechs, and digitally native organizations rely on us to manage their fraud, credit, and compliance risk with the power of…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Latin America",
+      "hub_url": "https://dtp-global.github.io/jobs/business-development-representative-15824bf8.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-business-development-representative-oscilar-1138553",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "418c3d83-b968-4893-a1bb-f19303f7e5a3",
+      "dedupe_key": "936369c7d6dfd65dd4cad0e4",
+      "title": "Gestionnaire de comptes techniques principal(e) - Approvisionnement voyage// Senior Technical Account Manager - Travel Supply",
+      "summary": "Hopper — Ã propos du poste L'inventaire d'approvisionnement voyage d'Hopper, soit les hÃ´tels, les hÃ©bergements et les voitures, parvient Ã nos partenaires mondiaux par l'entremise d'un large Ã©ventail de fournisseurs…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Canada Only",
+      "hub_url": "https://dtp-global.github.io/jobs/gestionnaire-de-comptes-techniques-principal-e-approvisionnement-936369c7.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-gestionnaire-de-comptes-techniques-principale-approvisionnement-voyage-senior-technical-account-manager-travel-supply-hopper-1138552",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "f1ceb2db-1c7e-410e-9ed2-fe8c4cd48008",
+      "dedupe_key": "9ac9beb238e56c91fba42c1d",
+      "title": "Cloud Alliances Director",
+      "summary": "Docker — About Docker Docker is the platform at the center of how intelligent software gets built. For more than a decade, Docker has helped millions of developers and thousands of organizations build, ship, and run…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/cloud-alliances-director-9ac9beb2.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-cloud-alliances-director-docker-1138551",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "99598e37-5866-480f-bef2-68b181b559a8",
+      "dedupe_key": "ea96096684653aa1aace5ded",
+      "title": "Strategic Account Executive - ANZ",
+      "summary": "ClickHouse — ClickHouse is on a mission to grow a vibrant global user community and accelerate our journey as a cloud first company . Weâre looking for a seasoned Strategic Account Executive to help expand our…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Oceania",
+      "hub_url": "https://dtp-global.github.io/jobs/strategic-account-executive-anz-ea960966.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-strategic-account-executive-anz-clickhouse-1138550",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "75ee4dc2-292a-4c20-85a5-4fa5348a626f",
+      "dedupe_key": "03d6b278f0d8484ff0100426",
+      "title": "Staff Engineer, Mobile",
+      "summary": "Healthie — Our Mission Healthie is an AI-Native, ONC Certified EHR for modern outpatient healthcare. Healthie is proud to power clinically excellent healthcare for over 40,000 providers who deliver clinically excellent…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Worldwide",
+      "hub_url": "https://dtp-global.github.io/jobs/staff-engineer-mobile-03d6b278.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-engineer-mobile-healthie-1138549",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "4c4b6d87-e8b7-470f-8779-0454103fdf27",
+      "dedupe_key": "5509a10f6c2a1aa4dce0a025",
+      "title": "Engineering Manager, Reddit Perspectives",
+      "summary": "Reddit — Reddit is a community of communities. Itâs built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/engineering-manager-reddit-perspectives-5509a10f.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-engineering-manager-reddit-perspectives-reddit-1138548",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "9c925803-1bbc-4c69-be5b-1477213afdab",
+      "dedupe_key": "efea85258e6f544682aebcd9",
+      "title": "Senior Data Scientist, Platform",
+      "summary": "Coinbase — Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-data-scientist-platform-efea8525.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-data-scientist-platform-coinbase-1138547",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "9c34cf4a-5a10-4aed-990e-c99e30212acc",
+      "dedupe_key": "235e78bdf22c79b090971123",
+      "title": "Sr DevOps Engineer",
+      "summary": "BeyondTrust — BeyondTrust is a place where you can bring your purpose to life through the work that you do, creating a safer world through our cybersecurity SaaS portfolio. Our culture of flexibility, trust, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Canada Only",
+      "hub_url": "https://dtp-global.github.io/jobs/sr-devops-engineer-235e78bd.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-sr-devops-engineer-beyondtrust-1138546",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "1763d2bd-8820-4bfa-9469-357286e43588",
+      "dedupe_key": "47ce1cd362a053353d4fe775",
+      "title": "IT Support Specialist",
+      "summary": "Carrot — Headquarters: Remote About Carrot: Carrot is the leading global fertility and family care platform, built on intelligent care orchestration: the right clinical guidance, at the right moment, in the context of…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/it-support-specialist-47ce1cd3.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/carrot-it-support-specialist?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "685cc242-4dd5-43e0-b86b-15fb0074b183",
+      "dedupe_key": "249e87ef1122daa6410cfd73",
+      "title": "Newsletter Team Co-Lead",
+      "summary": "WeVote — Headquarters: Remote URL: * Fraud and phishing warning * Please apply directly via our volunteering portal/ATS at Do not apply via any other job portals, aggregators, or sites, as your information may not be…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/newsletter-team-co-lead-249e87ef.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-newsletter-team-co-lead?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "fbff134b-5856-43bd-b908-3c6f35f333a8",
+      "dedupe_key": "a0c6028d22e8617db7e9d2f5",
+      "title": "Financial Controller 1",
+      "summary": "WeVote — Headquarters: Remote URL: Help Strengthen Democracy Through Civic Technology WeVote is a nonpartisan, nonprofit civic technology organization powered by more than 250 volunteers across the United States. Our…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/financial-controller-1-a0c6028d.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-financial-controller-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "33b52143-f0b9-4626-8da7-3eb5a29b7937",
+      "dedupe_key": "56f348ff4350d6585841af14",
+      "title": "Senior Magento Developer",
+      "summary": "Lemon.io — Headquarters: New York, NY URL: Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-magento-developer-56f348ff.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-magento-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "4a51fc17-e854-4266-adb7-5234d92345d1",
+      "dedupe_key": "90db30044557c84e6799fb9c",
+      "title": "Customer Success Manager - German Speaking",
+      "summary": "Sonatype — Headquarters: UK - Remote Sonatype is the company helping enterprises build with confidence in the AI era. Trusted by thousands of enterprises and millions of developers, Sonatype gives organizations the…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-german-speaking-90db3004.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager-german-speaking?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
+      "date_posted": "2026-12-05"
+    },
     {
       "id": "c9e953dc-b2f5-409b-8bd6-7ef20d763b7d",
       "dedupe_key": "ed4dc243de54c92e619ff2eb",
@@ -66,28 +220,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/managing-editor-volunteer-02214372.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/wevote-managing-editor-volunteer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "685cc242-4dd5-43e0-b86b-15fb0074b183",
-      "dedupe_key": "249e87ef1122daa6410cfd73",
-      "title": "Newsletter Team Co-Lead",
-      "summary": "WeVote — Headquarters: Remote URL: * Fraud and phishing warning * Please apply directly via our volunteering portal/ATS at Do not apply via any other job portals, aggregators, or sites, as your information may not be…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/newsletter-team-co-lead-249e87ef.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-newsletter-team-co-lead?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "fbff134b-5856-43bd-b908-3c6f35f333a8",
-      "dedupe_key": "a0c6028d22e8617db7e9d2f5",
-      "title": "Financial Controller 1",
-      "summary": "WeVote — Headquarters: Remote URL: Help Strengthen Democracy Through Civic Technology WeVote is a nonpartisan, nonprofit civic technology organization powered by more than 250 volunteers across the United States. Our…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/financial-controller-1-a0c6028d.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/wevote-financial-controller-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
       "date_posted": "2026-12-05"
     },
     {
@@ -199,138 +331,6 @@
       "hub_url": "https://dtp-global.github.io/jobs/business-system-analyst-8273b935.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/proarch-business-system-analyst?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
       "date_posted": "2026-12-05"
-    },
-    {
-      "id": "33b52143-f0b9-4626-8da7-3eb5a29b7937",
-      "dedupe_key": "56f348ff4350d6585841af14",
-      "title": "Senior Magento Developer",
-      "summary": "Lemon.io — Headquarters: New York, NY URL: Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-magento-developer-56f348ff.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-magento-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "4a51fc17-e854-4266-adb7-5234d92345d1",
-      "dedupe_key": "90db30044557c84e6799fb9c",
-      "title": "Customer Success Manager - German Speaking",
-      "summary": "Sonatype — Headquarters: UK - Remote Sonatype is the company helping enterprises build with confidence in the AI era. Trusted by thousands of enterprises and millions of developers, Sonatype gives organizations the…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-german-speaking-90db3004.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager-german-speaking?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "9cb8f2e1-8cf8-48dd-8f0e-08591fbbf2d0",
-      "dedupe_key": "ae9a9d627da901ad81b1fdbd",
-      "title": "Sr. Manager, Strategic Program and Project Management",
-      "summary": "Coalfire — About Coalfire Coalfire is on a mission to make the world a safer place by solving our clientsâ hardest cybersecurity challenges. We work at the cutting edge of technology to advise, assess, automate, and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/sr-manager-strategic-program-and-project-management-ae9a9d62.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-sr-manager-strategic-program-and-project-management-coalfire-1138536",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "69901b6c-f58c-465d-a7ef-62e6cc0b6e33",
-      "dedupe_key": "7dd0fa769d3bb8e471061d24",
-      "title": "Mango Live - English Language Coach - Contract (Part-time)",
-      "summary": "Mango Languages — Mango Languages is looking for enthusiastic and knowledgeable language instructors for Mango Live, our online live instruction program. In this remote contract position, youâll prepare personalized…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/mango-live-english-language-coach-contract-part-time-7dd0fa76.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-mango-live-english-language-coach-contract-part-time-mango-languages-1138535",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "b9327d80-e459-4cd3-a2db-de977e022559",
-      "dedupe_key": "03f197e93b323f99aa9da71a",
-      "title": "Master Class - Business Consultant - Life Sciences Consulting",
-      "summary": "Veeva Systems — Veeva is the industry cloud for Life Sciences. We are enabling agentic biopharma through applications, agents, data, and consulting working together. Learn more about our products, vision, values, and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/master-class-business-consultant-life-sciences-consulting-03f197e9.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-master-class-business-consultant-life-sciences-consulting-veeva-systems-1138534",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "5d5f1f5f-a9c3-4211-90f8-e327d924ebb8",
-      "dedupe_key": "d19d8fbcc40e7ea5c8f4d148",
-      "title": "Senior Backend Engineer, Core Engagement",
-      "summary": "Raya — Senior Backend Engineers at Raya love building and operating server software and have been recognized as leaders in past roles. The ideal candidate will have had 6+ years of experience and grown within their…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-backend-engineer-core-engagement-d19d8fbc.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-backend-engineer-core-engagement-raya-1138533",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "860e9a38-e35c-41f8-a12f-cce7cfc090c4",
-      "dedupe_key": "76193672065a21b79104da75",
-      "title": "Infrastructure Engineer",
-      "summary": "Maximum Technologies, Inc. — Maximum is AI infrastructure for banks, delivering an operating system purpose-built for the next century of banking. By embedding intelligence natively at the foundation, Maximum empowers…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Toronto",
-      "hub_url": "https://dtp-global.github.io/jobs/infrastructure-engineer-76193672.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-infrastructure-engineer-maximum-technologies-inc-1138532",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "f96a6cdb-68b1-42a4-b8a9-aed81d405d8a",
-      "dedupe_key": "64d6e0a366d19318f06e6d6d",
-      "title": "Technical Consultant Business Central Mid Market",
-      "summary": "Ramp — About Ramp Ramp is building the smart infrastructure for finance teams, embedded in the transaction flow of every dollar a business spends. We automate how over $275B in annualized spend flows in and out of…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-consultant-business-central-mid-market-64d6e0a3.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-consultant-business-central-mid-market-ramp-1138530",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "6fa5fe4b-e3b3-4d7b-99a3-71e822f05412",
-      "dedupe_key": "f358d02cc100efab73b6b5d2",
-      "title": "Technical Consultant S 4HANA Enterprise",
-      "summary": "Ramp — About Ramp Ramp is building the smart infrastructure for finance teams, embedded in the transaction flow of every dollar a business spends. We automate how over $275B in annualized spend flows in and out of…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-consultant-s-4hana-enterprise-f358d02c.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-consultant-s-4hana-enterprise-ramp-1138529",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "9e9a4ca7-f204-41bd-8414-2b0d022aa4e6",
-      "dedupe_key": "b8a83aeb7762ec2d3d036b52",
-      "title": "Director, Outbound Operations & Growth Development",
-      "summary": "Foodsmart — About Foodsmart: Foodsmart is the leading Foodcare platform in the U.S., built to deliver nutrition-driven healthcare at scale. Powered by a national network of Registered Dietitians, Foodsmart combines…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/director-outbound-operations-growth-development-b8a83aeb.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-director-outbound-operations-growth-development-foodsmart-1138528",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "2c9c2436-812c-46cc-92be-c1b5d044e362",
-      "dedupe_key": "0e6afa0624ced68156d4bf5c",
-      "title": "1 on 1 Elementary Math Tutor (Remote in US)",
-      "summary": "Think Academy US — Headquarters: URL: Job type: Part -Time (15-20hrs/week) Location: Remote in US Intended Start Date: As soon as possible Pay Range : $20–25/hr Who we are: Think Academy US ( www.TheThinkAcademy.com )…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/1-on-1-elementary-math-tutor-remote-in-us-0e6afa06.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/think-academy-us-1-on-1-elementary-math-tutor-remote-in-us",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "8fe1391c-57a7-42c0-a0e7-1d1cd931c0f8",
-      "dedupe_key": "baf75a8ee367828cdaa7caa0",
-      "title": "Customer Success Manager - German Speaking",
-      "summary": "Sonatype — Headquarters: UK - Remote Sonatype is the company helping enterprises build with confidence in the AI era. Trusted by thousands of enterprises and millions of developers, Sonatype gives organizations the…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-german-speaking-baf75a8e.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager-german-speaking",
-      "date_posted": "2026-12-04"
     }
   ]
 }

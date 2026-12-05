@@ -1651,10 +1651,10 @@
     <section class="spotlight-bar">
       <img
         class="spotlight-thumb"
-        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=75"
+        src="./logo.jpg"
         alt="ViralHook AI Creator Studio"
         loading="lazy"
-        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=75'"
+        onerror="this.onerror=null;this.src='./logo.jpg'"
       />
       <div class="spotlight-text">
         <span class="spotlight-tag">Sponsored • Creator Tool</span>
@@ -1766,7 +1766,7 @@
       MAX_IMAGE_BYTES: 5 * 1024 * 1024,
       MAX_VIDEO_BYTES: 15 * 1024 * 1024,
       GUMROAD_DEFAULT: "https://chukwuma448.gumroad.com/l/dvfhm?utm_source=dtp_global&utm_medium=inline_feed&utm_campaign=viralhook_ai&utm_content=native_card",
-      FALLBACK_PROMO_IMG: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=75",
+      FALLBACK_PROMO_IMG: "./logo.jpg",
       REGION_STORAGE_KEY: "dtp_global_selected_region",
       LIKED_POSTS_KEY: "dtp_global_liked_posts",
       LIKED_COMMENTS_KEY: "dtp_global_liked_comments",
@@ -1782,7 +1782,7 @@
         price: "$8.49",
         old_price: "$19.99",
         badge: "58% OFF",
-        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80",
+        image: "./logo.jpg",
         affiliate_url: "https://www.temu.com/"
       },
       {
@@ -1792,7 +1792,7 @@
         price: "$9.99",
         old_price: "$24.50",
         badge: "HOT PICK",
-        image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80",
+        image: "./logo.jpg",
         affiliate_url: "https://www.temu.com/"
       },
       {
@@ -1802,7 +1802,7 @@
         price: "$14.80",
         old_price: "$34.00",
         badge: "BESTSELLER",
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+        image: "./logo.jpg",
         affiliate_url: "https://www.temu.com/"
       },
       {
@@ -1812,7 +1812,7 @@
         price: "$12.90",
         old_price: "$29.99",
         badge: "57% OFF",
-        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80",
+        image: "./logo.jpg",
         affiliate_url: "https://www.temu.com/"
       }
     ];
@@ -1904,7 +1904,8 @@
 
     function safeHttpsUrl(raw, fallback = "") {
       const val = String(raw || "").trim();
-      return /^https:\/\//i.test(val) ? val : fallback;
+      if (/^https:\/\//i.test(val) || /^\.\//i.test(val)) return val;
+      return fallback;
     }
 
     function buildXIntentUrl(text, url) {
@@ -1970,6 +1971,8 @@
 
     /* DTP Global Marketplace Storefront Loader & Renderer */
     async function initDtpMarketplace() {
+      const section = document.getElementById("dtp-marketplace");
+      const jumpBtn = document.querySelector('a.market-nav-btn[href="#dtp-marketplace"]');
       const grid = document.getElementById("temu-grid");
       const catBar = document.getElementById("temu-categories");
       const searchInput = document.getElementById("temu-search");
@@ -1993,6 +1996,18 @@
         return Number.isNaN(num) ? 0 : num;
       }
 
+      if (jumpBtn && section) {
+        jumpBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          activeCat = "All";
+          searchQuery = "";
+          if (searchInput) searchInput.value = "";
+          renderCategories();
+          renderProducts();
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
       try {
         const res = await fetch(`${CONFIG.TEMU_PRODUCTS_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
@@ -2010,7 +2025,7 @@
           }
         }
       } catch {
-        // Keep starter catalog fallback when JSON is not yet committed
+        // Keep starter catalog fallback when JSON is unavailable
       }
 
       if (codeBtn && codeText) {

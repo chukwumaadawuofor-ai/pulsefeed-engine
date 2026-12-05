@@ -3,9 +3,9 @@
   "source": "master_json",
   "total_catalog_items": 2,
   "promo_banner": {
-    "code": "GET40",
+    "code": "alf241562",
     "headline": "DTP Marketplace — Trending Global Deals",
-    "subtext": "Ships across US, UK, Europe, Australia & Nigeria. New Temu app users: copy code & redeem within 1 hour of download for extra bundle savings."
+    "subtext": "Ships across US, UK, Europe, Australia & Nigeria. New Temu app users: search code alf241562 or redeem within 1 hour of download for extra bundle savings."
   },
   "products": [
     {
@@ -16,7 +16,7 @@
       "old_price": "$34.99",
       "badge": "HOT DEAL",
       "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
-      "affiliate_url": "https://temu.to/your-affiliate-link-1"
+      "affiliate_url": "https://temu.to/k/earc11ebo1j"
     },
     {
       "id": "tm-02",
@@ -26,7 +26,7 @@
       "old_price": "$24.50",
       "badge": "BEST SELLER",
       "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80",
-      "affiliate_url": "https://temu.to/your-affiliate-link-2"
+      "affiliate_url": "https://temu.to/k/earc11ebo1j"
     }
   ]
 }

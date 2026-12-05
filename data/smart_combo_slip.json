@@ -9,18 +9,8 @@
   "status": "active",
   "won_count": null,
   "total_legs": 4,
-  "updated_at": "2026-12-05T12:47:02.815542+01:00",
+  "updated_at": "2026-12-05T13:53:03.263233+01:00",
   "legs": [
-    {
-      "match": "Chelsea vs Liverpool",
-      "league": "Premier League",
-      "kickoff_wat": "13:30 WAT",
-      "tier": "SAFE BANKER",
-      "pick_label": "Over 1.5 Goals",
-      "odds": "1.30",
-      "result": "pending",
-      "final_score": ""
-    },
     {
       "match": "Bournemouth vs Hull",
       "league": "Premier League",
@@ -35,6 +25,16 @@
       "match": "Aston Villa vs C Palace",
       "league": "Premier League",
       "kickoff_wat": "16:00 WAT",
+      "tier": "SAFE BANKER",
+      "pick_label": "Over 1.5 Goals",
+      "odds": "1.30",
+      "result": "pending",
+      "final_score": ""
+    },
+    {
+      "match": "Leeds vs Ipswich",
+      "league": "Premier League",
+      "kickoff_wat": "16:00 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",
@@ -42,7 +42,7 @@
       "final_score": ""
     },
     {
-      "match": "Leeds vs Ipswich",
+      "match": "Man Utd vs Coventry",
       "league": "Premier League",
       "kickoff_wat": "16:00 WAT",
       "tier": "BIG VALUE",

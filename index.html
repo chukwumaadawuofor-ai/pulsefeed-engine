@@ -2033,9 +2033,7 @@
             allProducts = data.products;
           }
         }
-      } catch {
-        // Keep starter catalog fallback when JSON is unavailable
-      }
+      } catch {}
 
       if (codeBtn && codeText) {
         codeBtn.addEventListener("click", async () => {
@@ -2350,10 +2348,6 @@
 
       if (forceInstallView) {
         showBanner();
-      } else {
-        setTimeout(() => {
-          if (!isStandalone) showBanner();
-        }, 1000);
       }
 
       window.addEventListener("beforeinstallprompt", (event) => {

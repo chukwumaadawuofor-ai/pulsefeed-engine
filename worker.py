@@ -1,7 +1,10 @@
+import csv
+import io
 import os
 import re
 import json
 import html
+import random
 import hashlib
 import urllib.parse
 import requests
@@ -25,6 +28,16 @@ X_ACCESS_SECRET = os.environ.get("X_ACCESS_SECRET", "").strip()
 SOCIAL_WEBHOOK_URL = os.environ.get("SOCIAL_WEBHOOK_URL", "").strip()
 BOOKMAKER_NAME = os.environ.get("BOOKMAKER_NAME", "DTP Global").strip() or "DTP Global"
 SMART_SLIP_JSON_PATH = os.environ.get("SMART_SLIP_JSON_PATH", "data/smart_combo_slip.json").strip() or "data/smart_combo_slip.json"
+
+# Temu Marketplace Automation Config
+TEMU_SHEET_CSV_URL = os.environ.get("TEMU_SHEET_CSV_URL", "").strip()
+TEMU_MASTER_JSON_PATH = os.environ.get("TEMU_MASTER_JSON_PATH", "data/temu_master_catalog.json").strip() or "data/temu_master_catalog.json"
+TEMU_PRODUCTS_JSON_PATH = os.environ.get("TEMU_PRODUCTS_JSON_PATH", "data/temu_products.json").strip() or "data/temu_products.json"
+TEMU_PROMO_CODE = os.environ.get("TEMU_PROMO_CODE", "GET40").strip() or "GET40"
+try:
+    TEMU_ROTATE_LIMIT = max(1, int(os.environ.get("TEMU_ROTATE_LIMIT", "8").strip()))
+except Exception:
+    TEMU_ROTATE_LIMIT = 8
 
 
 def normalize_supabase_url(raw_url: str) -> str:
@@ -279,6 +292,130 @@ def pick_best_image_url(media_url: str, media_type: str, lane: str, region: str,
     ):
         return u
     return get_fallback_banner(lane, region, seed_text=seed_text)
+
+
+# === AUTOMATED TEMU MARKETPLACE SYNC & ROTATION ===
+def _normalize_temu_product(raw: dict, index: int) -> dict | None:
+    title = clean_text(raw.get("title") or raw.get("name") or "", max_len=140)
+    aff_url = (raw.get("affiliate_url") or raw.get("url") or raw.get("link") or "").strip()
+    if not title or not aff_url.startswith("https://"):
+        return None
+
+    raw_img = (raw.get("image") or raw.get("image_url") or raw.get("img") or "").strip()
+    safe_img = raw_img if raw_img.startswith("https://") else get_fallback_banner("trending", "GLOBAL", title)
+
+    return {
+        "id": clean_text(raw.get("id") or f"tm-{index + 1:02d}", max_len=40),
+        "category": clean_text(raw.get("category") or "Trending", max_len=40),
+        "title": title,
+        "price": clean_text(raw.get("price") or "", max_len=24),
+        "old_price": clean_text(raw.get("old_price") or "", max_len=24),
+        "badge": clean_text(raw.get("badge") or "DEAL", max_len=20),
+        "image": safe_img,
+        "affiliate_url": aff_url,
+    }
+
+
+def _load_temu_products_from_sheet(csv_url: str) -> tuple[list[dict], dict | None]:
+    resp = requests.get(csv_url, headers=HEADERS_HTTP, timeout=20, allow_redirects=True)
+    resp.raise_for_status()
+    lines = resp.text.splitlines()
+    reader = csv.DictReader(lines)
+
+    products = []
+    promo_override = None
+    for idx, row in enumerate(reader):
+        if not row:
+            continue
+        norm_row = {str(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+        if norm_row.get("promo_code") and not promo_override:
+            promo_override = {
+                "code": clean_text(norm_row["promo_code"], max_len=30),
+                "headline": clean_text(norm_row.get("promo_headline") or "DTP Marketplace — Trending Global Deals", max_len=120),
+                "subtext": clean_text(
+                    norm_row.get("promo_subtext")
+                    or "Ships across US, UK, Europe, Australia & Nigeria. New Temu app users: copy code & redeem within 1 hour of download for extra bundle savings.",
+                    max_len=240,
+                ),
+            }
+        prod = _normalize_temu_product(norm_row, idx)
+        if prod:
+            products.append(prod)
+
+    return products, promo_override
+
+
+def _load_temu_products_from_master(master_path: str) -> tuple[list[dict], dict | None]:
+    if not os.path.exists(master_path):
+        return [], None
+    with open(master_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    raw_list = data.get("products") if isinstance(data, dict) else (data if isinstance(data, list) else [])
+    promo = data.get("promo_banner") if isinstance(data, dict) and isinstance(data.get("promo_banner"), dict) else None
+    products = []
+    for idx, item in enumerate(raw_list or []):
+        if isinstance(item, dict):
+            prod = _normalize_temu_product(item, idx)
+            if prod:
+                products.append(prod)
+    return products, promo
+
+
+def sync_temu_marketplace() -> None:
+    products: list[dict] = []
+    promo_banner = None
+    source_label = "none"
+
+    if TEMU_SHEET_CSV_URL.startswith("https://"):
+        try:
+            products, promo_banner = _load_temu_products_from_sheet(TEMU_SHEET_CSV_URL)
+            source_label = "google_sheet_csv"
+        except Exception as e:
+            print(f"[TEMU] Google Sheet CSV fetch failed: {e}")
+
+    if not products:
+        try:
+            products, promo_banner = _load_temu_products_from_master(TEMU_MASTER_JSON_PATH)
+            if products:
+                source_label = "master_json"
+        except Exception as e:
+            print(f"[TEMU] Master catalog load failed: {e}")
+
+    if not products:
+        print("[TEMU] No master products found yet; keeping existing storefront data.")
+        return
+
+    today_wat = datetime.now(WAT_TZ).strftime("%Y-%m-%d")
+    rng = random.Random(f"dtp-temu-{today_wat}")
+    shuffled = list(products)
+    rng.shuffle(shuffled)
+    rotated = shuffled[: min(len(shuffled), TEMU_ROTATE_LIMIT)]
+
+    banner_payload = promo_banner or {
+        "code": TEMU_PROMO_CODE,
+        "headline": "DTP Marketplace — Trending Global Deals",
+        "subtext": "Ships across US, UK, Europe, Australia & Nigeria. New Temu app users: copy code & redeem within 1 hour of download for extra bundle savings.",
+    }
+
+    payload = {
+        "updated_at": today_wat,
+        "source": source_label,
+        "total_catalog_items": len(products),
+        "promo_banner": banner_payload,
+        "products": rotated,
+    }
+
+    out_dir = os.path.dirname(TEMU_PRODUCTS_JSON_PATH)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    with open(TEMU_PRODUCTS_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+
+    print(
+        f"[TEMU] Synced {len(rotated)}/{len(products)} deals into {TEMU_PRODUCTS_JSON_PATH} "
+        f"via {source_label}."
+    )
 
 
 def build_post_slug(title: str, post_id: str) -> str:
@@ -1629,6 +1766,7 @@ if __name__ == "__main__":
         print("Warning: Missing SUPABASE_URL or SUPABASE_KEY environment variables.")
     else:
         print(f"Using Supabase endpoint: {SUPABASE_URL}")
+    sync_temu_marketplace()
     process_daily_betting_slips()
     ingest_feeds(max_per_feed=2)
     broadcast_unposted(batch_limit=4)

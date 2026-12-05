@@ -1,7 +1,7 @@
 {
   "updated_at": "2026-12-05",
   "source": "master_json",
-  "total_catalog_items": 2,
+  "total_catalog_items": 6,
   "promo_banner": {
     "code": "alf241562",
     "headline": "DTP Marketplace — Trending Global Deals",
@@ -26,6 +26,46 @@
       "old_price": "$24.50",
       "badge": "BEST SELLER",
       "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80",
+      "affiliate_url": "https://temu.to/k/earc11ebo1j"
+    },
+    {
+      "id": "tm-03",
+      "category": "Accessories",
+      "title": "Minimalist Everyday Crossbody Sling Bag",
+      "price": "$11.20",
+      "old_price": "$22.00",
+      "badge": "TRENDING",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+      "affiliate_url": "https://temu.to/k/earc11ebo1j"
+    },
+    {
+      "id": "tm-04",
+      "category": "Home",
+      "title": "Rechargeable LED Desk & Study Lamp",
+      "price": "$14.50",
+      "old_price": "$26.99",
+      "badge": "TOP PICK",
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+      "affiliate_url": "https://temu.to/k/earc11ebo1j"
+    },
+    {
+      "id": "tm-05",
+      "category": "Tech",
+      "title": "Compact Bluetooth Wireless Earbuds",
+      "price": "$10.80",
+      "old_price": "$19.99",
+      "badge": "FLASH DEAL",
+      "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80",
+      "affiliate_url": "https://temu.to/k/earc11ebo1j"
+    },
+    {
+      "id": "tm-06",
+      "category": "Footwear",
+      "title": "Lightweight Casual Slip-On Loafers",
+      "price": "$16.75",
+      "old_price": "$29.50",
+      "badge": "NEW ARRIVAL",
+      "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80",
       "affiliate_url": "https://temu.to/k/earc11ebo1j"
     }
   ]

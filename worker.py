@@ -429,7 +429,8 @@ def _should_post_temu_to_telegram(now_utc: datetime) -> bool:
         return True
     try:
         if os.path.exists(TEMU_TG_STATE_PATH):
-            raw_ts = Path(TEMU_TG_STATE_PATH).read_text(encoding="utf-8").strip() if "Path" in globals() else open(TEMU_TG_STATE_PATH, encoding="utf-8").read().strip()
+            with open(TEMU_TG_STATE_PATH, encoding="utf-8") as f:
+                raw_ts = f.read().strip()
             last_dt = datetime.fromisoformat(raw_ts)
             if last_dt.tzinfo is None:
                 last_dt = last_dt.replace(tzinfo=timezone.utc)

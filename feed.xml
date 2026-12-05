@@ -4,7 +4,15 @@
     <title>DTP Global — Breaking News, Trending &amp; Football</title>
     <link>https://dtp-global.github.io/</link>
     <description>Real-time global and regional breaking news, football updates, remote jobs, and creator tools.</description>
-    <lastBuildDate>Sat, 05 Dec 2026 14:35:41 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 14:38:33 +0000</lastBuildDate>
+    <item>
+      <title>[GLOBAL] Nightmare for Barcola and Caicedo runs show - Chelsea v Liverpool player ratings</title>
+      <link>https://dtp-global.github.io/posts/nightmare-for-barcola-and-caicedo-runs-show-chelsea-v-liverp-b9fb9c4a.html</link>
+      <guid isPermaLink="false">b9fb9c4a-5d94-473c-bd0c-d8fb50fbb141</guid>
+      <category>football</category>
+      <description>Chelsea beat 10-man Liverpool 3-0 thanks to goals from Moises Caicedo, Emmanuel Emegha and Estevao - here&#x27;s how we rated the players, and how you rated them.</description>
+      <enclosure url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bd48/live/bf37d490-f0b5-11f1-a018-a520eb14a056.jpg" type="image/jpeg" />
+    </item>
     <item>
       <title>[NG] Messi named in Tevez’s farewell squad, Ronaldo missing</title>
       <link>https://dtp-global.github.io/posts/messi-named-in-tevez-s-farewell-squad-ronaldo-missing-cf0a0601.html</link>
@@ -236,14 +244,6 @@
       <category>trending</category>
       <description>The case of a Zimbabwean writer cleared of AI-writing allegations has raised questions about racial bias, the reliability of AI detectors — and who gets to define human writing.</description>
       <enclosure url="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x2000+0+0/resize/3000x2000!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F11%2F39%2Fd0d90aac4db09cd8eea4359bb512%2Fsimbarashe-steyn-kundizeza-credit-seth-avusuglo-2.JPG" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[NG] Too important to replace? Nvidia’s Jensen Huang raises questions about corporate accountability</title>
-      <link>https://dtp-global.github.io/posts/too-important-to-replace-nvidia-s-jensen-huang-raises-questi-7b017217.html</link>
-      <guid isPermaLink="false">7b017217-608a-43b1-b310-69b14532cc3a</guid>
-      <category>breaking</category>
-      <description>The return of Jensen Huang as chief executive of Nvidia has raised a difficult question about corporate governance in the artificial intelligence industry: can a company become so dependent on one individual that holding him accountable is seen as a threat to technological progress?</description>
-      <enclosure url="https://cdn.pmnewsnigeria.com/wp-content/uploads/2026/12/Babajide-Sofeso.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>

@@ -1978,6 +1978,47 @@
     }
 
     /* DTP Global Marketplace Storefront Loader & Renderer */
+    window.shareMarketplaceDeal = async function(btn, itemId) {
+      const list = Array.isArray(window.__dtpTemuProducts) ? window.__dtpTemuProducts : [];
+      const item = list.find((p) => String(p.id) === String(itemId));
+      if (!item) return;
+
+      const safeUrl = safeHttpsUrl(item.affiliate_url, "https://www.temu.com/");
+      const promoCode = (document.getElementById("temu-code-text")?.textContent || "GET40").trim();
+      const priceText = item.price ? ` — ${item.price}` : "";
+      const shareText = `${item.title}${priceText} | Code: ${promoCode}`;
+
+      trackEvent("temu_deal_share", {
+        item_id: String(item.id || ""),
+        item_name: String(item.title || ""),
+        region: activeRegion
+      });
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: item.title,
+            text: shareText,
+            url: safeUrl
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      const fullCopy = `${shareText}\n${safeUrl}`;
+      try {
+        await navigator.clipboard.writeText(fullCopy);
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        showToast("Deal link & code copied for sharing");
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch {
+        alert(fullCopy);
+      }
+    };
+
     async function initDtpMarketplace() {
       const section = document.getElementById("dtp-marketplace");
       const jumpBtn = document.querySelector('a.market-nav-btn[href="#dtp-marketplace"]');
@@ -1995,6 +2036,7 @@
       if (!grid || !catBar) return;
 
       let allProducts = FALLBACK_TEMU_PRODUCTS;
+      window.__dtpTemuProducts = allProducts;
       let activeCat = "All";
       let searchQuery = "";
       let sortMode = "featured";
@@ -2031,6 +2073,7 @@
           }
           if (Array.isArray(data.products) && data.products.length) {
             allProducts = data.products;
+            window.__dtpTemuProducts = allProducts;
           }
         }
       } catch {}
@@ -2110,7 +2153,10 @@
                       <span class="dtp-price-now">${escapeHtml(item.price || "")}</span>
                       ${item.old_price ? `<span class="dtp-price-old">${escapeHtml(item.old_price)}</span>` : ""}
                     </div>
-                    <a class="dtp-buy-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('temu_deal_click', { item_id: '${escapeJs(item.id || '')}', item_name: '${escapeJs(item.title || '')}', category: '${escapeJs(item.category || '')}', price: '${escapeJs(item.price || '')}', region: '${escapeJs(activeRegion)}' })">Shop Deal ↗</a>
+                    <div style="display:flex;gap:6px;">
+                      <a class="dtp-buy-btn" style="flex:1.4;" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('temu_deal_click', { item_id: '${escapeJs(item.id || '')}', item_name: '${escapeJs(item.title || '')}', category: '${escapeJs(item.category || '')}', price: '${escapeJs(item.price || '')}', region: '${escapeJs(activeRegion)}' })">Shop Deal ↗</a>
+                      <button type="button" class="action-btn" style="flex:1;min-height:34px;padding:6px 8px;font-size:0.78rem;" onclick="shareMarketplaceDeal(this, '${escapeJs(item.id || '')}')">Share</button>
+                    </div>
                   </div>
                 </div>
               </div>

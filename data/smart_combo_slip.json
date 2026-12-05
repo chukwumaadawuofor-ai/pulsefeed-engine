@@ -9,12 +9,12 @@
   "status": "active",
   "won_count": null,
   "total_legs": 4,
-  "updated_at": "2026-12-05T15:38:12.018159+01:00",
+  "updated_at": "2026-12-05T16:11:53.921584+01:00",
   "legs": [
     {
-      "match": "Rayo vs Levante",
-      "league": "La Liga",
-      "kickoff_wat": "16:15 WAT",
+      "match": "Frosinone vs Inter Milan",
+      "league": "Serie A",
+      "kickoff_wat": "18:00 WAT",
       "tier": "SAFE BANKER",
       "pick_label": "Over 1.5 Goals",
       "odds": "1.30",
@@ -22,19 +22,19 @@
       "final_score": ""
     },
     {
-      "match": "Villarreal vs Real Sociedad",
-      "league": "La Liga",
+      "match": "Napoli vs Lecce",
+      "league": "Serie A",
+      "kickoff_wat": "20:45 WAT",
+      "tier": "SAFE BANKER",
+      "pick_label": "Over 1.5 Goals",
+      "odds": "1.30",
+      "result": "pending",
+      "final_score": ""
+    },
+    {
+      "match": "Frankfurt vs Bremen",
+      "league": "Bundesliga",
       "kickoff_wat": "18:30 WAT",
-      "tier": "SAFE BANKER",
-      "pick_label": "Over 1.5 Goals",
-      "odds": "1.30",
-      "result": "pending",
-      "final_score": ""
-    },
-    {
-      "match": "Barcelona vs Celta Vigo",
-      "league": "La Liga",
-      "kickoff_wat": "21:00 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",
@@ -42,9 +42,9 @@
       "final_score": ""
     },
     {
-      "match": "Frosinone vs Inter Milan",
-      "league": "Serie A",
-      "kickoff_wat": "18:00 WAT",
+      "match": "Lille vs Auxerre",
+      "league": "Ligue 1",
+      "kickoff_wat": "17:15 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",

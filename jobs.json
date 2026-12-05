@@ -1,7 +1,40 @@
 {
-  "updated_at": "2026-12-05T16:00:46Z",
+  "updated_at": "2026-12-05T19:13:11Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "24db34f1-2e10-4c8a-b7eb-68431f56187b",
+      "dedupe_key": "4fff870f7a369ba911f8fb4e",
+      "title": "Head of Technology",
+      "summary": "Sanctuary Computer — Headquarters: New York City URL: We are hiring a Head of Technology for the garden3d creative collective, to lead engineering at Sanctuary Computer and garden3d in the era of agentic computer code…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/head-of-technology-4fff870f.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/sanctuary-computer-head-of-technology-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "8034d441-27f7-457e-9d7a-de13e0cf22bb",
+      "dedupe_key": "097ef696c4dbad10cf51591c",
+      "title": "Senior Data Engineers",
+      "summary": "Movement Labs — Headquarters: United States URL: Movement Labs is an incubator and consulting firm that uses technology, data, and experimentation to stop fascism and build progressive power. We help progressives win…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-data-engineers-097ef696.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/movement-labs-senior-data-engineers?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "6ab855d4-e64d-4743-b5a7-b195247a1354",
+      "dedupe_key": "908684c621b5c3619851f320",
+      "title": "Director, GTM AI Engineering",
+      "summary": "Samsara — Headquarters: Remote - US Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet…",
+      "source_name": "WeWorkRemotely",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/director-gtm-ai-engineering-908684c6.html",
+      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-director-gtm-ai-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
+      "date_posted": "2026-12-05"
+    },
     {
       "id": "576786f5-8803-442b-9a91-e58b5a968218",
       "dedupe_key": "c8efee39b4151d39b9740ba8",
@@ -212,17 +245,6 @@
       "date_posted": "2026-12-05"
     },
     {
-      "id": "5909834a-fc0f-4a0a-a853-f7726a0b7ac5",
-      "dedupe_key": "d4adb62c28e6fb9c7e3818b1",
-      "title": "Junior Performance Marketer (Remote - Ukraine)",
-      "summary": "EverAI — Our Vision & Products ð EverAI â Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years â Help Us Reach 100M first, 500M…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/junior-performance-marketer-remote-ukraine-d4adb62c.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-junior-performance-marketer-remote-ukraine-everai-1138561",
-      "date_posted": "2026-12-05"
-    },
-    {
       "id": "57f701ba-0159-4b91-972f-3a20506fd8c6",
       "dedupe_key": "b342b975167507fcafa5a12a",
       "title": "Device Fingerprint - Researcher",
@@ -231,6 +253,17 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/device-fingerprint-researcher-b342b975.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-device-fingerprint-researcher-sardine-1138560",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "5909834a-fc0f-4a0a-a853-f7726a0b7ac5",
+      "dedupe_key": "d4adb62c28e6fb9c7e3818b1",
+      "title": "Junior Performance Marketer (Remote - Ukraine)",
+      "summary": "EverAI — Our Vision & Products ð EverAI â Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years â Help Us Reach 100M first, 500M…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/junior-performance-marketer-remote-ukraine-d4adb62c.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-junior-performance-marketer-remote-ukraine-everai-1138561",
       "date_posted": "2026-12-05"
     },
     {
@@ -297,39 +330,6 @@
       "location_or_type": "Remote",
       "hub_url": "https://dtp-global.github.io/jobs/it-support-specialist-47ce1cd3.html",
       "apply_url": "https://weworkremotely.com/remote-jobs/carrot-it-support-specialist?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "e40d0e42-8451-4049-b954-dd50659c8ae9",
-      "dedupe_key": "43e303d47b6550a2b8a63663",
-      "title": "Commercial Account Executive",
-      "summary": "Socket — About Us Socket helps devs and security teams ship faster by cutting out security busywork. Thousands of orgs use Socket to safely find, audit, and manage open source code. Our customers - from Anthropic to…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/commercial-account-executive-43e303d4.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-commercial-account-executive-socket-1138554",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "63179407-f9e3-4835-b0af-0cf2bce16275",
-      "dedupe_key": "15824bf892d0a31d191051fd",
-      "title": "Business Development Representative",
-      "summary": "Oscilar — At Oscilar, we're building the most advanced AI Risk Decisioningâ¢ Platform. Banks, fintechs, and digitally native organizations rely on us to manage their fraud, credit, and compliance risk with the power of…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Latin America",
-      "hub_url": "https://dtp-global.github.io/jobs/business-development-representative-15824bf8.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-business-development-representative-oscilar-1138553",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "418c3d83-b968-4893-a1bb-f19303f7e5a3",
-      "dedupe_key": "936369c7d6dfd65dd4cad0e4",
-      "title": "Gestionnaire de comptes techniques principal(e) - Approvisionnement voyage// Senior Technical Account Manager - Travel Supply",
-      "summary": "Hopper — Ã propos du poste L'inventaire d'approvisionnement voyage d'Hopper, soit les hÃ´tels, les hÃ©bergements et les voitures, parvient Ã nos partenaires mondiaux par l'entremise d'un large Ã©ventail de fournisseurs…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Canada Only",
-      "hub_url": "https://dtp-global.github.io/jobs/gestionnaire-de-comptes-techniques-principal-e-approvisionnement-936369c7.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-gestionnaire-de-comptes-techniques-principale-approvisionnement-voyage-senior-technical-account-manager-travel-supply-hopper-1138552",
       "date_posted": "2026-12-05"
     }
   ]

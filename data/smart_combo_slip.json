@@ -9,12 +9,12 @@
   "status": "active",
   "won_count": null,
   "total_legs": 4,
-  "updated_at": "2026-12-05T15:01:08.862755+01:00",
+  "updated_at": "2026-12-05T15:28:18.086070+01:00",
   "legs": [
     {
-      "match": "Bournemouth vs Hull",
-      "league": "Premier League",
-      "kickoff_wat": "16:00 WAT",
+      "match": "Rayo vs Levante",
+      "league": "La Liga",
+      "kickoff_wat": "16:15 WAT",
       "tier": "SAFE BANKER",
       "pick_label": "Over 1.5 Goals",
       "odds": "1.30",
@@ -22,9 +22,9 @@
       "final_score": ""
     },
     {
-      "match": "Aston Villa vs C Palace",
-      "league": "Premier League",
-      "kickoff_wat": "16:00 WAT",
+      "match": "Villarreal vs Real Sociedad",
+      "league": "La Liga",
+      "kickoff_wat": "18:30 WAT",
       "tier": "SAFE BANKER",
       "pick_label": "Over 1.5 Goals",
       "odds": "1.30",
@@ -32,9 +32,9 @@
       "final_score": ""
     },
     {
-      "match": "Leeds vs Ipswich",
-      "league": "Premier League",
-      "kickoff_wat": "16:00 WAT",
+      "match": "Barcelona vs Celta Vigo",
+      "league": "La Liga",
+      "kickoff_wat": "21:00 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",
@@ -42,9 +42,9 @@
       "final_score": ""
     },
     {
-      "match": "Man Utd vs Coventry",
-      "league": "Premier League",
-      "kickoff_wat": "16:00 WAT",
+      "match": "Frosinone vs Inter Milan",
+      "league": "Serie A",
+      "kickoff_wat": "18:00 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",

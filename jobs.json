@@ -1,7 +1,95 @@
 {
-  "updated_at": "2026-12-04T22:07:45Z",
+  "updated_at": "2026-12-05T01:45:55Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
+    {
+      "id": "9cb8f2e1-8cf8-48dd-8f0e-08591fbbf2d0",
+      "dedupe_key": "ae9a9d627da901ad81b1fdbd",
+      "title": "Sr. Manager, Strategic Program and Project Management",
+      "summary": "Coalfire — About Coalfire Coalfire is on a mission to make the world a safer place by solving our clientsâ hardest cybersecurity challenges. We work at the cutting edge of technology to advise, assess, automate, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/sr-manager-strategic-program-and-project-management-ae9a9d62.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-sr-manager-strategic-program-and-project-management-coalfire-1138536",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "69901b6c-f58c-465d-a7ef-62e6cc0b6e33",
+      "dedupe_key": "7dd0fa769d3bb8e471061d24",
+      "title": "Mango Live - English Language Coach - Contract (Part-time)",
+      "summary": "Mango Languages — Mango Languages is looking for enthusiastic and knowledgeable language instructors for Mango Live, our online live instruction program. In this remote contract position, youâll prepare personalized…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/mango-live-english-language-coach-contract-part-time-7dd0fa76.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-mango-live-english-language-coach-contract-part-time-mango-languages-1138535",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "b9327d80-e459-4cd3-a2db-de977e022559",
+      "dedupe_key": "03f197e93b323f99aa9da71a",
+      "title": "Master Class - Business Consultant - Life Sciences Consulting",
+      "summary": "Veeva Systems — Veeva is the industry cloud for Life Sciences. We are enabling agentic biopharma through applications, agents, data, and consulting working together. Learn more about our products, vision, values, and…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/master-class-business-consultant-life-sciences-consulting-03f197e9.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-master-class-business-consultant-life-sciences-consulting-veeva-systems-1138534",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "5d5f1f5f-a9c3-4211-90f8-e327d924ebb8",
+      "dedupe_key": "d19d8fbcc40e7ea5c8f4d148",
+      "title": "Senior Backend Engineer, Core Engagement",
+      "summary": "Raya — Senior Backend Engineers at Raya love building and operating server software and have been recognized as leaders in past roles. The ideal candidate will have had 6+ years of experience and grown within their…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-backend-engineer-core-engagement-d19d8fbc.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-backend-engineer-core-engagement-raya-1138533",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "860e9a38-e35c-41f8-a12f-cce7cfc090c4",
+      "dedupe_key": "76193672065a21b79104da75",
+      "title": "Infrastructure Engineer",
+      "summary": "Maximum Technologies, Inc. — Maximum is AI infrastructure for banks, delivering an operating system purpose-built for the next century of banking. By embedding intelligence natively at the foundation, Maximum empowers…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Toronto",
+      "hub_url": "https://dtp-global.github.io/jobs/infrastructure-engineer-76193672.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-infrastructure-engineer-maximum-technologies-inc-1138532",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "f96a6cdb-68b1-42a4-b8a9-aed81d405d8a",
+      "dedupe_key": "64d6e0a366d19318f06e6d6d",
+      "title": "Technical Consultant Business Central Mid Market",
+      "summary": "Ramp — About Ramp Ramp is building the smart infrastructure for finance teams, embedded in the transaction flow of every dollar a business spends. We automate how over $275B in annualized spend flows in and out of…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/technical-consultant-business-central-mid-market-64d6e0a3.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-consultant-business-central-mid-market-ramp-1138530",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "6fa5fe4b-e3b3-4d7b-99a3-71e822f05412",
+      "dedupe_key": "f358d02cc100efab73b6b5d2",
+      "title": "Technical Consultant S 4HANA Enterprise",
+      "summary": "Ramp — About Ramp Ramp is building the smart infrastructure for finance teams, embedded in the transaction flow of every dollar a business spends. We automate how over $275B in annualized spend flows in and out of…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Remote",
+      "hub_url": "https://dtp-global.github.io/jobs/technical-consultant-s-4hana-enterprise-f358d02c.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-consultant-s-4hana-enterprise-ramp-1138529",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "9e9a4ca7-f204-41bd-8414-2b0d022aa4e6",
+      "dedupe_key": "b8a83aeb7762ec2d3d036b52",
+      "title": "Director, Outbound Operations & Growth Development",
+      "summary": "Foodsmart — About Foodsmart: Foodsmart is the leading Foodcare platform in the U.S., built to deliver nutrition-driven healthcare at scale. Powered by a national network of Registered Dietitians, Foodsmart combines…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/director-outbound-operations-growth-development-b8a83aeb.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-director-outbound-operations-growth-development-foodsmart-1138528",
+      "date_posted": "2026-12-05"
+    },
     {
       "id": "2c9c2436-812c-46cc-92be-c1b5d044e362",
       "dedupe_key": "0e6afa0624ced68156d4bf5c",
@@ -113,17 +201,6 @@
       "date_posted": "2026-12-04"
     },
     {
-      "id": "da4d518f-5ca3-4993-8bd0-30490252b79b",
-      "dedupe_key": "d500705e249b69d31c4ae74f",
-      "title": "Marketing Manager, Startup and Ecosystem",
-      "summary": "ClickHouse — ClickHouse is hiring a Marketing Manager, Startup and Ecosystem to own how we grow the number of startups building on ClickHouse. You will build the foundations of our Startup Program, and scale it through…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/marketing-manager-startup-and-ecosystem-d500705e.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
-      "date_posted": "2026-12-04"
-    },
-    {
       "id": "625e39a4-e316-47c5-bc8b-427e0992c5da",
       "dedupe_key": "0bf511cbd07ba1c92daee3bb",
       "title": "Capture Manager, US Law Enforcement",
@@ -176,6 +253,17 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/engagement-manager-amer-2cfee31f.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-engagement-manager-amer-clickhouse-1138503",
+      "date_posted": "2026-12-04"
+    },
+    {
+      "id": "da4d518f-5ca3-4993-8bd0-30490252b79b",
+      "dedupe_key": "d500705e249b69d31c4ae74f",
+      "title": "Marketing Manager, Startup and Ecosystem",
+      "summary": "ClickHouse — ClickHouse is hiring a Marketing Manager, Startup and Ecosystem to own how we grow the number of startups building on ClickHouse. You will build the foundations of our Startup Program, and scale it through…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/marketing-manager-startup-and-ecosystem-d500705e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
       "date_posted": "2026-12-04"
     },
     {
@@ -242,94 +330,6 @@
       "location_or_type": "US Only",
       "hub_url": "https://dtp-global.github.io/jobs/senior-commercial-account-executive-acquisition-ca-remote-34926d7e.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-commercial-account-executive-acquisition-ca-remote-grafana-labs-1138492",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "4da52ad4-7207-4cf5-97e4-c43bbd70e27a",
-      "dedupe_key": "284de1f70fa5d559d33c23ca",
-      "title": "Senior AI Engineer - Grafana AI/ML | Germany | Remote",
-      "summary": "Grafana Labs — Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-ai-engineer-grafana-ai-ml-germany-remote-284de1f7.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-ai-engineer-grafana-ai-ml-germany-remote-grafana-labs-1138496",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "ad1dacd9-11b1-4305-9cd8-642341e182d7",
-      "dedupe_key": "58d44f0c04c7afe90ad4beb3",
-      "title": "Staff Software Engineer",
-      "summary": "Freenome — About this opportunity: In this role, you will design and build reliable, maintainable, scalable architectures that drive our life-saving mission to transform cancer detection. You will join a…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Worldwide",
-      "hub_url": "https://dtp-global.github.io/jobs/staff-software-engineer-58d44f0c.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-software-engineer-freenome-1138495",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "ae3e56b3-3bda-4ea4-967d-fc22c9c48dd1",
-      "dedupe_key": "806ecf4c75f49af6e64ae8a9",
-      "title": "SMB Account Executive | France | Remote",
-      "summary": "Grafana Labs — Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/smb-account-executive-france-remote-806ecf4c.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-smb-account-executive-france-remote-grafana-labs-1138493",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "91cc9334-ff8c-4572-8795-408f7b79cc88",
-      "dedupe_key": "c184d6b95322ffb282128bf4",
-      "title": "Senior Mainframe Systems Programmer - Network",
-      "summary": "Ensono — At Ensono, our Purpose is to be a relentless ally, disrupting the status quo and unleashing our clients to Do Great Things! We enable our clients to achieve key business outcomes that reshape how our world…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-mainframe-systems-programmer-network-c184d6b9.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-mainframe-systems-programmer-network-ensono-1138498",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "e7ae15c3-933a-42a0-93a3-79895a87f70e",
-      "dedupe_key": "1e317393fcda27622c9d2b63",
-      "title": "AI Marketer",
-      "summary": "Sermo — We are looking for a builder who reaches for AI first. Your job is to find where marketing loses time and money to manual, repetitive work and replace it with AI workflows, agents and automations. This is…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/ai-marketer-1e317393.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-ai-marketer-sermo-1138497",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "9a99e23e-1c58-438d-a663-739b4ae2a364",
-      "dedupe_key": "8e88d78b5b54a30979083608",
-      "title": "Digital Customer Success Manager, AI & Automation",
-      "summary": "Samsara — Headquarters: Remote - Austin; Remote - CA; Remote - Chicago; Remote - Dallas; Remote - Houston; Remote - Seattle Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/digital-customer-success-manager-ai-automation-8e88d78b.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/samsara-digital-customer-success-manager-ai-automation",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "a7e9b5a5-87d7-453d-b9d5-311a274ffeca",
-      "dedupe_key": "52ea7710974da65e27cd709e",
-      "title": "Sales Development Representative, Middle East Market",
-      "summary": "Abnormal — About the Role We are hiring the âbest of the bestâ sales professionals who are passionate about their craft and want to continue to excel within our elite sales organization. Our Business Development…",
-      "source_name": "RemoteOK",
-      "location_or_type": "UK Only",
-      "hub_url": "https://dtp-global.github.io/jobs/sales-development-representative-middle-east-market-52ea7710.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-sales-development-representative-middle-east-market-abnormal-1138491",
-      "date_posted": "2026-12-04"
-    },
-    {
-      "id": "bcf7ad4e-6ac6-486b-97a7-91f9d21d65e8",
-      "dedupe_key": "db9d0c8acf3d29ab3a943a2a",
-      "title": "Technical Senior Manager",
-      "summary": "Coalfire — About Coalfire Coalfire is on a mission to make the world a safer place by solving our clientsâ hardest cybersecurity challenges. We work at the cutting edge of technology to advise, assess, automate, and…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-senior-manager-db9d0c8a.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-senior-manager-coalfire-1138489",
       "date_posted": "2026-12-04"
     }
   ]

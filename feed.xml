@@ -4,7 +4,31 @@
     <title>DTP Global — Breaking News, Trending &amp; Football</title>
     <link>https://dtp-global.github.io/</link>
     <description>Real-time global and regional breaking news, football updates, remote jobs, and creator tools.</description>
-    <lastBuildDate>Sat, 05 Dec 2026 00:26:54 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 02:00:05 +0000</lastBuildDate>
+    <item>
+      <title>[GLOBAL] Read Jensen Huang&#x27;s full 11-hour closed-door testimony, where he said he didn&#x27;t &#x27;recall&#x27; over 130 times</title>
+      <link>https://dtp-global.github.io/posts/read-jensen-huang-s-full-11-hour-closed-door-testimony-where-e462c29f.html</link>
+      <guid isPermaLink="false">e462c29f-525f-4dfe-867b-0febebc3eda8</guid>
+      <category>trending</category>
+      <description>Jensen Huang testified for 11 hours before two House committees on Tuesday.</description>
+      <enclosure url="https://i.insider.com/6b133d9718e77727cb0cb034?format=jpeg" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[GLOBAL] In new SEC filing, Nvidia faults its own bosses as Huang probe continues</title>
+      <link>https://dtp-global.github.io/posts/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-prob-11d7057d.html</link>
+      <guid isPermaLink="false">11d7057d-c38c-4636-82d7-1e7339482d79</guid>
+      <category>trending</category>
+      <description>Explaining why its quarterly report is late, the company pointed to a problem with the &quot;tone at the top.&quot;</description>
+      <enclosure url="https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-03-at-8.48.32-AM.png?resize=1200,796" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[US] Fatal subway attack highlights surge in NYC felony assaults</title>
+      <link>https://dtp-global.github.io/posts/fatal-subway-attack-highlights-surge-in-nyc-felony-assaults-da01b380.html</link>
+      <guid isPermaLink="false">da01b380-b21b-4fc5-b359-9354e84493b1</guid>
+      <category>breaking</category>
+      <description>Reported felony assaults rose 41% in New York City between 2019 and 2025, according to a CBS News analysis of NYPD data, while reported felony assaults in the subway have risen by 88% since 2019.</description>
+      <enclosure url="https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/05/048a58a7-f315-487b-b7d8-b28e4f3c1c57/thumbnail/1200x630/cc2a5a8975278c32966a7b5595e22a1c/gettyimages-2305372500.jpg" type="image/jpeg" />
+    </item>
     <item>
       <title>[GLOBAL] Chamberlain is giving itself a permanent license to your data and may use it to train AI</title>
       <link>https://dtp-global.github.io/posts/chamberlain-is-giving-itself-a-permanent-license-to-your-dat-4405c939.html</link>
@@ -220,30 +244,6 @@
       <category>trending</category>
       <description>From sweet potato gnocchi to penne arrabbiata, I tried all the frozen pasta dishes I could find from Trader Joe&#x27;s to see which were worth buying again.</description>
       <enclosure url="https://i.insider.com/6b132d4f80c6c21ee3468497?format=jpeg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[GLOBAL] Scale AI is laying off dozens of employees on its frontier data team</title>
-      <link>https://dtp-global.github.io/posts/scale-ai-is-laying-off-dozens-of-employees-on-its-frontier-d-502f61e4.html</link>
-      <guid isPermaLink="false">502f61e4-bf64-4a46-a3d8-d86f992d25cc</guid>
-      <category>trending</category>
-      <description>Scale AI cuts jobs on its frontier data team as it doubles down on building custom AI solutions for companies.</description>
-      <enclosure url="https://i.insider.com/6b1325e01565447b48ed192b?format=jpeg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[GLOBAL] India gives global startup investors a clearer tax playbook after Tiger Global setback</title>
-      <link>https://dtp-global.github.io/posts/india-gives-global-startup-investors-a-clearer-tax-playbook-d81dd4f5.html</link>
-      <guid isPermaLink="false">d81dd4f5-d76e-49d8-8e39-99dc76287daa</guid>
-      <category>trending</category>
-      <description>Months of industry lobbying have led to clarity on how overseas investors claim tax treaty benefits in India.</description>
-      <enclosure url="https://techcrunch.com/wp-content/uploads/2026/12/parliament-house-india-GettyImages-1257871032.jpg?w=1024" type="image/jpeg" />
-    </item>
-    <item>
-      <title>[GLOBAL] OpenAI is restricting its independent evaluators, Apollo Research exec says</title>
-      <link>https://dtp-global.github.io/posts/openai-is-restricting-its-independent-evaluators-apollo-rese-cd10acb4.html</link>
-      <guid isPermaLink="false">cd10acb4-3485-4aee-b6dd-03b1efb9a2dd</guid>
-      <category>trending</category>
-      <description>OpenAI&#x27;s pilot for hosting independent evaluators in its lab is already running into complaints.</description>
-      <enclosure url="https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2297239919.jpg?resize=1200,800" type="image/jpeg" />
     </item>
   </channel>
 </rss>

@@ -1841,6 +1841,14 @@
       GLOBAL: "🌍 Global"
     };
 
+    function trackEvent(eventName, params = {}) {
+      try {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventName, params);
+        }
+      } catch {}
+    }
+
     function loadIdSet(storageKey) {
       try {
         const arr = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -2005,6 +2013,7 @@
           renderCategories();
           renderProducts();
           section.scrollIntoView({ behavior: "smooth", block: "start" });
+          trackEvent("temu_jump_click", { region: activeRegion });
         });
       }
 
@@ -2031,6 +2040,7 @@
       if (codeBtn && codeText) {
         codeBtn.addEventListener("click", async () => {
           const codeVal = codeText.textContent.trim();
+          trackEvent("temu_code_copy", { promo_code: codeVal, region: activeRegion });
           try {
             await navigator.clipboard.writeText(codeVal);
           } catch {}
@@ -2102,7 +2112,7 @@
                       <span class="dtp-price-now">${escapeHtml(item.price || "")}</span>
                       ${item.old_price ? `<span class="dtp-price-old">${escapeHtml(item.old_price)}</span>` : ""}
                     </div>
-                    <a class="dtp-buy-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Shop Deal ↗</a>
+                    <a class="dtp-buy-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('temu_deal_click', { item_id: '${escapeJs(item.id || '')}', item_name: '${escapeJs(item.title || '')}', category: '${escapeJs(item.category || '')}', price: '${escapeJs(item.price || '')}', region: '${escapeJs(activeRegion)}' })">Shop Deal ↗</a>
                   </div>
                 </div>
               </div>
@@ -2418,7 +2428,7 @@
     async function initServiceWorkerAndSync() {
       if (!("serviceWorker" in navigator)) return null;
       try {
-        swReg = await navigator.serviceWorker.register("./sw.js?v=5");
+        swReg = await navigator.serviceWorker.register("./sw.js?v=6");
         await navigator.serviceWorker.ready;
         if (swReg && "periodicSync" in swReg && "permissions" in navigator) {
           const status = await navigator.permissions.query({ name: "periodic-background-sync" });

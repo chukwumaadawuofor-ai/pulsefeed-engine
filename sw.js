@@ -1,4 +1,4 @@
-const CACHE_NAME = "dtp-global-cache-v5";
+const CACHE_NAME = "dtp-global-cache-v6";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -40,6 +40,14 @@ self.addEventListener("fetch", (event) => {
   ) {
     event.respondWith(
       fetch(request).catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Always network-first without caching rotated data JSON files
+  if (url.origin === self.location.origin && url.pathname.includes("/data/")) {
+    event.respondWith(
+      fetch(request, { cache: "no-store" }).catch(() => caches.match(request))
     );
     return;
   }

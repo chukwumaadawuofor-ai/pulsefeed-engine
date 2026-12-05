@@ -1,5 +1,4 @@
 import csv
-import io
 import os
 import re
 import json
@@ -33,11 +32,17 @@ SMART_SLIP_JSON_PATH = os.environ.get("SMART_SLIP_JSON_PATH", "data/smart_combo_
 TEMU_SHEET_CSV_URL = os.environ.get("TEMU_SHEET_CSV_URL", "").strip()
 TEMU_MASTER_JSON_PATH = os.environ.get("TEMU_MASTER_JSON_PATH", "data/temu_master_catalog.json").strip() or "data/temu_master_catalog.json"
 TEMU_PRODUCTS_JSON_PATH = os.environ.get("TEMU_PRODUCTS_JSON_PATH", "data/temu_products.json").strip() or "data/temu_products.json"
-TEMU_PROMO_CODE = os.environ.get("TEMU_PROMO_CODE", "GET40").strip() or "GET40"
+TEMU_PROMO_CODE = os.environ.get("TEMU_PROMO_CODE", "alf241562").strip() or "alf241562"
+TEMU_DEFAULT_LINK = os.environ.get("TEMU_DEFAULT_LINK", "https://temu.to/k/earc11ebo1j").strip() or "https://temu.to/k/earc11ebo1j"
+TEMU_TG_STATE_PATH = os.environ.get("TEMU_TG_STATE_PATH", "data/.last_temu_tg_post.txt").strip() or "data/.last_temu_tg_post.txt"
 try:
     TEMU_ROTATE_LIMIT = max(1, int(os.environ.get("TEMU_ROTATE_LIMIT", "8").strip()))
 except Exception:
     TEMU_ROTATE_LIMIT = 8
+try:
+    TEMU_TG_DEAL_INTERVAL_HOURS = max(0, int(os.environ.get("TEMU_TG_DEAL_INTERVAL_HOURS", "24").strip()))
+except Exception:
+    TEMU_TG_DEAL_INTERVAL_HOURS = 24
 
 
 def normalize_supabase_url(raw_url: str) -> str:
@@ -334,7 +339,7 @@ def _load_temu_products_from_sheet(csv_url: str) -> tuple[list[dict], dict | Non
                 "headline": clean_text(norm_row.get("promo_headline") or "DTP Marketplace — Trending Global Deals", max_len=120),
                 "subtext": clean_text(
                     norm_row.get("promo_subtext")
-                    or "Ships across US, UK, Europe, Australia & Nigeria. New Temu app users: copy code & redeem within 1 hour of download for extra bundle savings.",
+                    or f"Ships across US, UK, Europe, Australia & Nigeria. New Temu app users: search code {TEMU_PROMO_CODE} or visit {TEMU_DEFAULT_LINK} within 1 hour of download.",
                     max_len=240,
                 ),
             }
@@ -362,7 +367,7 @@ def _load_temu_products_from_master(master_path: str) -> tuple[list[dict], dict 
     return products, promo
 
 
-def sync_temu_marketplace() -> None:
+def sync_temu_marketplace() -> dict | None:
     products: list[dict] = []
     promo_banner = None
     source_label = "none"
@@ -384,7 +389,7 @@ def sync_temu_marketplace() -> None:
 
     if not products:
         print("[TEMU] No master products found yet; keeping existing storefront data.")
-        return
+        return None
 
     today_wat = datetime.now(WAT_TZ).strftime("%Y-%m-%d")
     rng = random.Random(f"dtp-temu-{today_wat}")
@@ -395,7 +400,7 @@ def sync_temu_marketplace() -> None:
     banner_payload = promo_banner or {
         "code": TEMU_PROMO_CODE,
         "headline": "DTP Marketplace — Trending Global Deals",
-        "subtext": "Ships across US, UK, Europe, Australia & Nigeria. New Temu app users: copy code & redeem within 1 hour of download for extra bundle savings.",
+        "subtext": f"Ships across US, UK, Europe, Australia & Nigeria. New Temu app users: search code {TEMU_PROMO_CODE} or visit {TEMU_DEFAULT_LINK} within 1 hour of download.",
     }
 
     payload = {
@@ -416,6 +421,80 @@ def sync_temu_marketplace() -> None:
         f"[TEMU] Synced {len(rotated)}/{len(products)} deals into {TEMU_PRODUCTS_JSON_PATH} "
         f"via {source_label}."
     )
+    return payload
+
+
+def _should_post_temu_to_telegram(now_utc: datetime) -> bool:
+    if TEMU_TG_DEAL_INTERVAL_HOURS <= 0:
+        return True
+    try:
+        if os.path.exists(TEMU_TG_STATE_PATH):
+            raw_ts = Path(TEMU_TG_STATE_PATH).read_text(encoding="utf-8").strip() if "Path" in globals() else open(TEMU_TG_STATE_PATH, encoding="utf-8").read().strip()
+            last_dt = datetime.fromisoformat(raw_ts)
+            if last_dt.tzinfo is None:
+                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            if (now_utc - last_dt) < timedelta(hours=TEMU_TG_DEAL_INTERVAL_HOURS):
+                return False
+    except Exception as e:
+        print(f"[TEMU-TG] State check warning: {e}")
+    return True
+
+
+def _record_temu_tg_post(now_utc: datetime) -> None:
+    try:
+        parent = os.path.dirname(TEMU_TG_STATE_PATH)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        with open(TEMU_TG_STATE_PATH, "w", encoding="utf-8") as f:
+            f.write(now_utc.isoformat() + "\n")
+    except Exception as e:
+        print(f"[TEMU-TG] State write warning: {e}")
+
+
+def broadcast_temu_deal_to_telegram(catalog_payload: dict | None) -> None:
+    if not catalog_payload or not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHANNEL_ID:
+        return
+    products = catalog_payload.get("products") or []
+    if not products:
+        return
+
+    now_utc = datetime.now(timezone.utc)
+    if not _should_post_temu_to_telegram(now_utc):
+        print("[TEMU-TG] Skipping channel deal post; interval not elapsed yet.")
+        return
+
+    banner = catalog_payload.get("promo_banner") or {}
+    promo_code = html.escape(str(banner.get("code") or TEMU_PROMO_CODE))
+    today_wat = datetime.now(WAT_TZ).strftime("%Y-%m-%d")
+    idx = int(hashlib.sha256(today_wat.encode("utf-8")).hexdigest(), 16) % len(products)
+    item = products[idx]
+
+    title = html.escape(str(item.get("title") or "Temu Deal"))
+    category = html.escape(str(item.get("category") or "Deals"))
+    price = html.escape(str(item.get("price") or ""))
+    old_price = html.escape(str(item.get("old_price") or ""))
+    aff_url = str(item.get("affiliate_url") or TEMU_DEFAULT_LINK).strip()
+    img_url = str(item.get("image") or "").strip()
+
+    price_line = f"💵 Price: <b>{price}</b>" if price else ""
+    if price and old_price:
+        price_line = f"💵 Price: <b>{price}</b> <s>{old_price}</s>"
+
+    caption_lines = [
+        f"🛍️🔥 <b>TEMU DEAL OF THE DAY ({category})</b>",
+        f"<b>{title}</b>",
+    ]
+    if price_line:
+        caption_lines.append(price_line)
+    caption_lines.extend([
+        f"🎟️ New app users: search <code>{promo_code}</code> for extra offers",
+        f"🔗 Claim Deal: {html.escape(aff_url)}",
+    ])
+
+    ok, _ = send_telegram_raw("\n".join(caption_lines), photo_url=img_url, parse_mode="HTML")
+    if ok:
+        _record_temu_tg_post(now_utc)
+        print(f"[TEMU-TG] Posted featured deal ({item.get('id')}) to Telegram.")
 
 
 def build_post_slug(title: str, post_id: str) -> str:
@@ -1737,7 +1816,7 @@ def export_ai_discovery_files(limit: int = 30):
   <channel>
     <title>DTP Global — Breaking News, Trending &amp; Football</title>
     <link>{SITE_URL}</link>
-    <description>Real-time global and regional breaking news, football updates, remote jobs, and creator tools.</description>
+    <description>Real-time global and regional breaking news, football updates, remote job listings, and creator tools.</description>
     <lastBuildDate>{now_rfc}</lastBuildDate>
 {chr(10).join(rss_items)}
   </channel>
@@ -1775,7 +1854,8 @@ if __name__ == "__main__":
         print("Warning: Missing SUPABASE_URL or SUPABASE_KEY environment variables.")
     else:
         print(f"Using Supabase endpoint: {SUPABASE_URL}")
-    sync_temu_marketplace()
+    temu_payload = sync_temu_marketplace()
+    broadcast_temu_deal_to_telegram(temu_payload)
     process_daily_betting_slips()
     ingest_feeds(max_per_feed=2)
     broadcast_unposted(batch_limit=4)

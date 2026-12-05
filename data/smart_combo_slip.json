@@ -1,6 +1,6 @@
 {
   "title": "DTP GLOBAL SMART COMBO SLIP",
-  "slip_date": "2026-12-05",
+  "slip_date": "2026-12-06",
   "combined_odds": "6.43x",
   "combined_odds_value": 6.43,
   "mode_label": "Safe Bankers + Big Value",
@@ -9,12 +9,12 @@
   "status": "active",
   "won_count": null,
   "total_legs": 4,
-  "updated_at": "2026-12-05T18:57:17.435338+01:00",
+  "updated_at": "2026-12-05T19:13:54.857600+01:00",
   "legs": [
     {
-      "match": "Monaco vs Angers",
-      "league": "Ligue 1",
-      "kickoff_wat": "20:45 WAT",
+      "match": "Everton vs Fulham",
+      "league": "Premier League",
+      "kickoff_wat": "15:00 WAT",
       "tier": "SAFE BANKER",
       "pick_label": "Over 1.5 Goals",
       "odds": "1.30",
@@ -22,9 +22,9 @@
       "final_score": ""
     },
     {
-      "match": "Lens vs Le Havre AC",
-      "league": "Ligue 1",
-      "kickoff_wat": "20:45 WAT",
+      "match": "Newcastle vs Sunderland",
+      "league": "Premier League",
+      "kickoff_wat": "15:00 WAT",
       "tier": "SAFE BANKER",
       "pick_label": "Over 1.5 Goals",
       "odds": "1.30",
@@ -32,9 +32,9 @@
       "final_score": ""
     },
     {
-      "match": "Paris FC vs Le Mans",
-      "league": "Ligue 1",
-      "kickoff_wat": "20:45 WAT",
+      "match": "Spurs vs Arsenal",
+      "league": "Premier League",
+      "kickoff_wat": "17:30 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",
@@ -42,9 +42,9 @@
       "final_score": ""
     },
     {
-      "match": "Strasbourg vs Lorient",
-      "league": "Ligue 1",
-      "kickoff_wat": "20:45 WAT",
+      "match": "Osasuna vs Elche",
+      "league": "La Liga",
+      "kickoff_wat": "14:00 WAT",
       "tier": "BIG VALUE",
       "pick_label": "Over 2.5 Goals",
       "odds": "1.95",

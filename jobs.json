@@ -1,16 +1,38 @@
 {
-  "updated_at": "2026-12-05T13:25:41Z",
+  "updated_at": "2026-12-05T16:00:46Z",
   "hub_url": "https://dtp-global.github.io/jobs.html",
   "jobs": [
     {
-      "id": "f2d564ce-de7f-4421-a280-caa88fbef99b",
-      "dedupe_key": "e711cd508ab47ad80964ed10",
-      "title": "Technical Product Manager",
-      "summary": "Miratech — Company Description Miratech helps visionaries change the world. We are a global IT services and consulting company that brings together enterprise and start-up innovation. Today, we support digital…",
+      "id": "576786f5-8803-442b-9a91-e58b5a968218",
+      "dedupe_key": "c8efee39b4151d39b9740ba8",
+      "title": "Membership Content Producer",
+      "summary": "Healthy Gamer — About Healthy Gamer If you grew up on the Internet like us, you know mental health is more important than ever. But many people face obstacles when seeking traditional mental health care, like finding…",
       "source_name": "RemoteOK",
       "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/technical-product-manager-e711cd50.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-product-manager-miratech-1138573",
+      "hub_url": "https://dtp-global.github.io/jobs/membership-content-producer-c8efee39.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-membership-content-producer-healthy-gamer-1138580",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "667e65e7-7832-4d83-bd0e-20d03ae51d76",
+      "dedupe_key": "a778138613c413807c8251e1",
+      "title": "LATAM- Virtual Events Coordinator (Argentina Listed for Platform Purposes)",
+      "summary": "Ruvixx — Virtual Events Coordinator - Remote (LATAM) Location: Remote (Latin America) Type: Full-Time Contractor (2-year renewable contract; starts with a 3-month trial period) Pay: $800 USD/month during the 3-month…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Latin America",
+      "hub_url": "https://dtp-global.github.io/jobs/latam-virtual-events-coordinator-argentina-listed-for-platform-pu-a7781386.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-latam-virtual-events-coordinator-argentina-listed-for-platform-purposes-ruvixx-1138577",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "d49b5b1a-e694-411e-a865-fb886d06d7da",
+      "dedupe_key": "6826aa4edc03cedd52b0f1a0",
+      "title": "Senior Staff Engineer",
+      "summary": "Nagarro — Company Description We are a Digital Product Engineering company that is scaling in a big way! We build products, services, and experiences that inspire, excite, and delight. We work on a scale across all…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Canada Only",
+      "hub_url": "https://dtp-global.github.io/jobs/senior-staff-engineer-6826aa4e.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-staff-engineer-nagarro-1138574",
       "date_posted": "2026-12-05"
     },
     {
@@ -22,6 +44,17 @@
       "location_or_type": "UK Only",
       "hub_url": "https://dtp-global.github.io/jobs/senior-hr-business-partner-a42e168e.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-hr-business-partner-lyra-health-1138572",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "f2d564ce-de7f-4421-a280-caa88fbef99b",
+      "dedupe_key": "e711cd508ab47ad80964ed10",
+      "title": "Technical Product Manager",
+      "summary": "Miratech — Company Description Miratech helps visionaries change the world. We are a global IT services and consulting company that brings together enterprise and start-up innovation. Today, we support digital…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/technical-product-manager-e711cd50.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-technical-product-manager-miratech-1138573",
       "date_posted": "2026-12-05"
     },
     {
@@ -124,28 +157,6 @@
       "date_posted": "2026-12-05"
     },
     {
-      "id": "5909834a-fc0f-4a0a-a853-f7726a0b7ac5",
-      "dedupe_key": "d4adb62c28e6fb9c7e3818b1",
-      "title": "Junior Performance Marketer (Remote - Ukraine)",
-      "summary": "EverAI — Our Vision & Products ð EverAI â Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years â Help Us Reach 100M first, 500M…",
-      "source_name": "RemoteOK",
-      "location_or_type": "Europe",
-      "hub_url": "https://dtp-global.github.io/jobs/junior-performance-marketer-remote-ukraine-d4adb62c.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-junior-performance-marketer-remote-ukraine-everai-1138561",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "57f701ba-0159-4b91-972f-3a20506fd8c6",
-      "dedupe_key": "b342b975167507fcafa5a12a",
-      "title": "Device Fingerprint - Researcher",
-      "summary": "Sardine — Who we are: Sardine is the leading agentic risk platform for fighting financial crime. Our integrated solution unifies data across risk teams to help organizations stop fraud in real time, prevent AI-driven…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/device-fingerprint-researcher-b342b975.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-device-fingerprint-researcher-sardine-1138560",
-      "date_posted": "2026-12-05"
-    },
-    {
       "id": "0ed8425a-7688-4841-82c4-15e25f4112ba",
       "dedupe_key": "b097c2dba957debd70f3d659",
       "title": "Enterprise Account Executive",
@@ -198,6 +209,28 @@
       "location_or_type": "Asia",
       "hub_url": "https://dtp-global.github.io/jobs/software-engineer-developer-relations-ec719d52.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-software-engineer-developer-relations-vultr-1138556",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "5909834a-fc0f-4a0a-a853-f7726a0b7ac5",
+      "dedupe_key": "d4adb62c28e6fb9c7e3818b1",
+      "title": "Junior Performance Marketer (Remote - Ukraine)",
+      "summary": "EverAI — Our Vision & Products ð EverAI â Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years â Help Us Reach 100M first, 500M…",
+      "source_name": "RemoteOK",
+      "location_or_type": "Europe",
+      "hub_url": "https://dtp-global.github.io/jobs/junior-performance-marketer-remote-ukraine-d4adb62c.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-junior-performance-marketer-remote-ukraine-everai-1138561",
+      "date_posted": "2026-12-05"
+    },
+    {
+      "id": "57f701ba-0159-4b91-972f-3a20506fd8c6",
+      "dedupe_key": "b342b975167507fcafa5a12a",
+      "title": "Device Fingerprint - Researcher",
+      "summary": "Sardine — Who we are: Sardine is the leading agentic risk platform for fighting financial crime. Our integrated solution unifies data across risk teams to help organizations stop fraud in real time, prevent AI-driven…",
+      "source_name": "RemoteOK",
+      "location_or_type": "US Only",
+      "hub_url": "https://dtp-global.github.io/jobs/device-fingerprint-researcher-b342b975.html",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-device-fingerprint-researcher-sardine-1138560",
       "date_posted": "2026-12-05"
     },
     {
@@ -297,39 +330,6 @@
       "location_or_type": "Canada Only",
       "hub_url": "https://dtp-global.github.io/jobs/gestionnaire-de-comptes-techniques-principal-e-approvisionnement-936369c7.html",
       "apply_url": "https://remoteOK.com/remote-jobs/remote-gestionnaire-de-comptes-techniques-principale-approvisionnement-voyage-senior-technical-account-manager-travel-supply-hopper-1138552",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "f1ceb2db-1c7e-410e-9ed2-fe8c4cd48008",
-      "dedupe_key": "9ac9beb238e56c91fba42c1d",
-      "title": "Cloud Alliances Director",
-      "summary": "Docker — About Docker Docker is the platform at the center of how intelligent software gets built. For more than a decade, Docker has helped millions of developers and thousands of organizations build, ship, and run…",
-      "source_name": "RemoteOK",
-      "location_or_type": "US Only",
-      "hub_url": "https://dtp-global.github.io/jobs/cloud-alliances-director-9ac9beb2.html",
-      "apply_url": "https://remoteOK.com/remote-jobs/remote-cloud-alliances-director-docker-1138551",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "33b52143-f0b9-4626-8da7-3eb5a29b7937",
-      "dedupe_key": "56f348ff4350d6585841af14",
-      "title": "Senior Magento Developer",
-      "summary": "Lemon.io — Headquarters: New York, NY URL: Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/senior-magento-developer-56f348ff.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-magento-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs",
-      "date_posted": "2026-12-05"
-    },
-    {
-      "id": "4a51fc17-e854-4266-adb7-5234d92345d1",
-      "dedupe_key": "90db30044557c84e6799fb9c",
-      "title": "Customer Success Manager - German Speaking",
-      "summary": "Sonatype — Headquarters: UK - Remote Sonatype is the company helping enterprises build with confidence in the AI era. Trusted by thousands of enterprises and millions of developers, Sonatype gives organizations the…",
-      "source_name": "WeWorkRemotely",
-      "location_or_type": "Remote",
-      "hub_url": "https://dtp-global.github.io/jobs/customer-success-manager-german-speaking-90db3004.html",
-      "apply_url": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager-german-speaking?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
       "date_posted": "2026-12-05"
     }
   ]

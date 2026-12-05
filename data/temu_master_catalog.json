@@ -1,0 +1,29 @@
+{
+  "promo_banner": {
+    "code": "GET40",
+    "headline": "DTP Marketplace — Trending Global Deals",
+    "subtext": "Ships across US, UK, Europe, Australia & Nigeria. New Temu app users: copy code & redeem within 1 hour of download for extra bundle savings."
+  },
+  "products": [
+    {
+      "id": "tm-01",
+      "category": "Footwear",
+      "title": "Men's Breathable Running Sneakers",
+      "price": "$18.40",
+      "old_price": "$34.99",
+      "badge": "HOT DEAL",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+      "affiliate_url": "https://temu.to/your-affiliate-link-1"
+    },
+    {
+      "id": "tm-02",
+      "category": "Tech",
+      "title": "Wireless Magnetic Power Bank 10000mAh",
+      "price": "$12.90",
+      "old_price": "$24.50",
+      "badge": "BEST SELLER",
+      "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80",
+      "affiliate_url": "https://temu.to/your-affiliate-link-2"
+    }
+  ]
+}

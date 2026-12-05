@@ -1244,10 +1244,19 @@ def process_daily_betting_slips():
         )
 
     if not existing_slip and now_wat.hour < 21:
+        slip_date_label = today_iso
         events = fetch_espn_events_for_date(today_compact)
         legs = build_daily_slip_legs(events, max_legs=4)
+
         if not legs:
-            print("No upcoming soccer fixtures available for today's slip yet.")
+            tomorrow_wat = now_wat + timedelta(days=1)
+            tomorrow_events = fetch_espn_events_for_date(tomorrow_wat.strftime("%Y%m%d"))
+            legs = build_daily_slip_legs(tomorrow_events, max_legs=4)
+            if legs:
+                slip_date_label = tomorrow_wat.strftime("%Y-%m-%d")
+
+        if not legs:
+            print("No upcoming soccer fixtures available for today's or tomorrow's slip yet.")
             return
 
         total_odds = 1.0
@@ -1256,7 +1265,7 @@ def process_daily_betting_slips():
         total_odds = round(total_odds, 2)
 
         write_smart_combo_slip_json(
-            today_iso,
+            slip_date_label,
             legs,
             total_odds,
             status="active",
@@ -1265,12 +1274,12 @@ def process_daily_betting_slips():
         )
 
         caption = format_daily_slip_post(
-            today_iso,
+            slip_date_label,
             legs,
             total_odds,
             bookmaker=BOOKMAKER_NAME,
         )
-        banner = get_fallback_banner("betting", "GLOBAL", f"slip-{today_iso}")
+        banner = get_fallback_banner("betting", "GLOBAL", f"slip-{slip_date_label}")
         tg_ok, _ = send_telegram_raw(caption, banner, parse_mode="HTML")
         fb_ok, li_ok, x_ok = broadcast_to_social_targets(caption, banner)
 
@@ -1280,8 +1289,8 @@ def process_daily_betting_slips():
                     sb_rest_url("betting_slips?on_conflict=slip_date"),
                     headers={**HEADERS_SB, "Prefer": "resolution=merge-duplicates,return=minimal"},
                     json={
-                        "slip_date": today_iso,
-                        "title": f"DTP Global Smart Combo Slip {today_iso}",
+                        "slip_date": slip_date_label,
+                        "title": f"DTP Global Smart Combo Slip {slip_date_label}",
                         "bookmaker": BOOKMAKER_NAME,
                         "booking_code": "",
                         "total_odds": total_odds,
@@ -1293,7 +1302,7 @@ def process_daily_betting_slips():
             except Exception as e:
                 print(f"betting_slips save warning: {e}")
             print(
-                f"Posted daily Smart Combo slip for {today_iso} on {BOOKMAKER_NAME} "
+                f"Posted daily Smart Combo slip for {slip_date_label} on {BOOKMAKER_NAME} "
                 f"(tg={tg_ok}, fb={fb_ok}, li={li_ok}, x={x_ok})."
             )
         return
